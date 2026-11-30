@@ -265,28 +265,26 @@ XML & Extensible Markup Language & Ngôn ngữ đánh dấu mở rộng \\
 \chapter*{MỞ ĐẦU}\label{mo-dau}
 \addcontentsline{toc}{chapter}{MỞ ĐẦU}
 
-Trong hệ thống đa tác tử, nhiều tác tử tự chủ phối hợp để thực hiện công việc chung~\cite{ref-1}. JaCaMo hỗ trợ xây dựng các hệ thống này bằng ba thành phần. Jason thực thi kế hoạch của tác tử, CArtAgO cung cấp môi trường dùng chung, còn Moise tổ chức vai trò và nhiệm vụ~\cite{ref-2}. Kiểm chứng khi thực thi đối chiếu dữ liệu quan sát trong một lần chạy với đặc tả, qua đó giúp phát hiện sai lệch khi hệ thống đang hoạt động~\cite{ref-5}.
+Trong một hệ thống xử lý đơn hàng tự động, một bộ phận tiếp nhận đơn, một bộ phận kiểm tra hàng trong kho và một bộ phận thu xếp giao hàng. Mỗi bên có thể thực hiện phần việc của mình và trao đổi thông tin để hoàn thành đơn hàng. Trong tin học, các thành phần có khả năng tự quyết định và phối hợp như vậy được gọi là tác tử. JaCaMo là nền tảng để xây dựng hệ thống gồm nhiều tác tử, với môi trường dùng chung và các vai trò được xác định rõ~\cite{ref-1,ref-2}.
 
-Đánh giá tiến độ đòi hỏi bằng chứng về diễn biến của công việc qua nhiều trạng thái. Trong ca Auction của khóa luận, hai phiên đấu giá có thể cùng thỏa bất biến yêu cầu giá tốt nhất không âm, dù chỉ một phiên đã ghi nhận lượt trả giá thấp hơn giá khởi tạo. Để xác nhận tiến độ, cần biết mỗi giá trị thuộc về phiên nào và phiên đó đã trải qua những trạng thái nào. Việc chọn thời điểm quan sát cũng ảnh hưởng đến kết quả, vì một thay đổi có thể xảy ra rồi bị ghi đè trước lần thu dữ liệu tiếp theo.
+Người vận hành cần trả lời hai câu hỏi khi hệ thống đang chạy. Các quy tắc nghiệp vụ có được tuân thủ không? Từng công việc đã tiến triển đến đâu? Chẳng hạn, số lượng hàng trong kho có thể hợp lệ trong khi đơn hàng vẫn chờ giao. Để xác nhận đơn đó đã hoàn thành, cần biết hàng của đúng đơn đã được bàn giao. Khi nhiều đơn được xử lý cùng lúc, các bước có thể xen kẽ và dữ liệu có thể đổi giữa hai lần quan sát. Nếu thiếu thông tin về việc bàn giao, người kiểm tra chưa có đủ căn cứ để kết luận. Nhận ra sai lệch hoặc thiếu dữ liệu ngay khi hệ thống đang chạy giúp người vận hành quyết định có nên cho bước tiếp theo diễn ra hay cần giữ lại để kiểm tra~\cite{ref-5,ref-23}.
 
-Các nghiên cứu hiện có cung cấp những cơ sở khác nhau để xử lý bài toán này. RV4JaCa dùng vết thông điệp để giám sát giao thức tương tác trong JaCaMo~\cite{ref-24}. USE hỗ trợ kiểm tra bất biến OCL trên trạng thái đối tượng~\cite{ref-4}, còn iStar biểu diễn mục tiêu, nhiệm vụ và quan hệ giữa các chủ thể~\cite{ref-12}. Nguyen và cộng sự dùng mô hình trạng thái chung để đánh giá mục tiêu iStar trên các kịch bản sinh từ mô hình BPMN~\cite{ref-28}. Khi đưa cách tiếp cận này vào JaCaMo, vấn đề đặt ra là làm thế nào để dựng trạng thái có kiểu từ dữ liệu thực thi, giữ bằng chứng theo từng đối tượng và dùng kết quả kiểm chứng ngay tại mốc đã thu dữ liệu.
+Một số công trình cung cấp cơ sở cho từng phần của bài toán. RV4JaCa theo dõi thông điệp để kiểm tra cách các tác tử trao đổi với nhau~\cite{ref-24}. USE có thể kiểm tra các quy tắc của hệ thống khi đã có dữ liệu ở dạng mô hình~\cite{ref-4}. iStar giúp mô tả kết quả cần đạt và những công việc góp phần tạo ra kết quả đó~\cite{ref-12}. Nguyen và cộng sự dùng một mô hình trạng thái chung để đánh giá mục tiêu qua các kịch bản quy trình~\cite{ref-28}. Với một chương trình JaCaMo đang chạy, cần thêm cách đưa dữ liệu thực tế về cùng một mô hình, theo dõi bằng chứng của từng công việc và phản hồi tại đúng mốc đã quan sát.
 
-Khóa luận đề xuất một phương pháp kiểm chứng khi thực thi và triển khai phương pháp đó dưới dạng phần mở rộng của USE cho JaCaMo. Phương pháp kế thừa Ngôn ngữ trạng thái hợp thành (Composite State Language, CSL) và cách gắn điều kiện OCL vào iStar từ nghiên cứu về sự phù hợp giữa iStar và BPMN~\cite{ref-28}. Mô hình CSL xác định các thực thể, thuộc tính và quan hệ cần quan sát. Các điều kiện trong iStar xác định bằng chứng dùng để đánh giá mục tiêu (Goal) và nhiệm vụ (Task).
+Khóa luận mở rộng công cụ USE để thực hiện việc kiểm chứng này trên JaCaMo. Mô hình CSL mô tả dữ liệu cần theo dõi, còn mô hình iStar mô tả các mục tiêu, nhiệm vụ và điều kiện để xác nhận chúng đã đạt~\cite{ref-28}. Tại mỗi điểm kiểm tra, JaCaMo tạm giữ việc thực thi và gửi ảnh chụp dữ liệu cho USE. Phần mở rộng cập nhật đúng đối tượng trong CSL để giữ lịch sử riêng cho từng công việc. Công cụ kiểm tra các quy tắc đã khai báo, xem tiến độ dựa trên những gì đã quan sát rồi gửi quyết định cho JaCaMo tiếp tục hoặc giữ dừng tại mốc đó.
 
-Tại mỗi điểm kiểm tra (checkpoint), JaCaMo giữ thực thi tại ranh giới được chọn và gửi ảnh chụp trạng thái sang USE. Phần mở rộng ánh xạ các thuộc tính đã khai báo, dựng liên kết từ dữ kiện nguồn và dùng định danh ổn định để cập nhật đúng đối tượng CSL qua các mốc. USE kiểm tra bất biến OCL trên trạng thái vừa dựng, đồng thời cập nhật tiến độ Goal và Task dựa trên các điều kiện đã đặc tả và lịch sử của từng ngữ cảnh. Bộ kiểm chứng tổng hợp các kết quả thành quyết định và gửi về JaCaMo để cho tiếp tục hoặc giữ dừng tại mốc đó.
+Trong các ca thực nghiệm, công cụ theo dõi riêng tiến độ của hai phiên xử lý và phân biệt được trường hợp phát hiện vi phạm với trường hợp chưa đủ dữ liệu để kiểm chứng. Khi đánh giá lại dữ liệu của một lần chạy đã lưu, công cụ cho cùng quyết định và cùng tập mục tiêu, nhiệm vụ đã đạt tại cả 58 điểm kiểm tra (Mục~\ref{sec:3-4}).
 
-Trong thực nghiệm Auction, hai phiên a1 và a2 dùng chung đặc tả và được theo dõi với hai lịch sử riêng. Khi hai ảnh chụp liên tiếp cho thấy giá tốt nhất tăng từ 10 lên 20, công cụ phát hiện vi phạm mục tiêu duy trì giá dù các bất biến tại mốc đó đều đạt. Khi thiếu thuộc tính giá bắt buộc, công cụ giữ dừng vì chưa đủ căn cứ kiểm chứng. Khi đánh giá lại vết đã ghi với cùng đặc tả và ánh xạ, công cụ tái hiện quyết định và tập mục tiêu, nhiệm vụ đã đạt theo từng ngữ cảnh tại cả 58 checkpoint (Mục~\ref{sec:3-4}).
-
-Đóng góp của khóa luận gồm phép chiếu có kiểu bảo toàn định danh từ JaCaMo sang CSL, cơ chế kết hợp kiểm tra bất biến với đánh giá Goal và Task theo lịch sử, cùng quy trình phản hồi và ghi vết tại checkpoint. Khóa luận trả lời ba câu hỏi nghiên cứu sau.
+Khóa luận đóng góp cách chuyển dữ liệu JaCaMo sang CSL mà vẫn nhận diện được từng đối tượng, cách đánh giá quy tắc và tiến độ trên cùng dữ liệu, cùng cơ chế trả quyết định tại điểm kiểm tra. Ba câu hỏi nghiên cứu là
 
 \begin{enumerate}
 \def\labelenumi{\roman{enumi})}
 \item
-  Làm thế nào để dựng trạng thái CSL từ dữ liệu JaCaMo và duy trì định danh của từng đối tượng qua các checkpoint?
+  Làm thế nào để biểu diễn dữ liệu JaCaMo trong CSL và nhận ra cùng một đối tượng qua các lần quan sát?
 \item
-  Làm thế nào để tổng hợp kết quả kiểm tra bất biến OCL và đánh giá Goal, Task thành quyết định tại checkpoint, đồng thời phân biệt vi phạm đã xác định với trường hợp chưa đủ dữ liệu?
+  Làm thế nào để dựa vào quy tắc và tiến độ từng công việc để quyết định cho hệ thống tiếp tục hay giữ dừng, đồng thời phân biệt vi phạm với thiếu dữ liệu?
 \item
-  Khi đánh giá lại một vết với cùng đặc tả và ánh xạ, quyết định và tập mục tiêu, nhiệm vụ đã đạt theo từng ngữ cảnh trùng khớp đến mức nào ở mỗi checkpoint?
+  Khi dùng lại dữ liệu của một lần chạy với cùng đặc tả và ánh xạ, quyết định và các mục tiêu, nhiệm vụ đã đạt trùng khớp đến mức nào ở từng điểm kiểm tra?
 \end{enumerate}
 
 \begin{samepage}
@@ -294,9 +292,9 @@ Phần còn lại của khóa luận được tổ chức như sau.
 
 \textbf{Chương~\ref{sec:1}. Kiến thức nền tảng} trình bày ngôn ngữ mô hình hoá chuyên biệt miền, iStar, UML/OCL trên USE, JaCaMo và các hướng kiểm chứng hệ thống đa tác tử có liên quan.
 
-\textbf{Chương~\ref{sec:2}. Phương pháp đặc tả và kiểm chứng hệ thống đa tác tử} trình bày đặc tả CSL và iStar mở rộng, phép chiếu trạng thái JaCaMo và quy tắc đánh giá tại checkpoint.
+\textbf{Chương~\ref{sec:2}. Phương pháp đặc tả và kiểm chứng hệ thống đa tác tử} trình bày các mô hình, cách chuyển dữ liệu JaCaMo sang USE và cách đánh giá tại mỗi điểm kiểm tra.
 
-\textbf{Chương~\ref{sec:3}. Thực nghiệm} mô tả kiến trúc phần mở rộng, cách tổ chức các kịch bản Auction, kết quả đánh giá và giới hạn của phương pháp.
+\textbf{Chương~\ref{sec:3}. Thực nghiệm} trình bày cách triển khai công cụ, các kịch bản kiểm thử, kết quả đánh giá và giới hạn của phương pháp.
 \end{samepage}
 
 \clearpage
@@ -363,7 +361,7 @@ Siêu mô hình (metamodel) định nghĩa các loại phần tử có thể xu�
 \begin{figure}
 \centering
 \includegraphics[width=5.9843in,height=\textheight]{figures/fig-1-3.png}
-\caption{Liên kết trong siêu mô hình UML.}\label{fig:1-3}
+\caption[Liên kết trong siêu mô hình UML.]{Liên kết trong siêu mô hình UML (trích từ Hình~11.25, tr.~199 trong~\cite{ref-14}).}\label{fig:1-3}
 \end{figure}
 
 Hình~\ref{fig:1-3} trích một phần siêu mô hình UML về liên kết~\cite{ref-14}. Trong đó, bội số 2..* của memberEnd yêu cầu mỗi Association có ít nhất hai đầu, mỗi đầu là một Property xác định kiểu của đầu tương ứng. Vì AssociationClass kế thừa cả Association và Class, nó có thể biểu diễn một liên kết mang thuộc tính riêng. Đây là các yêu cầu được kiểm tra trên mô hình lớp trước khi xét một trạng thái đối tượng cụ thể~\cite{ref-14}.
@@ -1499,7 +1497,7 @@ A. van Lamsweerde, ``Goal-oriented requirements engineering: A guided tour,'' in
 
 \bibitem{ref-14}
 
-Object Management Group (OMG), \emph{OMG Unified Modeling Language (OMG UML)}, Version 2.5.1, 2017.
+Object Management Group (OMG), \emph{OMG Unified Modeling Language (OMG UML)}, Version 2.5.1, 2017. Tài liệu formal/2017-12-05. \url{https://www.omg.org/spec/UML/2.5.1/PDF}.
 
 \bibitem{ref-15}
 
