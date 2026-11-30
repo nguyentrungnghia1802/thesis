@@ -292,7 +292,7 @@ Trong thực nghiệm Auction, hai phiên a1 và a2 dùng chung đặc tả và 
 \begin{samepage}
 Phần còn lại của khóa luận được tổ chức như sau.
 
-\textbf{Chương~\ref{sec:1}. Kiến thức nền tảng} trình bày ngôn ngữ hướng miền, JaCaMo, iStar, UML/OCL và USE, cùng các hướng kiểm chứng hệ thống đa tác tử có liên quan.
+\textbf{Chương~\ref{sec:1}. Kiến thức nền tảng} trình bày ngôn ngữ mô hình hoá chuyên biệt miền, iStar, UML/OCL trên USE, JaCaMo và các hướng kiểm chứng hệ thống đa tác tử có liên quan.
 
 \textbf{Chương~\ref{sec:2}. Phương pháp đặc tả và kiểm chứng hệ thống đa tác tử} trình bày đặc tả CSL và iStar mở rộng, phép chiếu trạng thái JaCaMo và quy tắc đánh giá tại checkpoint.
 
@@ -304,17 +304,7 @@ Phần còn lại của khóa luận được tổ chức như sau.
 
 \chapter{KIẾN THỨC NỀN TẢNG}\label{sec:1}
 
-Để xây dựng phần mở rộng kiểm chứng JaCaMo trên USE, khóa luận cần trả lời ba câu hỏi về phương pháp. Dữ liệu nào của hệ thống đang chạy cần được quan sát? Dữ liệu đó được biểu diễn ra sao để đánh giá ràng buộc và mục tiêu? Những mốc đã quan sát cho phép đưa ra kết luận gì? Chương này trình bày cơ sở để trả lời các câu hỏi đó và triển khai phương pháp ở Chương~\ref{sec:2}.
-
-\section{Giới thiệu}\label{sec:1-1}
-
-Việc xác định dữ liệu cần thu bắt đầu từ cách JaCaMo tổ chức hệ đa tác tử. Jason thực thi kế hoạch của tác tử, CArtAgO quản lý môi trường dùng chung và Moise quản lý tổ chức~\cite{ref-2}. Các khái niệm này giúp xác định thành phần nào cung cấp thuộc tính quan sát được, quan hệ tác tử với artifact và thông tin đảm nhiệm vai trò. Đó là căn cứ để chọn dữ liệu đưa vào trạng thái kiểm chứng (Mục~\ref{sec:1-3}).
-
-Để chuyển dữ liệu thu được thành bằng chứng kiểm chứng, khóa luận cần một cách biểu diễn trạng thái và một cách đặc tả các điều kiện cần đánh giá. UML cung cấp cơ sở để biểu diễn đối tượng, thuộc tính và liên kết~\cite{ref-14}. OCL và USE cho phép phát biểu và kiểm tra ràng buộc trên trạng thái đối tượng~\cite{ref-4,ref-15}. iStar cung cấp các khái niệm mục tiêu, nhiệm vụ và quan hệ để mô tả tiến độ cần theo dõi~\cite{ref-12}. Kiến thức về ngôn ngữ hướng miền và ANTLR hỗ trợ xây dựng bộ đọc đặc tả CSL và iStar mở rộng, từ việc nhận diện cú pháp đến việc tạo mô hình cho bộ kiểm chứng (Mục~\ref{sec:1-2}, \ref{sec:1-4} và~\ref{sec:1-5}).
-
-Khi đánh giá kết quả, cần phân biệt bằng chứng có thể lấy từ một trạng thái với bằng chứng cần đối chiếu qua nhiều mốc. Kiểm chứng khi thực thi, vết thực thi và checkpoint giúp xác định phạm vi kết luận từ dữ liệu đã quan sát~\cite{ref-5,ref-23}. Mục~\ref{sec:1-6} trình bày các khái niệm này, còn Mục~\ref{sec:1-7} đối chiếu các nghiên cứu liên quan để xác định phần phương pháp mà khóa luận kế thừa và phát triển.
-
-\section{Ngôn ngữ hướng miền}\label{sec:1-2}
+\section{Ngôn ngữ mô hình hoá chuyên biệt miền}\label{sec:1-2}
 
 Ngôn ngữ hướng miền (Domain-Specific Language, DSL) dùng các cấu trúc biểu đạt được thiết kế cho một phạm vi ứng dụng xác định. Chính phạm vi đó quyết định khái niệm nào cần xuất hiện trực tiếp và chúng được kết hợp theo những quy tắc nào~\cite{ref-6}. Trong đặc tả trạng thái hệ thống, các khái niệm có thể là kiểu đối tượng, quan hệ giữa các đối tượng và điều kiện xác định trạng thái hợp lệ~\cite{ref-28}.
 
@@ -399,108 +389,6 @@ ANTLR 4 dùng Adaptive LL(*) để chọn phương án dựa trên các token ph
 Chương trình có thể xử lý cây phân tích bằng listener hoặc visitor. Listener nhận sự kiện khi bộ duyệt đi vào và đi ra khỏi mỗi nút quy tắc, còn visitor chủ động chọn các nút con cần thăm và có thể trả kết quả cho nút cha~\cite{ref-31}. Khi cần tạo AST hoặc một mô hình tuân theo siêu mô hình, lớp xử lý cây quyết định mỗi cấu trúc cú pháp sẽ trở thành phần tử nào trong mô hình đích.
 
 Ở bước phân tích ngữ nghĩa, bảng ký hiệu có thể lưu tên, kiểu và phạm vi của các khai báo. Từ đó có thể giải quyết tham chiếu, phát hiện khai báo trùng hoặc kiểm tra kiểu toán hạng~\cite{ref-27}. Chẳng hạn, parser có thể nhận diện vế phải b+c theo quy tắc expr của Ex~\cite{ref-30}. Trong một DSL sử dụng ngữ pháp tương tự, việc phép cộng đó có hợp lệ hay không còn phụ thuộc b và c có được khai báo với kiểu phù hợp theo quy tắc của ngôn ngữ. Phân tách các bước này giúp nhận diện lỗi từ vựng, lỗi cú pháp và lỗi ngữ nghĩa tại đúng mức mô tả~\cite{ref-27}.
-
-\section{Hệ thống đa tác tử và JaCaMo}\label{sec:1-3}
-
-Hệ thống đa tác tử (Multi-Agent System, MAS) gồm nhiều tác tử có khả năng hành động và tương tác. Tính tự chủ, khả năng tương tác xã hội, tính phản ứng và khả năng chủ động theo đuổi mục tiêu là những đặc trưng thường dùng để mô tả tác tử~\cite{ref-1}. Trong một MAS, kết quả của hành động còn phụ thuộc vào môi trường mà tác tử tác động tới và cách tổ chức hoạt động của các tác tử~\cite{ref-2}.
-
-\subsection{Tổng quan MAS và JaCaMo}\label{sec:1-3-1}
-
-Hệ thống đa tác tử có nguồn gốc từ hướng trí tuệ nhân tạo phân tán (Distributed Artificial Intelligence, DAI) vào cuối thập niên 1970 và đầu thập niên 1980. Các công trình ban đầu xem xét cách nhiều thành phần tính toán phối hợp giải một bài toán khi mỗi thành phần chỉ có một phần thông tin hoặc năng lực xử lý~\cite{ref-32}. Một mốc tiêu biểu là giao thức Contract Net do Reid G. Smith công bố năm 1980. Giao thức này phân công việc bằng cách công bố nhiệm vụ, nhận đề xuất từ các nút có khả năng thực hiện rồi giao nhiệm vụ cho nút phù hợp~\cite{ref-33}. Đến năm 1988, Alan H. Bond và Les Gasser tập hợp các công trình của hướng nghiên cứu trên trong cuốn Readings in Distributed Artificial Intelligence~\cite{ref-32}.
-
-Từ bài toán phân chia công việc chung, nghiên cứu mở rộng sang việc thiết kế các tác tử có thông tin, mục tiêu và khả năng ra quyết định riêng. Trong thập niên 1990, Wooldridge và Jennings hệ thống hóa các đặc trưng và kiến trúc tác tử~\cite{ref-1}, còn tuyển tập Multiagent Systems do Gerhard Weiss biên tập nối phân tích hành động cá nhân với bài toán phối hợp tập thể~\cite{ref-34}. Đến năm 2002, Foundation for Intelligent Physical Agents (FIPA) chuẩn hóa các thông điệp của Contract Net, từ mời và tiếp nhận đề xuất đến chấp nhận, từ chối và thông báo kết quả~\cite{ref-35}.
-
-Lập trình hệ đa tác tử cần mô tả cách tác tử chọn hành động, môi trường mà hành động tác động tới và những quy tắc phối hợp trong tổ chức. Boissier và cộng sự tích hợp ba chiều đó trong JaCaMo, được trình bày trong công trình công bố năm 2013~\cite{ref-2}. Sách Multi-Agent Oriented Programming sau đó trình bày cách vận dụng nền tảng qua các bài tập và ví dụ lập trình~\cite{ref-36}.
-
-\begin{figure}
-\centering
-\includegraphics[width=4.6457in,height=.70\textheight]{figures/fig-1-5-a.png}
-\par\smallskip
-\includegraphics[width=6.1800in,height=.70\textheight]{figures/fig-1-5-b.png}
-\caption{Siêu mô hình JaCaMo.}\label{fig:1-5}
-\end{figure}
-
-Hình~\ref{fig:1-5} trình bày các khái niệm của ba chiều trong một siêu mô hình. Ở phía tác tử, mỗi Plan gắn với một Event kích hoạt và có thể gồm nhiều Action. Ở phía môi trường, Workspace chứa Artifact. Mỗi Artifact công bố các Property và Operation. Phần tổ chức nối Group với Role, còn Scheme tổ chức các mục tiêu thông qua Mission. Norm chỉ ra quan hệ giữa vai trò và nhiệm vụ theo hình thức nghĩa vụ hoặc quyền. Cách đọc ba chiều này phù hợp với kiến trúc JaCaMo trình bày trong \cite{ref-2}.
-
-Ba chiều của JaCaMo cung cấp thông tin khác nhau về cùng một hoạt động. Jason hỗ trợ tác tử suy luận bằng belief, goal, plan và intention. Một hành động được chọn trong plan có thể gọi thao tác của artifact trong CArtAgO hoặc góp phần thực hiện nhiệm vụ đã cam kết trong tổ chức Moise~\cite{ref-2}. Workspace xác định phạm vi sử dụng và quan sát artifact, còn nhóm, vai trò và mission mô tả cách phối hợp để đạt mục tiêu chung. Sự phân chia này giúp nhận diện một hoạt động đã thay đổi thông tin mà tác tử sử dụng, dữ liệu môi trường hay quan hệ đảm nhiệm vai trò~\cite{ref-2}.
-
-\subsection{Mô hình tác tử Jason}\label{sec:1-3-2}
-
-Jason là trình thông dịch cho một phiên bản mở rộng của AgentSpeak~\cite{ref-8}. Trong cách lập trình dựa trên kiến trúc Belief--Desire--Intention (BDI), tác tử suy luận từ cơ sở niềm tin (belief base) và có thể phân biệt niềm tin do cảm nhận với niềm tin do tác tử khác cung cấp~\cite{ref-9}. Mục tiêu đạt được (achievement goal), ký hiệu bằng !, khiến tác tử tìm một kế hoạch để thực hiện. Mục tiêu truy vấn (test goal), ký hiệu bằng ?, tìm dữ liệu trong cơ sở niềm tin có thể hợp nhất với biểu thức cần kiểm tra~\cite{ref-37}.
-
-Một kế hoạch (plan) có dạng te : ct \textless- h, trong đó te là sự kiện kích hoạt, ct là ngữ cảnh áp dụng và h là thân kế hoạch. Một kế hoạch liên quan khi te hợp nhất được với sự kiện đã chọn và có thể áp dụng khi cơ sở niềm tin hiện tại thỏa ct~\cite{ref-37}. Thân kế hoạch quy định chuỗi hành động, mục tiêu con hoặc thao tác cập nhật niềm tin. Việc thêm hoặc xóa niềm tin có thể tạo sự kiện mới, lần lượt biểu thị bằng dấu + hoặc − ở sự kiện kích hoạt~\cite{ref-37}.
-
-Ý định (intention) biểu diễn hướng hành động mà tác tử đã chọn và có thể xem như một ngăn xếp các kế hoạch đang thực hiện. Khi thân kế hoạch phát sinh mục tiêu con, sự kiện nội bộ vẫn gắn với ý định hiện tại và kế hoạch được chọn cho mục tiêu con được đưa lên đỉnh ngăn xếp~\cite{ref-37}. Khi kế hoạch con kết thúc, tác tử trở lại kế hoạch bên dưới. Một sự kiện bên ngoài, chẳng hạn sự kiện do thay đổi niềm tin, có thể tạo một ý định mới~\cite{ref-37}.
-
-\begin{figure}
-\centering
-\includegraphics[width=6.18in,height=\textheight]{figures/fig-1-6.png}
-\caption{Chu trình diễn giải AgentSpeak(L).}\label{fig:1-6}
-\end{figure}
-
-Hình~\ref{fig:1-6} dùng sơ đồ của Machado và Bordini (2002) để mô tả chu trình diễn giải của AgentSpeak(L)~\cite{ref-37}. Cảm nhận từ môi trường có thể cập nhật niềm tin và sinh sự kiện. Bộ thông dịch chọn sự kiện (\(S_{e}\)), tìm các kế hoạch có sự kiện kích hoạt phù hợp và xét ngữ cảnh để chọn kế hoạch áp dụng được (\(S_{o}\)). Kế hoạch này tạo hoặc cập nhật ý định. Sau đó, bộ thông dịch chọn ý định (\(S_{i}\)) để thực hiện bước kế tiếp, chẳng hạn tác động lên môi trường, truy vấn niềm tin hoặc tạo mục tiêu con~\cite{ref-37}.
-
-\begin{figure}
-\centering
-\includegraphics[width=4.1732in,height=\textheight]{figures/fig-1-7.png}
-\caption{Kế hoạch AgentSpeak cho robot thăm dò Sao Hỏa.}\label{fig:1-7}
-\end{figure}
-
-Các kế hoạch cho robot thăm dò Sao Hỏa ở Hình~\ref{fig:1-7} là một ví dụ về AgentSpeak~\cite{ref-29}. Kế hoạch đầu tiên được xét khi niềm tin green\_patch(Rock) xuất hiện và được áp dụng nếu tác tử chưa tin rằng pin đang yếu. Kế hoạch truy vấn tọa độ mẫu đá bằng ?location rồi đặt mục tiêu di chuyển tới mẫu và kiểm tra nó. Với sự kiện +!traverse, hai kế hoạch kiểm tra hai điều kiện khác nhau về độ an toàn của đường đi, vì vậy cùng một mục tiêu có thể dẫn đến những hành động khác nhau tùy vào thông tin hiện có~\cite{ref-29}.
-
-\subsection{Artifact và Workspace trong CArtAgO}\label{sec:1-3-3}
-
-Trong JaCaMo, CArtAgO cung cấp mô hình lập trình cho chiều môi trường~\cite{ref-2}. Tác tử có thể dùng artifact để đọc thông tin, thao tác trên tài nguyên hoặc phối hợp với tác tử khác. Khi nhiều tác tử dùng chung một artifact, chúng tương tác qua trạng thái và các quy tắc của artifact. Cách tổ chức này phân biệt quyết định chọn hành động của tác tử với cách môi trường thực hiện hành động ấy~\cite{ref-10}.
-
-CArtAgO tổ chức môi trường thành các workspace, mỗi workspace tập hợp những artifact và tác tử tham gia, kể cả khi môi trường được phân bố qua nhiều nút. Một tác tử có thể tham gia nhiều workspace và tìm, tạo hoặc loại bỏ artifact qua những thao tác mà workspace cung cấp~\cite{ref-38}. Các artifact mà tác tử có thể sử dụng quyết định những hành động môi trường khả dụng tại thời điểm đó. Kiểu artifact quy định cấu trúc và thao tác chung, còn định danh chỉ ra thể hiện cụ thể mà tác tử muốn sử dụng hoặc quan sát~\cite{ref-38}.
-
-Giao diện của artifact cung cấp các thao tác (operation) mà tác tử có thể yêu cầu, trong đó một số thao tác làm thay đổi trạng thái của artifact~\cite{ref-10}. Tác tử đọc những phần đã được công bố của trạng thái qua thuộc tính quan sát được (observable property). Artifact còn có thể phát tín hiệu (signal) để thông báo một sự kiện. Vì vậy, thuộc tính cho biết giá trị hiện hành, còn tín hiệu cho biết điều gì vừa xảy ra~\cite{ref-38}.
-
-\begin{figure}
-\centering
-\includegraphics[width=5.5906in,height=\textheight]{figures/fig-1-8.png}
-\caption{Giao diện artifact đấu giá.}\label{fig:1-8}
-\end{figure}
-
-Artifact trong Hình~\ref{fig:1-8} thuộc ca xây nhà, trong đó chủ nhà Giacomo tạo một cuộc đấu giá cho từng công việc xây dựng~\cite{ref-39}. Mỗi công ty có thể đọc mô tả công việc, mức giá tối đa, bên đang dẫn đầu và giá tốt nhất, rồi gọi thao tác bid để gửi giá. Nhiều công ty có thể theo dõi cùng một cuộc đấu giá. Các cuộc đấu giá dùng chung giao diện nhưng mỗi thể hiện giữ dữ liệu riêng của nó~\cite{ref-39}.
-
-Một tác tử bắt đầu theo dõi artifact bằng focus với định danh của artifact đó. Khi kết hợp với Jason, các thuộc tính quan sát được trở thành belief của tác tử và được cập nhật khi giá trị thay đổi~\cite{ref-38}. Tín hiệu cũng có thể làm phát sinh sự kiện để tác tử chọn kế hoạch phù hợp. Tín hiệu không tự động được lưu thành belief~\cite{ref-38}.
-
-\begin{figure}
-\centering
-\includegraphics[width=4.6457in,height=\textheight]{figures/fig-1-9.png}
-\caption{Định nghĩa artifact Counter.}\label{fig:1-9}
-\end{figure}
-
-Ví dụ Counter ở Hình~\ref{fig:1-9} cho thấy sự khác biệt giữa giá trị và sự kiện quan sát từ artifact~\cite{ref-38}. Khi khởi tạo, Counter công bố thuộc tính count với giá trị 0. Mỗi lần thực hiện inc, bộ đếm tăng và artifact phát tín hiệu tick. Tác tử đang theo dõi có thể đọc count để biết giá trị hiện hành hoặc phản ứng với tick khi có một lần tăng.
-
-\subsection{Mô hình tổ chức Moise}\label{sec:1-3-4}
-
-Moise+ mô hình hóa cách một tập tác tử phối hợp để đạt mục tiêu chung~\cite{ref-11}. Đặc tả tổ chức (Organisational Specification, OS) gồm đặc tả cấu trúc (Structural Specification, SS), đặc tả chức năng (Functional Specification, FS) và đặc tả nghĩa vụ (Deontic Specification, DS). Ba phần lần lượt xác định vị trí và quan hệ trong tổ chức, cách phân rã mục tiêu chung, và quyền hoặc nghĩa vụ cam kết thực hiện từng phần công việc~\cite{ref-40}.
-
-Đặc tả cấu trúc của Moise+ xác định vai trò và cách tập hợp các vai trò thành nhóm. Quan hệ chuyên biệt hóa cho phép một vai trò kế thừa đặc điểm của vai trò tổng quát, còn các quan hệ xã hội mô tả khả năng biết đến, giao tiếp hoặc thực thi quyền hạn đối với tác tử ở vai trò khác~\cite{ref-40}. Mỗi nhóm quy định các vai trò có thể cùng được đảm nhiệm và giới hạn số tác tử của từng vai trò. Ví dụ, nhóm phòng ngự yêu cầu một thủ môn và ba hậu vệ. Quyền hạn của thủ môn đối với hậu vệ chỉ áp dụng trong nhóm phòng ngự, còn quyền hạn của huấn luyện viên có thể vươn tới những nhóm khác~\cite{ref-40}.
-
-Đặc tả chức năng tổ chức mục tiêu chung thành các lược đồ phối hợp (social scheme). Mỗi lược đồ có mục tiêu gốc và các kế hoạch phân rã mục tiêu. Phép phân rã tuần tự yêu cầu đạt các mục tiêu con theo thứ tự, phép lựa chọn yêu cầu đạt một trong các mục tiêu thay thế và phép song song yêu cầu đạt tất cả nhưng cho phép thực hiện đồng thời~\cite{ref-40}. Một mission gom những mục tiêu có liên quan thành phần việc mà tác tử có thể cam kết thực hiện~\cite{ref-40}.
-
-\begin{figure}
-\centering
-\includegraphics[width=5.9843in,height=\textheight]{figures/fig-1-10.png}
-\caption{Lược đồ mục tiêu của phương án tấn công biên.}\label{fig:1-10}
-\end{figure}
-
-Trong lược đồ ở Hình~\ref{fig:1-10}~\cite{ref-40}, mục tiêu ghi bàn được phân rã thành những bước như giành bóng, đưa bóng tới khu vực tấn công và dứt điểm. Mission m3 gắn việc có mặt trong khu vực cầu môn đối phương và dứt điểm với mục tiêu chung là ghi bàn.
-
-Đặc tả nghĩa vụ kết nối vai trò với mission. Một quyền (permission) cho phép tác tử giữ vai trò tương ứng cam kết với mission, còn nghĩa vụ (obligation) yêu cầu cam kết khi luật áp dụng~\cite{ref-40}. Trong lược đồ tấn công biên, hậu vệ được phép cam kết với m1, còn tiền vệ và tiền đạo lần lượt có nghĩa vụ với m2 và m3. Thứ tự thực hiện vẫn do lược đồ quy định, chẳng hạn tiền vệ theo đuổi mục tiêu có mặt ở giữa sân sau khi mục tiêu giành bóng đã đạt~\cite{ref-40}.
-
-Thực thể tổ chức (Organisational Entity, OE) là một thể hiện của đặc tả. OE ghi nhận các nhóm đã tạo, tác tử đang đảm nhiệm từng vai trò và các cam kết đã hình thành~\cite{ref-40}. Vì các quan hệ này thay đổi khi hệ chạy, một nhóm đã được tạo vẫn có thể chưa đáp ứng đủ bội số.
-
-\begin{figure}
-\centering
-\includegraphics[width=4.4252in,height=\textheight]{figures/fig-1-11.png}
-\caption{Thể hiện nhóm phòng ngự trong S-Moise+.}\label{fig:1-11}
-\end{figure}
-
-Thể hiện nhóm phòng ngự ở Hình~\ref{fig:1-11}~\cite{ref-40} có tác tử Marcos đảm nhiệm vai trò thủ môn, nhưng chưa có hậu vệ nào so với mức tối thiểu là ba. Ví dụ này cho thấy cách dùng đặc tả làm tiêu chí và dùng dữ liệu của thực thể tổ chức để đánh giá nhóm tại một thời điểm.
 
 \section{Mô hình mục tiêu iStar}\label{sec:1-4}
 
@@ -608,7 +496,7 @@ Hình~\ref{fig:1-13} lấy ví dụ University Travel Reimbursement của iStar 
 
 Mô hình cũng cho phép so sánh các phương án theo đặc tính chất lượng. Fill in online form có quan hệ help với No errors, còn Fill in paper form có quan hệ hurt với cùng đặc tính~\cite{ref-41}. Hai cách điền đều góp phần đạt Request prepared, nhưng mô hình ghi nhận tác động khác nhau lên khả năng tránh lỗi. Việc đọc đồng thời Refinement, Dependency và Contribution cho phép giải thích lựa chọn theo mục tiêu, sự phối hợp với chủ thể khác và chất lượng mong muốn~\cite{ref-12}.
 
-\section{UML, OCL và công cụ USE}\label{sec:1-5}
+\section{Mô hình hoá UML/OCL trên USE}\label{sec:1-5}
 
 UML cung cấp ký pháp mô tả cấu trúc và hành vi của mô hình \cite{ref-14}. Để kiểm tra các điều kiện trên cấu trúc đó, OCL dùng các biểu thức có kiểu để phát biểu ràng buộc và truy vấn \cite{ref-15}. Những biểu thức này có thể được đánh giá trên trạng thái đối tượng cụ thể trong USE \cite{ref-4}.
 
@@ -689,6 +577,106 @@ Sinh trạng thái trong USE hỗ trợ khảo sát tính nhất quán và tính
 
 Khi việc sinh trạng thái giới hạn số thể hiện hoặc miền giá trị, kết luận về sự vắng mặt của một trạng thái làm chứng chỉ có hiệu lực trong miền được khảo sát, trừ trường hợp có lập luận bao quát miền còn lại~\cite{ref-16}. USE còn cung cấp cơ chế mở rộng qua plugin, cho phép các công cụ bổ sung chức năng làm việc với mô hình và trạng thái~\cite{ref-17}.
 
+\section{Hệ thống đa tác tử trên JaCaMo}\label{sec:1-3}
+
+Hệ thống đa tác tử (Multi-Agent System, MAS) gồm nhiều tác tử có khả năng hành động và tương tác. Tính tự chủ, khả năng tương tác xã hội, tính phản ứng và khả năng chủ động theo đuổi mục tiêu là những đặc trưng thường dùng để mô tả tác tử~\cite{ref-1}. Trong một MAS, kết quả của hành động còn phụ thuộc vào môi trường mà tác tử tác động tới và cách tổ chức hoạt động của các tác tử~\cite{ref-2}.
+
+\subsection{Tổng quan MAS và JaCaMo}\label{sec:1-3-1}
+
+Hệ thống đa tác tử có nguồn gốc từ hướng trí tuệ nhân tạo phân tán (Distributed Artificial Intelligence, DAI) vào cuối thập niên 1970 và đầu thập niên 1980. Các công trình ban đầu xem xét cách nhiều thành phần tính toán phối hợp giải một bài toán khi mỗi thành phần chỉ có một phần thông tin hoặc năng lực xử lý~\cite{ref-32}. Một mốc tiêu biểu là giao thức Contract Net do Reid G. Smith công bố năm 1980. Giao thức này phân công việc bằng cách công bố nhiệm vụ, nhận đề xuất từ các nút có khả năng thực hiện rồi giao nhiệm vụ cho nút phù hợp~\cite{ref-33}. Đến năm 1988, Alan H. Bond và Les Gasser tập hợp các công trình của hướng nghiên cứu trên trong cuốn Readings in Distributed Artificial Intelligence~\cite{ref-32}.
+
+Từ bài toán phân chia công việc chung, nghiên cứu mở rộng sang việc thiết kế các tác tử có thông tin, mục tiêu và khả năng ra quyết định riêng. Trong thập niên 1990, Wooldridge và Jennings hệ thống hóa các đặc trưng và kiến trúc tác tử~\cite{ref-1}, còn tuyển tập Multiagent Systems do Gerhard Weiss biên tập nối phân tích hành động cá nhân với bài toán phối hợp tập thể~\cite{ref-34}. Đến năm 2002, Foundation for Intelligent Physical Agents (FIPA) chuẩn hóa các thông điệp của Contract Net, từ mời và tiếp nhận đề xuất đến chấp nhận, từ chối và thông báo kết quả~\cite{ref-35}.
+
+Lập trình hệ đa tác tử cần mô tả cách tác tử chọn hành động, môi trường mà hành động tác động tới và những quy tắc phối hợp trong tổ chức. Boissier và cộng sự tích hợp ba chiều đó trong JaCaMo, được trình bày trong công trình công bố năm 2013~\cite{ref-2}. Sách Multi-Agent Oriented Programming sau đó trình bày cách vận dụng nền tảng qua các bài tập và ví dụ lập trình~\cite{ref-36}.
+
+\begin{figure}
+\centering
+\includegraphics[width=4.6457in,height=.70\textheight]{figures/fig-1-5-a.png}
+\par\smallskip
+\includegraphics[width=6.1800in,height=.70\textheight]{figures/fig-1-5-b.png}
+\caption{Siêu mô hình JaCaMo.}\label{fig:1-5}
+\end{figure}
+
+Hình~\ref{fig:1-5} trình bày các khái niệm của ba chiều trong một siêu mô hình. Ở phía tác tử, mỗi Plan gắn với một Event kích hoạt và có thể gồm nhiều Action. Ở phía môi trường, Workspace chứa Artifact. Mỗi Artifact công bố các Property và Operation. Phần tổ chức nối Group với Role, còn Scheme tổ chức các mục tiêu thông qua Mission. Norm chỉ ra quan hệ giữa vai trò và nhiệm vụ theo hình thức nghĩa vụ hoặc quyền. Cách đọc ba chiều này phù hợp với kiến trúc JaCaMo trình bày trong \cite{ref-2}.
+
+Ba chiều của JaCaMo cung cấp thông tin khác nhau về cùng một hoạt động. Jason hỗ trợ tác tử suy luận bằng belief, goal, plan và intention. Một hành động được chọn trong plan có thể gọi thao tác của artifact trong CArtAgO hoặc góp phần thực hiện nhiệm vụ đã cam kết trong tổ chức Moise~\cite{ref-2}. Workspace xác định phạm vi sử dụng và quan sát artifact, còn nhóm, vai trò và mission mô tả cách phối hợp để đạt mục tiêu chung. Sự phân chia này giúp nhận diện một hoạt động đã thay đổi thông tin mà tác tử sử dụng, dữ liệu môi trường hay quan hệ đảm nhiệm vai trò~\cite{ref-2}.
+
+\subsection{Mô hình tác tử Jason, Artifact và Workspace trong CArtAgO}\label{sec:1-3-2}
+
+Jason là trình thông dịch cho một phiên bản mở rộng của AgentSpeak~\cite{ref-8}. Trong cách lập trình dựa trên kiến trúc Belief--Desire--Intention (BDI), tác tử suy luận từ cơ sở niềm tin (belief base) và có thể phân biệt niềm tin do cảm nhận với niềm tin do tác tử khác cung cấp~\cite{ref-9}. Mục tiêu đạt được (achievement goal), ký hiệu bằng !, khiến tác tử tìm một kế hoạch để thực hiện. Mục tiêu truy vấn (test goal), ký hiệu bằng ?, tìm dữ liệu trong cơ sở niềm tin có thể hợp nhất với biểu thức cần kiểm tra~\cite{ref-37}.
+
+Một kế hoạch (plan) có dạng te : ct \textless- h, trong đó te là sự kiện kích hoạt, ct là ngữ cảnh áp dụng và h là thân kế hoạch. Một kế hoạch liên quan khi te hợp nhất được với sự kiện đã chọn và có thể áp dụng khi cơ sở niềm tin hiện tại thỏa ct~\cite{ref-37}. Thân kế hoạch quy định chuỗi hành động, mục tiêu con hoặc thao tác cập nhật niềm tin. Việc thêm hoặc xóa niềm tin có thể tạo sự kiện mới, lần lượt biểu thị bằng dấu + hoặc − ở sự kiện kích hoạt~\cite{ref-37}.
+
+Ý định (intention) biểu diễn hướng hành động mà tác tử đã chọn và có thể xem như một ngăn xếp các kế hoạch đang thực hiện. Khi thân kế hoạch phát sinh mục tiêu con, sự kiện nội bộ vẫn gắn với ý định hiện tại và kế hoạch được chọn cho mục tiêu con được đưa lên đỉnh ngăn xếp~\cite{ref-37}. Khi kế hoạch con kết thúc, tác tử trở lại kế hoạch bên dưới. Một sự kiện bên ngoài, chẳng hạn sự kiện do thay đổi niềm tin, có thể tạo một ý định mới~\cite{ref-37}.
+
+\begin{figure}
+\centering
+\includegraphics[width=6.18in,height=\textheight]{figures/fig-1-6.png}
+\caption{Chu trình diễn giải AgentSpeak(L).}\label{fig:1-6}
+\end{figure}
+
+Hình~\ref{fig:1-6} dùng sơ đồ của Machado và Bordini (2002) để mô tả chu trình diễn giải của AgentSpeak(L)~\cite{ref-37}. Cảm nhận từ môi trường có thể cập nhật niềm tin và sinh sự kiện. Bộ thông dịch chọn sự kiện (\(S_{e}\)), tìm các kế hoạch có sự kiện kích hoạt phù hợp và xét ngữ cảnh để chọn kế hoạch áp dụng được (\(S_{o}\)). Kế hoạch này tạo hoặc cập nhật ý định. Sau đó, bộ thông dịch chọn ý định (\(S_{i}\)) để thực hiện bước kế tiếp, chẳng hạn tác động lên môi trường, truy vấn niềm tin hoặc tạo mục tiêu con~\cite{ref-37}.
+
+\begin{figure}
+\centering
+\includegraphics[width=4.1732in,height=\textheight]{figures/fig-1-7.png}
+\caption{Kế hoạch AgentSpeak cho robot thăm dò Sao Hỏa.}\label{fig:1-7}
+\end{figure}
+
+Các kế hoạch cho robot thăm dò Sao Hỏa ở Hình~\ref{fig:1-7} là một ví dụ về AgentSpeak~\cite{ref-29}. Kế hoạch đầu tiên được xét khi niềm tin green\_patch(Rock) xuất hiện và được áp dụng nếu tác tử chưa tin rằng pin đang yếu. Kế hoạch truy vấn tọa độ mẫu đá bằng ?location rồi đặt mục tiêu di chuyển tới mẫu và kiểm tra nó. Với sự kiện +!traverse, hai kế hoạch kiểm tra hai điều kiện khác nhau về độ an toàn của đường đi, vì vậy cùng một mục tiêu có thể dẫn đến những hành động khác nhau tùy vào thông tin hiện có~\cite{ref-29}.
+
+Trong JaCaMo, CArtAgO cung cấp mô hình lập trình cho chiều môi trường~\cite{ref-2}. Tác tử có thể dùng artifact để đọc thông tin, thao tác trên tài nguyên hoặc phối hợp với tác tử khác. Khi nhiều tác tử dùng chung một artifact, chúng tương tác qua trạng thái và các quy tắc của artifact. Cách tổ chức này phân biệt quyết định chọn hành động của tác tử với cách môi trường thực hiện hành động ấy~\cite{ref-10}.
+
+CArtAgO tổ chức môi trường thành các workspace, mỗi workspace tập hợp những artifact và tác tử tham gia, kể cả khi môi trường được phân bố qua nhiều nút. Một tác tử có thể tham gia nhiều workspace và tìm, tạo hoặc loại bỏ artifact qua những thao tác mà workspace cung cấp~\cite{ref-38}. Các artifact mà tác tử có thể sử dụng quyết định những hành động môi trường khả dụng tại thời điểm đó. Kiểu artifact quy định cấu trúc và thao tác chung, còn định danh chỉ ra thể hiện cụ thể mà tác tử muốn sử dụng hoặc quan sát~\cite{ref-38}.
+
+Giao diện của artifact cung cấp các thao tác (operation) mà tác tử có thể yêu cầu, trong đó một số thao tác làm thay đổi trạng thái của artifact~\cite{ref-10}. Tác tử đọc những phần đã được công bố của trạng thái qua thuộc tính quan sát được (observable property). Artifact còn có thể phát tín hiệu (signal) để thông báo một sự kiện. Vì vậy, thuộc tính cho biết giá trị hiện hành, còn tín hiệu cho biết điều gì vừa xảy ra~\cite{ref-38}.
+
+\begin{figure}
+\centering
+\includegraphics[width=5.5906in,height=\textheight]{figures/fig-1-8.png}
+\caption{Giao diện artifact đấu giá.}\label{fig:1-8}
+\end{figure}
+
+Artifact trong Hình~\ref{fig:1-8} thuộc ca xây nhà, trong đó chủ nhà Giacomo tạo một cuộc đấu giá cho từng công việc xây dựng~\cite{ref-39}. Mỗi công ty có thể đọc mô tả công việc, mức giá tối đa, bên đang dẫn đầu và giá tốt nhất, rồi gọi thao tác bid để gửi giá. Nhiều công ty có thể theo dõi cùng một cuộc đấu giá. Các cuộc đấu giá dùng chung giao diện nhưng mỗi thể hiện giữ dữ liệu riêng của nó~\cite{ref-39}.
+
+Một tác tử bắt đầu theo dõi artifact bằng focus với định danh của artifact đó. Khi kết hợp với Jason, các thuộc tính quan sát được trở thành belief của tác tử và được cập nhật khi giá trị thay đổi~\cite{ref-38}. Tín hiệu cũng có thể làm phát sinh sự kiện để tác tử chọn kế hoạch phù hợp. Tín hiệu không tự động được lưu thành belief~\cite{ref-38}.
+
+\begin{figure}
+\centering
+\includegraphics[width=4.6457in,height=\textheight]{figures/fig-1-9.png}
+\caption{Định nghĩa artifact Counter.}\label{fig:1-9}
+\end{figure}
+
+Ví dụ Counter ở Hình~\ref{fig:1-9} cho thấy sự khác biệt giữa giá trị và sự kiện quan sát từ artifact~\cite{ref-38}. Khi khởi tạo, Counter công bố thuộc tính count với giá trị 0. Mỗi lần thực hiện inc, bộ đếm tăng và artifact phát tín hiệu tick. Tác tử đang theo dõi có thể đọc count để biết giá trị hiện hành hoặc phản ứng với tick khi có một lần tăng.
+
+\subsection{Mô hình tổ chức Moise}\label{sec:1-3-4}
+
+Moise+ mô hình hóa cách một tập tác tử phối hợp để đạt mục tiêu chung~\cite{ref-11}. Đặc tả tổ chức (Organisational Specification, OS) gồm đặc tả cấu trúc (Structural Specification, SS), đặc tả chức năng (Functional Specification, FS) và đặc tả nghĩa vụ (Deontic Specification, DS). Ba phần lần lượt xác định vị trí và quan hệ trong tổ chức, cách phân rã mục tiêu chung, và quyền hoặc nghĩa vụ cam kết thực hiện từng phần công việc~\cite{ref-40}.
+
+Đặc tả cấu trúc của Moise+ xác định vai trò và cách tập hợp các vai trò thành nhóm. Quan hệ chuyên biệt hóa cho phép một vai trò kế thừa đặc điểm của vai trò tổng quát, còn các quan hệ xã hội mô tả khả năng biết đến, giao tiếp hoặc thực thi quyền hạn đối với tác tử ở vai trò khác~\cite{ref-40}. Mỗi nhóm quy định các vai trò có thể cùng được đảm nhiệm và giới hạn số tác tử của từng vai trò. Ví dụ, nhóm phòng ngự yêu cầu một thủ môn và ba hậu vệ. Quyền hạn của thủ môn đối với hậu vệ chỉ áp dụng trong nhóm phòng ngự, còn quyền hạn của huấn luyện viên có thể vươn tới những nhóm khác~\cite{ref-40}.
+
+Đặc tả chức năng tổ chức mục tiêu chung thành các lược đồ phối hợp (social scheme). Mỗi lược đồ có mục tiêu gốc và các kế hoạch phân rã mục tiêu. Phép phân rã tuần tự yêu cầu đạt các mục tiêu con theo thứ tự, phép lựa chọn yêu cầu đạt một trong các mục tiêu thay thế và phép song song yêu cầu đạt tất cả nhưng cho phép thực hiện đồng thời~\cite{ref-40}. Một mission gom những mục tiêu có liên quan thành phần việc mà tác tử có thể cam kết thực hiện~\cite{ref-40}.
+
+\begin{figure}
+\centering
+\includegraphics[width=5.9843in,height=\textheight]{figures/fig-1-10.png}
+\caption{Lược đồ mục tiêu của phương án tấn công biên.}\label{fig:1-10}
+\end{figure}
+
+Trong lược đồ ở Hình~\ref{fig:1-10}~\cite{ref-40}, mục tiêu ghi bàn được phân rã thành những bước như giành bóng, đưa bóng tới khu vực tấn công và dứt điểm. Mission m3 gắn việc có mặt trong khu vực cầu môn đối phương và dứt điểm với mục tiêu chung là ghi bàn.
+
+Đặc tả nghĩa vụ kết nối vai trò với mission. Một quyền (permission) cho phép tác tử giữ vai trò tương ứng cam kết với mission, còn nghĩa vụ (obligation) yêu cầu cam kết khi luật áp dụng~\cite{ref-40}. Trong lược đồ tấn công biên, hậu vệ được phép cam kết với m1, còn tiền vệ và tiền đạo lần lượt có nghĩa vụ với m2 và m3. Thứ tự thực hiện vẫn do lược đồ quy định, chẳng hạn tiền vệ theo đuổi mục tiêu có mặt ở giữa sân sau khi mục tiêu giành bóng đã đạt~\cite{ref-40}.
+
+Thực thể tổ chức (Organisational Entity, OE) là một thể hiện của đặc tả. OE ghi nhận các nhóm đã tạo, tác tử đang đảm nhiệm từng vai trò và các cam kết đã hình thành~\cite{ref-40}. Vì các quan hệ này thay đổi khi hệ chạy, một nhóm đã được tạo vẫn có thể chưa đáp ứng đủ bội số.
+
+\begin{figure}
+\centering
+\includegraphics[width=4.4252in,height=\textheight]{figures/fig-1-11.png}
+\caption{Thể hiện nhóm phòng ngự trong S-Moise+.}\label{fig:1-11}
+\end{figure}
+
+Thể hiện nhóm phòng ngự ở Hình~\ref{fig:1-11}~\cite{ref-40} có tác tử Marcos đảm nhiệm vai trò thủ môn, nhưng chưa có hậu vệ nào so với mức tối thiểu là ba. Ví dụ này cho thấy cách dùng đặc tả làm tiêu chí và dùng dữ liệu của thực thể tổ chức để đánh giá nhóm tại một thời điểm.
+
 \section{Kiểm chứng hệ thống đa tác tử}\label{sec:1-6}
 
 Kiểm chứng mô hình (model checking) xem xét hành vi của hệ thống thông qua một mô hình chuyển trạng thái. Trong hệ đa tác tử, cách mô hình hóa lịch thực thi ảnh hưởng đến những hành vi được xét~\cite{ref-19}. Kiểm chứng khi thực thi (runtime verification) rút kết luận từ vết của một lần chạy cụ thể~\cite{ref-5}. Vì vậy, dữ kiện môi trường nằm ngoài phạm vi quan sát có thể làm giới hạn kết luận của bộ kiểm chứng~\cite{ref-23}.
@@ -727,6 +715,7 @@ Phân biệt cú pháp cụ thể, cấu trúc mô hình và ngữ nghĩa giúp 
 
 Vết thực thi, snapshot và checkpoint giúp phân biệt diễn biến của chương trình với phần dữ liệu được ghi nhận khi kiểm chứng. Phạm vi kết luận phụ thuộc vào những dữ kiện mà bộ giám sát có thể quan sát~\cite{ref-23}. Chương 2 vận dụng sự phân biệt này để kiểm tra ràng buộc và đánh giá tiến độ thực hiện mục tiêu trên JaCaMo.
 
+\addtocontents{toc}{\protect\newpage}
 \chapter{PHƯƠNG PHÁP ĐẶC TẢ VÀ KIỂM CHỨNG HỆ THỐNG ĐA TÁC TỬ}\label{sec:2}
 
 Phương pháp kiểm chứng trên USE mô tả cùng một hệ thống JaCaMo từ hai góc nhìn. Góc nhìn trạng thái hệ thống (System State) ghi nhận các đối tượng, giá trị và quan hệ hiện có, còn góc nhìn hướng mục tiêu (Goal-Oriented) cho biết các mục tiêu và nhiệm vụ cần đánh giá. Ở mỗi checkpoint, trạng thái CSL cung cấp dữ liệu để liên kết hai góc nhìn.
