@@ -506,7 +506,7 @@ Nếu tự đặt vé, Mike cần thẻ tín dụng để thanh toán, được 
 \begin{figure}
 \centering
 \includegraphics[width=6.063in,height=.75\textheight]{figures/fig-1-13.png}
-\caption[Mô hình University Travel Reimbursement.]{Mô hình University Travel Reimbursement~\cite{ref-12}~\cite{ref-41}.}\label{fig:1-13}
+\caption[Mô hình University Travel Reimbursement.]{Mô hình University Travel Reimbursement~\cite{ref-41}.}\label{fig:1-13}
 \end{figure}
 
 \section{Mô hình hoá UML/OCL trên USE}\label{sec:1-5}
@@ -627,7 +627,7 @@ Hình~\ref{fig:1-6} minh họa chu trình diễn giải của AgentSpeak(L)~\cit
 Đoạn mã~\ref{code:mars-agent} minh họa cách robot thăm dò Sao Hỏa chọn kế hoạch dựa vào thông tin hiện có~\cite{ref-29}. Khi phát hiện một mẫu đá và chưa có thông tin rằng pin yếu, kế hoạch đầu tiên truy vấn tọa độ, yêu cầu di chuyển đến vị trí đó rồi kiểm tra mẫu~\cite{ref-29}. Khi xử lý mục tiêu di chuyển, robot dùng các kế hoạch khác nhau tùy đường đi an toàn hay không; dấu ba chấm giữ chỗ cho phần xử lý không được trình bày trong ví dụ gốc~\cite{ref-29}.
 
 \par\noindent\begin{minipage}{\linewidth}
-\thesiscodetitle{code:mars-agent}{Kế hoạch AgentSpeak cho robot thăm dò Sao Hỏa}
+\thesiscodetitle{code:mars-agent}{Kế hoạch AgentSpeak cho robot thăm dò Sao Hỏa~\cite{ref-29}.}
 \begin{thesiscode}
 +green_patch(Rock)
    : not battery_charge(low)
@@ -641,7 +641,6 @@ Hình~\ref{fig:1-6} minh họa chu trình diễn giải của AgentSpeak(L)~\cit
    : not safe_path(Coords)
    <- ...
 \end{thesiscode}
-\thesissource{\cite{ref-29}}
 \end{minipage}\par
 
 CArtAgO cung cấp mô hình lập trình môi trường của JaCaMo~\cite{ref-2}. Qua một hiện vật, tác tử có thể đọc thông tin, sử dụng tài nguyên hoặc phối hợp với các tác tử cùng dùng hiện vật đó~\cite{ref-10}. Một không gian làm việc tập hợp các hiện vật và tác tử tham gia~\cite{ref-38}. Tác tử có thể tham gia nhiều không gian làm việc và dùng các thao tác của chúng để tìm, tạo hoặc loại bỏ hiện vật~\cite{ref-38}. Kiểu hiện vật quy định các thao tác dùng chung; định danh cho biết tác tử muốn sử dụng hoặc quan sát thể hiện cụ thể nào~\cite{ref-38}.
@@ -753,17 +752,23 @@ Từ các kiến thức nền tảng ở Chương~\ref{sec:1}, chương này tr�
 
 \section{Tổng quan phương pháp}\label{sec:2-3}
 
-JCM2USE giải quyết việc đưa dữ liệu của hệ JaCaMo đang chạy vào USE để kiểm tra tính hợp lệ của trạng thái và theo dõi tiến độ mục tiêu trong cùng một lần chạy. CSL cung cấp mô hình trạng thái, còn iStar mở rộng xác định các mục tiêu và nhiệm vụ được đánh giá từ trạng thái cùng lịch sử quan sát. Hình~\ref{fig:method-overview} trình bày bốn hoạt động chính, gồm hai hoạt động chuẩn bị đặc tả trước khi chạy và hai hoạt động ánh xạ, kiểm chứng tại mỗi điểm kiểm tra.
+JCM2USE giúp kiểm tra dữ liệu của hệ JaCaMo đang chạy và theo dõi các công việc đã tiến triển đến đâu. Hình~\ref{fig:method-overview} trình bày luồng thực hiện, từ việc xác định yêu cầu và chuẩn bị đặc tả đến thu thập dữ liệu, kiểm chứng và xử lý kết quả.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.90\linewidth]{figures/jcm2use-method-overview.pdf}
+\includegraphics[width=\linewidth]{figures/jcm2use-method-overview.png}
 \caption{Tổng quan phương pháp JCM2USE.}\label{fig:method-overview}
 \end{figure}
 
-Ở bước thứ nhất, người đặc tả chọn các khái niệm nghiệp vụ và tổ chức cần quan sát, rồi biểu diễn chúng trong CSL bằng thực thể, ngữ cảnh, vai trò, thuộc tính và liên kết. Các bất biến OCL xác định những điều kiện mà trạng thái hợp lệ phải thỏa. USE biên dịch đặc tả thành mô hình có kiểu, dùng để xác định những đối tượng và liên kết có thể được dựng từ JaCaMo. Mục~\ref{sec:2-4} trình bày cấu trúc CSL và cách đưa cấu trúc đó vào USE. Bước thứ hai dùng chính các kiểu CSL đã khai báo để xác định ngữ cảnh của mục tiêu và nhiệm vụ trong mô hình iStar mở rộng. Điều kiện của mục tiêu mô tả bằng chứng cần quan sát để xác nhận một kết quả hoặc kiểm tra việc duy trì kết quả đó. Tiền và hậu điều kiện của nhiệm vụ mô tả trạng thái cho phép theo dõi nhiệm vụ và trạng thái cung cấp bằng chứng hoàn thành. Các quan hệ giữa phần tử cho biết cách tổng hợp kết quả cấp dưới thành kết quả cấp trên. Bộ kiểm chứng có thể áp dụng đặc tả này riêng cho từng đối tượng phù hợp với ngữ cảnh (Mục~\ref{sec:2-5}).
+Quá trình bắt đầu từ yêu cầu nghiệp vụ và cách tổ chức của hệ thống. Người đặc tả chọn những đối tượng, thuộc tính, vai trò và quan hệ cần theo dõi, rồi mô tả chúng bằng CSL cùng các bất biến OCL. USE đọc và biên dịch đặc tả để tạo mô hình CSL, làm cơ sở đưa dữ liệu thực thi vào đúng cấu trúc đã khai báo. Cách xây dựng mô hình này được trình bày ở Mục~\ref{sec:2-4}.
 
-Bước thứ ba kết nối các đặc tả với lần chạy. Người đặc tả chọn nguồn của từng thuộc tính trong cấu hình ánh xạ trước khi khởi chạy. Tại mỗi điểm kiểm tra, bộ thu ghi dữ liệu JaCaMo trong phạm vi quan sát, sau đó USE dùng cấu hình thuộc tính cùng các luật dựng quan hệ để cập nhật trạng thái CSL. Nhờ định danh ổn định, các ảnh kế tiếp cập nhật cùng một đối tượng. Những điều kiện cần đối chiếu hai thời điểm được đánh giá từ trạng thái trước và sau lần cập nhật. Mục~\ref{sec:2-6} trình bày dữ liệu nguồn, quy tắc ánh xạ và cách đồng bộ trạng thái. Ở bước cuối, USE kiểm tra các bất biến trên trạng thái vừa dựng và cập nhật kết quả mục tiêu và nhiệm vụ theo điều kiện cùng lịch sử của từng ngữ cảnh. USE tổng hợp kết quả để quyết định cho JaCaMo tiếp tục hay duy trì trạng thái tạm dừng, kể cả trường hợp ảnh chụp hoặc phép chiếu chưa cung cấp đủ căn cứ. Công cụ gửi phản hồi về đúng điểm kiểm tra đang chờ. Mục~\ref{sec:2-7} trình bày cách đánh giá và điều kiện ra quyết định trước khi vòng quan sát tiếp theo bắt đầu.
+Từ các kiểu đã có trong mô hình CSL, người đặc tả xây dựng mô hình iStar mở rộng để xác định mục tiêu, nhiệm vụ và những điều kiện dùng để đánh giá chúng. Chẳng hạn, một nhiệm vụ cần có điều kiện cho biết khi nào có thể bắt đầu theo dõi và điều kiện cung cấp bằng chứng đã hoàn thành. Các quan hệ trong mô hình xác định những công việc nào góp phần đạt mục tiêu chung. Nhờ dùng cùng mô hình CSL, các điều kiện có thể được đánh giá riêng cho từng đối tượng của hệ thống (Mục~\ref{sec:2-5}).
+
+Khi hệ thống JaCaMo chạy, cấu hình ánh xạ XML chỉ ra dữ liệu nào được đưa vào từng thuộc tính CSL. Tại điểm kiểm tra, hệ thống tạm dừng để bộ thu ghi lại dữ liệu trong phạm vi quan sát, sau đó USE cập nhật các đối tượng, thuộc tính và liên kết tương ứng. Cùng một đối tượng được nhận diện qua các lần cập nhật để giữ lịch sử riêng; trạng thái ngay trước và sau cập nhật cũng được giữ lại cho các điều kiện cần so sánh hai thời điểm. Đây là bước thu ảnh và ánh xạ trạng thái trong hình, được trình bày chi tiết ở Mục~\ref{sec:2-6}.
+
+Trên dữ liệu đã nhận, USE kiểm tra bất biến OCL và đánh giá mục tiêu, nhiệm vụ dựa vào các điều kiện cùng lịch sử quan sát. Nếu đủ căn cứ đánh giá và không có vi phạm cần dừng, công cụ trả \texttt{APPROVE} để JaCaMo tiếp tục. Khi xác định được vi phạm, công cụ trả \texttt{HOLD\_FAILURE}; khi chưa đủ căn cứ kiểm chứng, công cụ trả \texttt{HOLD\_UNVERIFIED}. Hai trường hợp sau duy trì trạng thái tạm dừng và ghi nhận thông tin để xem xét nguyên nhân. Quy tắc đánh giá và tổng hợp quyết định được trình bày ở Mục~\ref{sec:2-7}.
+
+Sau một quyết định cho tiếp tục, nếu lần chạy chưa kết thúc, hệ thống thực hiện công việc rồi quay lại bước thu ảnh ở điểm kiểm tra tiếp theo. Khi lần chạy kết thúc, kết quả và vết kiểm chứng được lưu để xem lại hoặc đánh giá lại.
 
 \section{Đặc tả CSL trong USE}\label{sec:2-4}
 
