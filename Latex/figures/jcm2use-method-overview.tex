@@ -1,0 +1,67 @@
+% Biên dịch bằng XeLaTeX. Kích thước trang phù hợp với khổ chữ của khóa luận.
+\documentclass[10pt]{article}
+\usepackage[paperwidth=160mm,paperheight=105mm,margin=1mm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{texgyretermes-regular.otf}
+  {\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold]}
+  {\setmainfont{Times New Roman}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+
+\definecolor{ink}{HTML}{192A3E}
+\definecolor{muted}{HTML}{40556B}
+\definecolor{line}{HTML}{63778E}
+\definecolor{accent}{HTML}{176463}
+\definecolor{prepbackground}{HTML}{EDF2F7}
+\definecolor{runbackground}{HTML}{EFF7F6}
+
+\begin{document}
+\centering
+\begin{tikzpicture}[
+  x=1mm,y=-1mm,font=\fontsize{9.5}{11.6}\selectfont,text=ink,
+  phase/.style={anchor=west,font=\fontsize{10.4}{12}\selectfont\bfseries},
+  box/.style={align=center,inner xsep=1.8mm,inner ysep=2.1mm,
+              rounded corners=1.5mm,draw=line,line width=.55pt,fill=white},
+  prepare/.style={box,text width=38mm,minimum height=17.5mm},
+  config/.style={box,densely dashed,text width=27mm,minimum height=12mm},
+  runtime/.style={prepare,draw=accent,minimum height=20mm},
+  source/.style={box,draw=accent,text width=27mm,minimum height=20mm},
+  outcome/.style={box,draw=accent,text width=95mm,minimum height=12.5mm},
+  flow/.style={-{Latex[length=1.9mm,width=1.3mm]},draw=line,line width=.65pt},
+  reply/.style={flow,draw=accent,line width=.9pt},
+  edge label/.style={inner sep=0.7mm,align=center,
+                     font=\fontsize{8.1}{9.5}\selectfont,text=muted},
+  data label/.style={edge label,fill=runbackground}
+]
+\path[use as bounding box] (0,0) rectangle (157,102);
+\fill[prepbackground,rounded corners=2mm] (0,0) rectangle (157,34.5);
+\fill[runbackground,rounded corners=2mm] (0,45.5) rectangle (157,102);
+
+\node[phase] at (3.5,5.8) {Trước khi chạy};
+\node[config] (mapping) at (18.5,21.5) {\textbf{Ánh xạ XML}\\Tương ứng thuộc tính};
+\node[prepare] (csl) at (72,21.5) {\textbf{1. Đặc tả CSL}\\Kiểu, thuộc tính và liên kết\\Bất biến OCL};
+\node[prepare] (istar) at (133,21.5) {\textbf{2. Đặc tả iStar mở rộng}\\Goal/Task, điều kiện OCL\\Ngữ cảnh theo kiểu CSL};
+
+\node[phase,text=accent] at (3.5,50.5) {Tại mỗi checkpoint};
+\node[source] (jacamo) at (18.5,67) {\textbf{JaCaMo}\\Giữ thực thi\\và thu ảnh chụp};
+\node[runtime] (projection) at (72,67) {\textbf{3. Ánh xạ trạng thái}\\\textbf{JaCaMo sang CSL}\\Dựng đối tượng và liên kết\\Bảo toàn định danh};
+\node[runtime] (verify) at (133,67) {\textbf{4. Kiểm chứng}\\\textbf{và phản hồi}\\Kiểm tra bất biến OCL\\Goal/Task theo lịch sử};
+\node[outcome] (decision) at (104,92) {\textbf{Quyết định của USE tại checkpoint}\\Cho tiếp tục \quad\textbar{}\quad Giữ dừng (vi phạm hoặc chưa đủ căn cứ)};
+
+\draw[flow] (csl.east) -- node[edge label,above] {Kiểu CSL} (istar.west);
+\draw[flow] (mapping.south) -- (18.5,39) -| ([xshift=-14mm]projection.north);
+\draw[flow] (csl.south) -- (projection.north);
+\node[data label,anchor=west] at (73.5,51) {Mô hình CSL};
+\draw[flow] (istar.south) -- (verify.north);
+\node[data label,anchor=west] at (134.5,51) {Mô hình iStar};
+
+\draw[flow] (jacamo.east) -- node[data label,above] {Ảnh chụp\\JaCaMo} (projection.west);
+\draw[flow] (projection.east) -- node[data label,above] {Trạng thái\\CSL} (verify.west);
+\draw[flow] (verify.south) -- (verify.south |- decision.north);
+\draw[reply] (decision.west) -- node[data label,below,text=accent] {Phản hồi}
+    (jacamo.center |- decision.west) -- (jacamo.south);
+\end{tikzpicture}
+\end{document}
