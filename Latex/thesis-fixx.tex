@@ -344,8 +344,7 @@ newOrder.to.buy(100.shares.of('IBM')) {
 }
 \end{thesiscode}
 \end{minipage}
-\caption{Hai cách biểu đạt lệnh giao dịch bằng DSL.}\label{fig:1-1}
-\thesissource{Ghosh~\cite{ref-43}}
+\caption[Hai cách biểu đạt lệnh giao dịch bằng DSL.]{Hai cách biểu đạt lệnh giao dịch bằng DSL~\cite{ref-43}}\label{fig:1-1}
 \end{figure}
 
 Trong Hình~\ref{fig:1-1}(a), lệnh mua cổ phiếu IBM ở giá 100 cho tài khoản NOMURA dùng cú pháp riêng của DSL bên ngoài~\cite{ref-43}. Ở Hình~\ref{fig:1-1}(b), người viết dùng cú pháp Groovy để đặt mua 100 cổ phiếu IBM với giá giới hạn 300, chỉ định khớp toàn bộ số lượng và cách tính giá trị lệnh~\cite{ref-43}.
@@ -359,8 +358,7 @@ Cú pháp cụ thể (concrete syntax) quy định hình thức người dùng v
 \begin{figure}
 \centering
 \includegraphics[width=3.189in,height=.75\textheight]{figures/fig-1-2.png}
-\caption{Phân tích cú pháp của biểu thức a\%b+c.}\label{fig:1-2}
-\thesissource{\cite{ref-30}}
+\caption[Phân tích cú pháp của biểu thức a\%b+c.]{Phân tích cú pháp của biểu thức a\%b+c~\cite{ref-30}}\label{fig:1-2}
 \end{figure}
 
 Hình~\ref{fig:1-2} minh họa hai cách phân tích cùng biểu thức a\%b+c~\cite{ref-30}. Cây bên trái nhóm a\%b trước khi cộng với c, còn cây bên phải nhóm b+c thành toán hạng của phép \%~\cite{ref-30}. Khi phép \% có độ ưu tiên cao hơn phép cộng, bộ phân tích chọn cách nhóm thứ nhất~\cite{ref-30}.
@@ -372,8 +370,7 @@ Có thể hình dung bốn tầng qua ví dụ UML sau, dựa trên kiến trúc
 \begin{figure}
 \centering
 \includegraphics[width=5.9843in,height=.75\textheight]{figures/fig-1-3.png}
-\caption{Liên kết trong siêu mô hình UML.}\label{fig:1-3}
-\thesissource{\cite{ref-14}}
+\caption[Liên kết trong siêu mô hình UML.]{Liên kết trong siêu mô hình UML~\cite{ref-14}}\label{fig:1-3}
 \end{figure}
 
 Hình~\ref{fig:1-3} minh họa cách UML mô tả liên kết trong siêu mô hình~\cite{ref-14}. Bội số \texttt{2..*} của \texttt{memberEnd} yêu cầu mỗi liên kết (\texttt{Association}) có ít nhất hai đầu, mỗi đầu được mô tả bằng một \texttt{Property}~\cite{ref-14}. Lớp liên kết (\texttt{AssociationClass}) kết hợp đặc điểm của liên kết và của lớp để biểu diễn một liên kết có thuộc tính riêng~\cite{ref-14}.
@@ -387,8 +384,7 @@ Khi đã có ngữ pháp, cần một công cụ tự động đọc văn bản 
 \begin{figure}
 \centering
 \includegraphics[width=5.1969in,height=.75\textheight]{figures/fig-1-4.png}
-\caption{Ngữ pháp Ex trong ANTLR.}\label{fig:1-4}
-\thesissource{\cite{ref-30}}
+\caption[Ngữ pháp Ex trong ANTLR.]{Ngữ pháp Ex trong ANTLR~\cite{ref-30}}\label{fig:1-4}
 \end{figure}
 
 Trong ngữ pháp Ex ở Hình~\ref{fig:1-4}, quy tắc \texttt{ID} nhận diện định danh và \texttt{WS} bỏ qua khoảng trắng~\cite{ref-30}. Với đầu vào \texttt{a=b+c;}, bộ phân tích từ vựng nhận ra các định danh \texttt{a}, \texttt{b}, \texttt{c}~\cite{ref-30}. Bộ phân tích cú pháp dựa vào \texttt{stat} để nhận diện phép gán, rồi dùng \texttt{expr} để đọc hai vế~\cite{ref-30}.
@@ -444,8 +440,7 @@ Trong siêu mô hình Ecore của Ayala và cộng sự, \texttt{Agent} và \tex
 \begin{figure}
 \centering
 \includegraphics[width=6.063in,height=.75\textheight]{figures/fig-1-12.png}
-\caption{Ký pháp iStar 2.0.}\label{fig:1-12}
-\thesissource{piStar~\cite{ref-41}}
+\caption[Ký pháp iStar 2.0.]{Ký pháp iStar 2.0~\cite{ref-41}}\label{fig:1-12}
 \end{figure}
 
 Trong Hình~\ref{fig:1-12}, hình dạng của phần tử nằm giữa hai đầu phụ thuộc cho biết kết quả cần được cung cấp thuộc kiểu nào~\cite{ref-41}. Chẳng hạn, \texttt{Dependum D} có hình chữ nhật của tài nguyên, còn \texttt{Dependum C} có hình lục giác của nhiệm vụ~\cite{ref-41}. Đường phụ thuộc qua \texttt{Dependum D} nối tới nhiệm vụ \texttt{Task B}, nhưng thứ được trông cậy vẫn là tài nguyên~\cite{ref-41}.
@@ -503,8 +498,7 @@ Có thể đọc sơ đồ từ quan hệ giữa các tác nhân để biết m�
 \begin{figure}
 \centering
 \includegraphics[width=6.063in,height=.75\textheight]{figures/fig-1-13.png}
-\caption{Mô hình University Travel Reimbursement.}\label{fig:1-13}
-\thesissource{Hướng dẫn iStar 2.0~\cite{ref-12}; mô hình piStar~\cite{ref-41}}
+\caption[Mô hình University Travel Reimbursement.]{Mô hình University Travel Reimbursement~\cite{ref-12}~\cite{ref-41}}\label{fig:1-13}
 \end{figure}
 
 Trong ví dụ \emph{University Travel Reimbursement} ở Hình~\ref{fig:1-13}, nghiên cứu sinh Mike White chuẩn bị đi công tác và cần làm thủ tục hoàn chi phí~\cite{ref-12}. Chuyến đi chỉ được xem là đã chuẩn bị (\texttt{Travel organized}) khi Mike vừa có phê duyệt vừa đặt xong chuyến đi, tương ứng với hai nhánh AND~\cite{ref-12}. Riêng việc đặt chuyến đi có hai phương án OR, đặt từng phần hoặc đặt theo gói~\cite{ref-12}.
@@ -522,15 +516,13 @@ Mô hình lớp quy định các kiểu đối tượng, thuộc tính, thao tá
 \begin{figure}
 \centering
 \includegraphics[width=5.7087in,height=.75\textheight]{figures/fig-1-14.png}
-\caption{Biểu đồ lớp của mô hình việc làm.}\label{fig:1-14}
-\thesissource{\cite{ref-16}}
+\caption[Biểu đồ lớp của mô hình việc làm.]{Biểu đồ lớp của mô hình việc làm~\cite{ref-16}}\label{fig:1-14}
 \end{figure}
 
 \begin{figure}
 \centering
 \includegraphics[width=4.9606in,height=.75\textheight]{figures/fig-1-15.png}
-\caption{Trạng thái đối tượng của mô hình việc làm.}\label{fig:1-15}
-\thesissource{\cite{ref-16}}
+\caption[Trạng thái đối tượng của mô hình việc làm.]{Trạng thái đối tượng của mô hình việc làm~\cite{ref-16}}\label{fig:1-15}
 \end{figure}
 
 Mô hình việc làm ở Hình~\ref{fig:1-14} gồm ba lớp \texttt{Person}, \texttt{Company} và \texttt{Job}~\cite{ref-16}. Mỗi đối tượng \texttt{Job} gắn một người lao động với một công ty, còn liên kết \texttt{BossWorker} biểu diễn quan hệ cấp trên và cấp dưới giữa các công việc~\cite{ref-16}. Hình~\ref{fig:1-15} cho thấy một trạng thái do tệp \texttt{twoRoleTC.cmd} tạo ra, trong đó Cher làm việc ở hai công ty nên có hai đối tượng \texttt{Job} với định danh và mức lương riêng~\cite{ref-16}.
@@ -577,8 +569,7 @@ Một bất biến được thỏa khi biểu thức cho kết quả \texttt{tru
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=6.0236in,height=.75\textheight]{figures/fig-1-16.png}
-\caption{Trạng thái đối tượng và kết quả OCL trong USE.}\label{fig:1-16}
-\thesissource{\cite{ref-4}}
+\caption[Trạng thái đối tượng và kết quả OCL trong USE.]{Trạng thái đối tượng và kết quả OCL trong USE~\cite{ref-4}}\label{fig:1-16}
 \end{figure}
 
 USE (UML-based Specification Environment) nạp mô hình lớp UML/OCL, xây dựng trạng thái đối tượng và kiểm tra các biểu thức trên trạng thái đó~\cite{ref-4}. Ở Hình~\ref{fig:1-16}, biểu đồ đối tượng hiển thị dữ liệu, mục \texttt{Class Invariants} liệt kê kết quả và \texttt{Evaluation Browser} cho thấy các giá trị được dùng khi tính một biểu thức~\cite{ref-4}.
@@ -602,8 +593,7 @@ Lập trình hệ đa tác tử cần mô tả cách tác tử chọn hành đ�
 \includegraphics[width=.74\linewidth,height=.32\textheight]{figures/fig-1-5-a.png}
 \par\smallskip
 \includegraphics[width=\linewidth,height=.39\textheight]{figures/fig-1-5-b.png}
-\caption{Siêu mô hình JaCaMo.}\label{fig:1-5}
-\thesissource{\cite{ref-2}}
+\caption[Siêu mô hình JaCaMo.]{Siêu mô hình JaCaMo~\cite{ref-2}}\label{fig:1-5}
 \end{figure}
 
 Hình~\ref{fig:1-5} mô tả ba chiều của JaCaMo~\cite{ref-2}. Ở chiều tác tử, sự kiện kích hoạt kế hoạch, trong đó có thể có nhiều hành động~\cite{ref-2}. Ở chiều môi trường, không gian làm việc (workspace) chứa hiện vật (artifact), tức thành phần mà tác tử dùng để quan sát dữ liệu hoặc gọi thao tác~\cite{ref-10}. Ở chiều tổ chức, nhóm tập hợp các vai trò và lược đồ tổ chức các mục tiêu qua những phần việc có thể giao cho tác tử~\cite{ref-2}. Khi một tác tử thực hiện hành động, ba chiều này giúp xác định thay đổi nằm ở thông tin tác tử sử dụng, trong môi trường hay ở quan hệ tổ chức~\cite{ref-2}.
@@ -619,8 +609,7 @@ Một kế hoạch (plan) gồm sự kiện kích hoạt, điều kiện áp d�
 \begin{figure}
 \centering
 \includegraphics[width=6.18in,height=.75\textheight]{figures/fig-1-6.png}
-\caption{Chu trình diễn giải AgentSpeak(L).}\label{fig:1-6}
-\thesissource{\cite{ref-37}}
+\caption[Chu trình diễn giải AgentSpeak(L).]{Chu trình diễn giải AgentSpeak(L)~\cite{ref-37}}\label{fig:1-6}
 \end{figure}
 
 Hình~\ref{fig:1-6} minh họa chu trình diễn giải của AgentSpeak(L)~\cite{ref-37}. Cảm nhận từ môi trường có thể làm thay đổi niềm tin và tạo sự kiện~\cite{ref-37}. Bộ thông dịch chọn một sự kiện (\(S_e\)), tìm các kế hoạch phù hợp rồi chọn một kế hoạch có thể áp dụng (\(S_o\))~\cite{ref-37}. Sau khi tạo hoặc cập nhật ý định, bộ thông dịch chọn ý định (\(S_i\)) để thực hiện bước tiếp theo~\cite{ref-37}.
@@ -652,8 +641,7 @@ Giao diện của hiện vật cung cấp các thao tác (operation) mà tác t�
 \begin{figure}
 \centering
 \includegraphics[width=.75\linewidth,height=.60\textheight]{figures/fig-1-8.png}
-\caption{Giao diện hiện vật đấu giá.}\label{fig:1-8}
-\thesissource{\cite{ref-39}}
+\caption[Giao diện hiện vật đấu giá.]{Giao diện hiện vật đấu giá~\cite{ref-39}}\label{fig:1-8}
 \end{figure}
 
 Hình~\ref{fig:1-8} minh họa hiện vật đấu giá trong ví dụ xây nhà, nơi chủ nhà Giacomo mở một cuộc đấu giá cho từng công việc~\cite{ref-39}. Các công ty có thể đọc mô tả công việc, mức giá tối đa, bên đang dẫn đầu và giá tốt nhất rồi gọi thao tác \texttt{bid} để gửi giá~\cite{ref-39}. Các phiên dùng cùng giao diện nhưng dữ liệu của mỗi phiên được lưu riêng~\cite{ref-39}.
@@ -695,8 +683,7 @@ Moise+ mô hình hóa cách một tập tác tử phối hợp để đạt mụ
 \begin{figure}
 \centering
 \includegraphics[width=5.9843in,height=.75\textheight]{figures/fig-1-10.png}
-\caption{Lược đồ mục tiêu của phương án tấn công biên.}\label{fig:1-10}
-\thesissource{\cite{ref-40}}
+\caption[Lược đồ mục tiêu của phương án tấn công biên.]{Lược đồ mục tiêu của phương án tấn công biên~\cite{ref-40}}\label{fig:1-10}
 \end{figure}
 
 Trong lược đồ ở Hình~\ref{fig:1-10}~\cite{ref-40}, mục tiêu ghi bàn được phân rã thành những bước như giành bóng, đưa bóng tới khu vực tấn công và dứt điểm. Phần việc \texttt{m3} gắn việc có mặt trong khu vực cầu môn đối phương và dứt điểm với mục tiêu chung là ghi bàn. Đặc tả nghĩa vụ bổ sung cho lược đồ bằng cách kết nối vai trò với phần việc. Một quyền (permission) cho phép tác tử giữ vai trò tương ứng cam kết với phần việc, còn nghĩa vụ (obligation) yêu cầu cam kết khi luật áp dụng~\cite{ref-40}. Trong lược đồ tấn công biên, hậu vệ được phép cam kết với m1, còn tiền vệ và tiền đạo lần lượt có nghĩa vụ với m2 và m3. Thứ tự thực hiện vẫn do lược đồ quy định, chẳng hạn tiền vệ theo đuổi mục tiêu có mặt ở giữa sân sau khi mục tiêu giành bóng đã đạt~\cite{ref-40}.
@@ -704,8 +691,7 @@ Trong lược đồ ở Hình~\ref{fig:1-10}~\cite{ref-40}, mục tiêu ghi bàn
 \begin{figure}
 \centering
 \includegraphics[width=4.4252in,height=.75\textheight]{figures/fig-1-11.png}
-\caption{Thể hiện nhóm phòng ngự trong S-Moise+.}\label{fig:1-11}
-\thesissource{\cite{ref-40}}
+\caption[Thể hiện nhóm phòng ngự trong S-Moise+.]{Thể hiện nhóm phòng ngự trong S-Moise+~\cite{ref-40}}\label{fig:1-11}
 \end{figure}
 
 Thực thể tổ chức (Organisational Entity, OE) là một thể hiện của đặc tả. OE ghi nhận các nhóm đã tạo, tác tử đang đảm nhiệm từng vai trò và các cam kết đã hình thành~\cite{ref-40}. Vì những quan hệ này thay đổi khi hệ thống chạy, một nhóm đã được tạo vẫn có thể chưa đáp ứng bội số quy định trong đặc tả. Chẳng hạn, ở thời điểm được ghi nhận trong Hình~\ref{fig:1-11}~\cite{ref-40}, Marcos đã đảm nhiệm vai trò thủ môn trong nhóm phòng ngự nhưng nhóm vẫn thiếu cả ba hậu vệ so với yêu cầu tối thiểu.
@@ -764,8 +750,7 @@ Mô hình mục tiêu mô tả kết quả mà các chủ thể mong muốn. Mô
 \begin{figure}
 \centering
 \includegraphics[width=4.6063in,height=.75\textheight]{figures/fig-2-1.png}
-\caption{Siêu mô hình CSL.}\label{fig:2-1}
-\thesissource{\cite{ref-28}}
+\caption[Siêu mô hình CSL.]{Siêu mô hình CSL~\cite{ref-28}}\label{fig:2-1}
 \end{figure}
 
 \begin{quote}
@@ -828,8 +813,7 @@ Trong iStar, quan hệ tinh chỉnh AND cho biết mục tiêu cha cần tất c
 \begin{figure}
 \centering
 \includegraphics[width=5.1181in,height=.75\textheight]{figures/fig-2-3.png}
-\caption{Siêu mô hình iStar mở rộng.}\label{fig:2-3}
-\thesissource{\cite{ref-28}}
+\caption[Siêu mô hình iStar mở rộng.]{Siêu mô hình iStar mở rộng~\cite{ref-28}}\label{fig:2-3}
 \end{figure}
 
 Để đánh giá tiến độ trong khi thực thi, Nguyen và cộng sự gắn điều kiện đọc trạng thái vào mục tiêu và nhiệm vụ, đồng thời xác định cách đọc kết quả của mục tiêu qua thời gian~\cite{ref-28}. Hình~\ref{fig:2-3} trình bày lớp \texttt{Condition}, các liên kết \texttt{condition}, \texttt{precondition} và \texttt{postcondition}, cùng thuộc tính \texttt{goalType}~\cite{ref-28}. Lớp \texttt{Condition} biểu diễn điều kiện qua hai trường \texttt{condExpr} và \texttt{condLang}~\cite{ref-28}. Mỗi mục tiêu có tối đa một điều kiện, còn mỗi nhiệm vụ có tối đa một tiền điều kiện và một hậu điều kiện~\cite{ref-28}. Biểu thức OCL có thể đọc thuộc tính và điều hướng qua liên kết trong trạng thái CSL~\cite{ref-28}. Mô hình của Nguyen và cộng sự dùng tiền và hậu điều kiện để đánh giá nhiệm vụ tại từng bước~\cite{ref-28}. Trong bộ kiểm chứng JaCaMo, \textit{SnapshotVerifier} yêu cầu khai báo đúng một tiền điều kiện và một hậu điều kiện cho mỗi nhiệm vụ.
