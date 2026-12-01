@@ -69,7 +69,11 @@
 \renewcommand{\floatpagefraction}{.72}
 \setlength{\textfloatsep}{15pt plus 2pt minus 3pt}
 \captionsetup{font=normalsize,labelfont={bf,small},labelsep=space,justification=centering}
-\captionsetup[table]{position=top}
+\captionsetup[table]{position=top,skip=6pt}
+% Tighten the space around numbered tables without changing figure spacing.
+\newenvironment{thesistablefloat}
+  {\begin{table}[htbp]\vspace*{-6pt}}
+  {\par\vspace*{-6pt}\end{table}}
 \newfloat{thesisalgorithm}{H}{loa}
 \floatname{thesisalgorithm}{Thuật toán}
 \captionsetup[thesisalgorithm]{position=top,labelsep=colon,justification=raggedright,singlelinecheck=false,skip=4pt}
@@ -403,7 +407,7 @@ Tác nhân (Actor) biểu diễn một bên liên quan có mục tiêu riêng v�
 
 Trong đường bao của tác nhân, mục tiêu (Goal) mô tả kết quả muốn đạt, còn nhiệm vụ (Task) mô tả công việc có thể thực hiện để đạt kết quả đó~\cite{ref-12}. Tài nguyên (Resource) là vật thể hoặc thông tin cần dùng~\cite{ref-12}. Chất lượng (Quality) mô tả một đặc tính mong muốn của quá trình, kết quả hoặc tài nguyên~\cite{ref-12}. Bảng~\ref{tab:1-1} trình bày ký pháp của từng phần tử.
 
-\begin{table}[htbp]
+\begin{thesistablefloat}
 \centering
 \small
 \renewcommand{\arraystretch}{1.03}
@@ -431,7 +435,7 @@ Trong đường bao của tác nhân, mục tiêu (Goal) mô tả kết quả mu
 \bottomrule
 \end{tabular}
 \thesissource{Ký pháp iStar 2.0~\cite{ref-12}; chú giải~\cite{ref-28}; ký hiệu tài nguyên từ piStar~\cite{ref-41}}
-\end{table}
+\end{thesistablefloat}
 
 
 
@@ -449,7 +453,7 @@ Trong Hình~\ref{fig:1-12}, hình dạng của phần tử nằm giữa hai đ�
 
 Đường nối trên sơ đồ cho biết các bên cần nhau ra sao và các công việc góp phần đạt mục tiêu thế nào. Bảng~\ref{tab:istar-relations} trình bày các ký pháp đường nối của iStar 2.0~\cite{ref-12}.
 
-\begin{table}[htbp]
+\begin{thesistablefloat}
 \centering
 \small
 \renewcommand{\arraystretch}{1.08}
@@ -472,7 +476,7 @@ Trong Hình~\ref{fig:1-12}, hình dạng của phần tử nằm giữa hai đ�
 \bottomrule
 \end{tabular}
 \thesissource{Ký pháp iStar 2.0~\cite{ref-12}; chú giải~\cite{ref-28}; piStar~\cite{ref-41}}
-\end{table}
+\end{thesistablefloat}
 
 
 Quan hệ chuyên biệt hóa (is-a) nối tác nhân cụ thể hơn với tác nhân tổng quát hơn~\cite{ref-12}. Quan hệ tham gia (participates-in) cho biết một tác nhân tham gia vào tác nhân khác, chẳng hạn khi một tác tử đảm nhiệm một vai trò~\cite{ref-12}. Quan hệ phụ thuộc (Dependency) cho biết bên phụ thuộc (depender) cần bên được trông cậy (dependee) cung cấp kết quả nào, được ghi bằng phần tử được trông cậy (dependum)~\cite{ref-12}. Hai đầu của quan hệ cũng có thể gắn với các phần tử ý định cụ thể qua \texttt{dependerElmt} và \texttt{dependeeElmt}~\cite{ref-42}.
@@ -777,7 +781,7 @@ Khi nạp đặc tả CSL vào USE, CslFrontend.compile đọc và kiểm tra m�
 
 Bảng~\ref{tab:csl-notation} minh họa ký pháp các thành phần CSL~\cite{ref-28}. Trong biểu đồ, thuộc tính được đặt dưới tên kiểu và ghi dưới dạng tên kèm kiểu dữ liệu~\cite{ref-28}. Trong đặc tả CSL, dạng khai báo thuộc tính là \mbox{\texttt{attribute <Name> : <Type>;}} và dạng khai báo bất biến là \mbox{\texttt{context <Type> inv <Name>: <OCL>;}}. Các phần trong dấu ngoặc góc được thay bằng giá trị theo mô hình.
 
-\begin{table}[htbp]
+\begin{thesistablefloat}
 \centering
 \small
 \renewcommand{\arraystretch}{1.15}
@@ -795,7 +799,7 @@ Bảng~\ref{tab:csl-notation} minh họa ký pháp các thành phần CSL~\cite{
 \bottomrule
 \end{tabular}
 \thesissource{Chú giải CSL của Nguyen và cộng sự~\cite{ref-28}}
-\end{table}
+\end{thesistablefloat}
 
 \begin{figure}
 \centering
@@ -869,7 +873,7 @@ USE kiểm tra tệp cấu hình và đối chiếu với mô hình CSL trước
 
 Bảng~\ref{tab:2-1} trình bày các tương ứng dùng trong ca Auction. Ba nguồn tổ chức, nhóm và tác tử được nhận diện bằng tên định danh. Hiện vật của mỗi phiên cung cấp tên phiên cùng các giá trị quan sát về tiến trình và kết quả đấu giá.
 
-\begin{table}[htbp]
+\begin{thesistablefloat}
 \centering
 \small
 \setstretch{1.12}
@@ -894,7 +898,7 @@ Hiện vật kiểu AuctionArtifact & Tên và bốn thuộc tính quan sát & A
 \bottomrule
 \end{tabular}
 \thesissource{Cấu hình ánh xạ XML của ca Auction}
-\end{table}
+\end{thesistablefloat}
 
 \begin{samepage}
 
