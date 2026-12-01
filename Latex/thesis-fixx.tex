@@ -410,6 +410,8 @@ Khi nhiều bên tham gia một hệ thống, cần biết mỗi bên muốn đ�
 
 Trong đường bao của tác nhân, mục tiêu (Goal) mô tả kết quả muốn đạt, còn nhiệm vụ (Task) mô tả công việc có thể thực hiện để đạt kết quả đó~\cite{ref-12}. Tài nguyên (Resource) là vật thể hoặc thông tin cần dùng~\cite{ref-12}. Chất lượng (Quality) mô tả một đặc tính mong muốn của quá trình, kết quả hoặc tài nguyên~\cite{ref-12}. Bảng~\ref{tab:1-1} trình bày ký pháp của từng phần tử.
 
+Cách đọc các phần tử trong bảng dựa trên hướng dẫn iStar 2.0~\cite{ref-12}. Ký pháp minh họa sử dụng bộ ký hiệu trong chú giải của mô hình mở rộng~\cite{ref-28}, riêng ký hiệu tài nguyên dùng bộ ký hiệu của piStar~\cite{ref-41}.
+
 \begin{thesistablefloat}
 \centering
 \small
@@ -437,7 +439,6 @@ Trong đường bao của tác nhân, mục tiêu (Goal) mô tả kết quả mu
 \includegraphics[width=0.3661in,height=\textheight]{figures/tab-1-1-7.png} & Chất lượng & Đặc tính mong muốn của kết quả, công việc hoặc tài nguyên. \\
 \bottomrule
 \end{tabular}
-\thesissource{Ký pháp iStar 2.0~\cite{ref-12}; chú giải~\cite{ref-28}; ký hiệu tài nguyên từ piStar~\cite{ref-41}}
 \end{thesistablefloat}
 
 \begin{figure}
@@ -457,6 +458,8 @@ Trong Hình~\ref{fig:1-12}, hình dạng của phần tử nằm giữa hai đ�
 Quan hệ chuyên biệt hóa (is-a) nối tác nhân cụ thể hơn với tác nhân tổng quát hơn~\cite{ref-12}. Quan hệ tham gia (participates-in) cho biết một tác nhân tham gia vào tác nhân khác, chẳng hạn khi một tác tử đảm nhiệm một vai trò~\cite{ref-12}. Quan hệ phụ thuộc (Dependency) cho biết bên phụ thuộc (depender) cần bên được trông cậy (dependee) cung cấp kết quả nào, được ghi bằng phần tử được trông cậy (dependum)~\cite{ref-12}. Hai đầu của quan hệ cũng có thể gắn với các phần tử ý định cụ thể qua \texttt{dependerElmt} và \texttt{dependeeElmt}~\cite{ref-42}.
 
 Quan hệ tinh chỉnh (Refinement) nối mục tiêu hoặc nhiệm vụ cha với các phần tử con trong cùng phạm vi tác nhân~\cite{ref-12}. Vạch ngang ở đầu cha biểu thị tinh chỉnh AND, còn mũi tên hướng về cha biểu thị tinh chỉnh OR~\cite{ref-12}. Hai quy tắc được biểu diễn bằng công thức sau~\cite{ref-12}.
+
+Cách đọc các quan hệ tuân theo hướng dẫn iStar 2.0~\cite{ref-12}. Ký hiệu tinh chỉnh AND, OR, phụ thuộc và đóng góp dùng chú giải của mô hình mở rộng~\cite{ref-28}, các nét còn lại dùng bộ ký hiệu của piStar~\cite{ref-41}.
 
 \begin{thesistablefloat}
 \centering
@@ -480,7 +483,6 @@ Quan hệ tinh chỉnh (Refinement) nối mục tiêu hoặc nhiệm vụ cha v�
 \includegraphics[width=2.2cm,height=0.55cm]{figures/notation/istar-contribution.png} & Đóng góp & Mũi tên chỉ đến chất lượng. Nhãn make, help, hurt hoặc break cho biết mức tác động. \\
 \bottomrule
 \end{tabular}
-\thesissource{Ký pháp iStar 2.0~\cite{ref-12}; chú giải~\cite{ref-28}; piStar~\cite{ref-41}}
 \end{thesistablefloat}
 
 \begin{equation}\label{eq:istar-refinement-and}
@@ -538,13 +540,12 @@ Biểu đồ lớp cho biết đối tượng có những thuộc tính và liê
 Bất biến (invariant) là điều kiện phải đúng với mọi đối tượng thuộc lớp ngữ cảnh trong mỗi trạng thái hợp lệ~\cite{ref-15}. Ví dụ, có thể dùng bất biến để kiểm tra rằng một giá trị thuộc tính là duy nhất trong một phạm vi xác định~\cite{ref-15}.
 
 \par\noindent\begin{minipage}{\linewidth}
-\thesiscodetitle{code:unique-names}{Bất biến \textit{personNamesAreUnique}}
+\thesiscodetitle{code:unique-names}{Bất biến \textit{personNamesAreUnique}~\cite{ref-16}.}
 
 \begin{thesiscode}
 context p1:Person inv personNamesAreUnique:
     Person.allInstances->forAll(p2|p1.name=p2.name implies p1=p2)
 \end{thesiscode}
-\thesissource{\cite{ref-16}}
 \end{minipage}\par
 
 Đoạn mã~\ref{code:unique-names} minh họa bất biến \texttt{personNamesAreUnique} trong mô hình việc làm~\cite{ref-16}. Với mỗi cặp \texttt{p1} và \texttt{p2}, nếu tên trùng nhau thì hai biến phải chỉ đến cùng đối tượng, nghĩa là hai người khác nhau không thể có cùng tên~\cite{ref-16}.
@@ -552,14 +553,13 @@ context p1:Person inv personNamesAreUnique:
 Tiền điều kiện (precondition) và hậu điều kiện (postcondition) mô tả hợp đồng của một thao tác~\cite{ref-15}. Tiền điều kiện là điều bên gọi phải bảo đảm trước khi gọi thao tác, dựa trên đối tượng nhận và các tham số~\cite{ref-15}. Hậu điều kiện là điều thao tác phải bảo đảm khi một lời gọi hợp lệ kết thúc~\cite{ref-15}. Trong hậu điều kiện, \texttt{@pre} đọc giá trị trước thao tác và \texttt{result} tham chiếu đến giá trị trả về nếu có~\cite{ref-15}.
 
 \par\noindent\begin{minipage}{\linewidth}
-\thesiscodetitle{code:marry-contract}{Hợp đồng của thao tác \textit{marry}}
+\thesiscodetitle{code:marry-contract}{Hợp đồng của thao tác \textit{marry}~\cite{ref-4}.}
 
 \begin{thesiscode}
 marry(aSpouse:Person)
 pre isUnmarried: civstat<>#married
 post isMarried: civstat=#married
 \end{thesiscode}
-\thesissource{\cite{ref-4}}
 \end{minipage}\par
 
 Đoạn mã~\ref{code:marry-contract} minh họa hợp đồng của thao tác \texttt{marry}~\cite{ref-4}. Tiền điều kiện \texttt{isUnmarried} kiểm tra người được xét chưa kết hôn trước thao tác; hậu điều kiện \texttt{isMarried} yêu cầu tình trạng sau thao tác là \texttt{married}~\cite{ref-4}. Đặc tả đầy đủ cũng đặt điều kiện cho người phối ngẫu~\cite{ref-4}.
@@ -656,7 +656,7 @@ Hình~\ref{fig:1-8} minh họa hiện vật đấu giá trong ví dụ xây nhà
 \end{figure}
 
 \par\noindent\begin{minipage}{\linewidth}
-\thesiscodetitle{code:cartago-counter}{Định nghĩa hiện vật \texttt{Counter} trong Java}
+\thesiscodetitle{code:cartago-counter}{Định nghĩa hiện vật \texttt{Counter} trong Java~\cite{ref-38}.}
 \begin{thesiscode}
 package c4jexamples;
 
@@ -674,7 +674,6 @@ public class Counter extends Artifact {
     }
 }
 \end{thesiscode}
-\thesissource{\cite{ref-38}}
 \end{minipage}\par
 
 Tác tử dùng thao tác \texttt{focus} và định danh của hiện vật để bắt đầu theo dõi~\cite{ref-38}. Khi CArtAgO được dùng với Jason, thuộc tính quan sát được trở thành niềm tin của tác tử và được cập nhật khi giá trị thay đổi~\cite{ref-38}. Tín hiệu có thể tạo sự kiện để tác tử chọn kế hoạch, nhưng không tự động được lưu thành niềm tin~\cite{ref-38}.
@@ -808,7 +807,7 @@ Bảng~\ref{tab:csl-notation} minh họa ký pháp các thành phần CSL~\cite{
 \centering
 \small
 \renewcommand{\arraystretch}{1.15}
-\caption{Ký pháp thành phần CSL}\label{tab:csl-notation}
+\caption[Ký pháp thành phần CSL]{Ký pháp thành phần CSL~\cite{ref-28}.}\label{tab:csl-notation}
 \begin{tabular}{@{}>{\centering\arraybackslash}m{.19\linewidth}
   >{\raggedright\arraybackslash}m{.22\linewidth}
   >{\raggedright\arraybackslash}m{.53\linewidth}@{}}
@@ -821,7 +820,6 @@ Bảng~\ref{tab:csl-notation} minh họa ký pháp các thành phần CSL~\cite{
 \includegraphics[width=1.12cm,height=0.63cm]{figures/notation/csl-datatype.png} & Datatype & Kiểu dữ liệu của thuộc tính. \\
 \bottomrule
 \end{tabular}
-\thesissource{Chú giải CSL của Nguyen và cộng sự~\cite{ref-28}}
 \end{thesistablefloat}
 
 \begin{figure}
