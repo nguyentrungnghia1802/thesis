@@ -331,7 +331,7 @@ Khi viết một quy tắc nghiệp vụ, người đọc cần nhận ra ngay �
 
 Theo tổng quan về DSL~\cite{ref-6}, cách viết sát nghiệp vụ giúp người phân tích và lập trình viên trao đổi trên cùng đặc tả, đồng thời giảm công sức khi dùng lại cách khai báo và bộ kiểm tra cho nhiều hệ thống cùng miền. Khi lựa chọn cách tiếp cận này, cần cân nhắc lợi ích đó với chi phí xây dựng công cụ, duy trì quy tắc và học ngôn ngữ mới.
 
-Fowler phân biệt DSL nội bộ (internal DSL) và DSL bên ngoài (external DSL) theo quan hệ với ngôn ngữ chủ~\cite{ref-27}. DSL nội bộ dùng cú pháp và công cụ sẵn có của một ngôn ngữ như Groovy~\cite{ref-27}. DSL bên ngoài có cú pháp riêng phù hợp với nghiệp vụ và cần một bộ phân tích riêng~\cite{ref-27}. Hình~\ref{fig:1-1} bao gồm hai ví dụ viết lệnh giao dịch~\cite{ref-43}.
+Khi chọn cách xây dựng ngôn ngữ, Fowler~\cite{ref-27} phân biệt DSL nội bộ (internal DSL), dùng cú pháp và công cụ sẵn có của ngôn ngữ chủ như Groovy, với DSL bên ngoài (external DSL), có cú pháp riêng và cần bộ phân tích riêng. Hình~\ref{fig:1-1} bao gồm hai ví dụ viết lệnh giao dịch~\cite{ref-43}.
 
 \begin{figure}
 \centering
@@ -353,7 +353,7 @@ newOrder.to.buy(100.shares.of('IBM')) {
 \caption[Hai cách biểu đạt lệnh giao dịch bằng DSL.]{Hai cách biểu đạt lệnh giao dịch bằng DSL~\cite{ref-43}}\label{fig:1-1}
 \end{figure}
 
-Trong Hình~\ref{fig:1-1}(a), lệnh mua cổ phiếu IBM ở giá 100 cho tài khoản NOMURA dùng cú pháp riêng của DSL bên ngoài~\cite{ref-43}. Ở Hình~\ref{fig:1-1}(b), người viết dùng cú pháp Groovy để đặt mua 100 cổ phiếu IBM với giá giới hạn 300, chỉ định khớp toàn bộ số lượng và cách tính giá trị lệnh~\cite{ref-43}.
+Trong ví dụ của Ghosh~\cite{ref-43}, Hình~\ref{fig:1-1}(a) dùng cú pháp riêng của DSL bên ngoài để mua cổ phiếu IBM ở giá 100 cho tài khoản NOMURA. Hình~\ref{fig:1-1}(b) dùng cú pháp Groovy để đặt mua 100 cổ phiếu IBM với giá giới hạn 300, chỉ định khớp toàn bộ số lượng và cách tính giá trị lệnh.
 
 Sau khi chọn cách xây dựng DSL, cần xác định người dùng sẽ viết đặc tả thế nào và công cụ sẽ diễn giải nội dung đó ra sao~\cite{ref-27}.
 
@@ -588,7 +588,7 @@ Khi giới hạn số thể hiện hoặc miền giá trị trong quá trình si
 
 \section{Hệ thống đa tác tử trên JaCaMo}\label{sec:1-3}
 
-Hệ thống đa tác tử (Multi-Agent System, MAS) gồm nhiều tác tử có thể hành động và tương tác với nhau~\cite{ref-1}. Mỗi tác tử có thể phản ứng với thay đổi, chủ động theo đuổi mục tiêu và phối hợp với các tác tử khác~\cite{ref-1}. Để hiểu kết quả của một hành động, cần xét cả quyết định của tác tử, môi trường chịu tác động và cách tổ chức công việc chung~\cite{ref-2}. Phần tiếp theo giới thiệu sự hình thành của hệ đa tác tử và kiến trúc JaCaMo, sau đó đi vào chiều tác tử, môi trường và tổ chức để xác định dữ liệu cần quan sát.
+Để biết dữ liệu cần kiểm chứng hình thành từ đâu, cần xem cách các tác tử hoạt động trong môi trường và phối hợp với nhau. Theo Wooldridge và Jennings~\cite{ref-1}, hệ thống đa tác tử (Multi-Agent System, MAS) gồm các tác tử có khả năng hành động, tương tác, phản ứng với thay đổi và chủ động theo đuổi mục tiêu. Kết quả của một hành động cũng phụ thuộc vào môi trường chịu tác động và cách tổ chức công việc chung~\cite{ref-2}. Phần tiếp theo giới thiệu sự hình thành của hệ đa tác tử và kiến trúc JaCaMo, sau đó đi vào chiều tác tử, môi trường và tổ chức để xác định dữ liệu cần quan sát.
 
 \subsection{Tổng quan MAS và JaCaMo}\label{sec:1-3-1}
 
@@ -832,7 +832,7 @@ Hình~\ref{fig:2-2} cho thấy \texttt{AuctionOrg} chứa ngữ cảnh \texttt{a
 
 \section{Đặc tả iStar mở rộng trong USE}\label{sec:2-5}
 
-Sau khi xác định cấu trúc trạng thái, bước thứ hai cần làm rõ dữ liệu nào chứng minh một mục tiêu hoặc nhiệm vụ đã đạt. iStar mô tả các mục tiêu và cách chúng liên hệ với nhau~\cite{ref-12}; để dùng mô hình này trong lúc chạy, phương pháp kế thừa cách gắn điều kiện đọc trạng thái và quy tắc đánh giá theo thời gian của Nguyen và cộng sự~\cite{ref-28}. Phần dưới trình bày các điều kiện đó, cách duy trì kết quả qua nhiều mốc và cách áp dụng mô hình riêng cho từng đối tượng ngữ cảnh.
+Sau khi xác định cấu trúc trạng thái, bước thứ hai cần làm rõ dữ liệu nào chứng minh một mục tiêu hoặc nhiệm vụ đã đạt. Trong iStar, tinh chỉnh AND yêu cầu mục tiêu cha đạt mọi nhánh con~\cite{ref-12}; để dùng mô hình này trong lúc chạy, phương pháp kế thừa cách gắn điều kiện đọc trạng thái và quy tắc đánh giá theo thời gian của Nguyen và cộng sự~\cite{ref-28}. Phần dưới trình bày các điều kiện đó, cách duy trì kết quả qua nhiều mốc và cách áp dụng mô hình riêng cho từng đối tượng ngữ cảnh.
 
 \begin{figure}
 \centering
@@ -1220,7 +1220,7 @@ Nếu đối tượng đã tồn tại, giá tốt nhất hiện tại phải nh
 
 Các phép đánh giá ở trên cung cấp nhiều loại kết quả, từ bất biến đúng hoặc sai đến mục tiêu đã đạt, đang chờ hoặc vi phạm. Bước tổng hợp dùng những kết quả đó để xác định liệu JaCaMo có được tiếp tục tại mốc đang chờ, đồng thời phân biệt vi phạm đã xác định với trường hợp chưa đủ căn cứ kiểm chứng.
 
-Sau khi kiểm tra bất biến và đánh giá tiến độ mục tiêu, nhiệm vụ, USE tổng hợp kết quả để quyết định cho JaCaMo tiếp tục hay duy trì trạng thái tạm dừng tại chính điểm kiểm tra đang chờ. Gọi \(I_{k}\) là tập các lần đánh giá bất biến CSL tại điểm kiểm tra thứ k, \(C_{k}\) là tập kết quả kiểm tra bất biến và điều kiện iStar. Ký hiệu \(E_{k}\) chỉ tập kết quả mục tiêu và nhiệm vụ được tạo tại mốc đó. Từ các tập này, \textit{SnapshotVerifier.update} xác định \(F_{k}\) để ghi nhận vi phạm đã xác định và \(U_{k}\) để ghi nhận phép kiểm tra chưa cho kết quả đúng hoặc sai.
+Gọi \(I_{k}\) là tập các lần đánh giá bất biến CSL tại điểm kiểm tra thứ k, \(C_{k}\) là tập kết quả kiểm tra bất biến và điều kiện iStar. Ký hiệu \(E_{k}\) chỉ tập kết quả mục tiêu và nhiệm vụ được tạo tại mốc đó. Từ các tập này, \textit{SnapshotVerifier.update} xác định \(F_{k}\) để ghi nhận vi phạm đã xác định và \(U_{k}\) để ghi nhận phép kiểm tra chưa cho kết quả đúng hoặc sai.
 
 \begin{equation}\label{eq:failure-flag}
 F_{k} = \left( \exists i \in I_{k}:verdict(i) = FAIL \right) \vee \left( \exists e \in E_{k}:status(e) = VIOLATED \right).
@@ -1263,7 +1263,7 @@ Bốn hoạt động của JCM2USE kết nối đặc tả với dữ liệu th�
 
 \chapter{THỰC NGHIỆM}\label{sec:3}
 
-Trong JaCaMo, tiến độ của một công việc chung phụ thuộc vào hành động của các tác tử, những thay đổi trong môi trường và sự phối hợp theo vai trò~\cite{ref-2}. Khi các hoạt động xen kẽ, dữ liệu cần kiểm tra có thể nằm ở nhiều thành phần và được cập nhật ở những thời điểm khác nhau. Trạng thái hiện tại đủ để kiểm tra trực tiếp một số ràng buộc. Để đánh giá tiến độ mục tiêu, cần xét cả những trạng thái đã quan sát trước đó. Do vậy, kết luận kiểm chứng khi thực thi phụ thuộc vào dữ liệu được thu thập và các mốc quan sát trong vết~\cite{ref-5}. USE cung cấp bộ đánh giá OCL trên trạng thái đối tượng~\cite{ref-4}. Phần mở rộng triển khai phương pháp ở Chương~\ref{sec:2}, đưa dữ liệu thực thi của JaCaMo vào trạng thái đối tượng mà USE có thể kiểm tra, đồng thời theo dõi mục tiêu qua vết quan sát. Thực nghiệm xem xét liệu trạng thái dựng trong USE có phản ánh đúng dữ liệu nguồn, tiến độ mục tiêu có được ghi nhận đúng theo từng đối tượng và quyết định cho hệ thống tiếp tục hay duy trì trạng thái tạm dừng có phù hợp với bằng chứng thu được hay không.
+Phương pháp ở Chương~\ref{sec:2} cần được kiểm tra bằng dữ liệu của một hệ JaCaMo đang chạy. Chương này trình bày phần mở rộng của USE và các thực nghiệm nhằm đối chiếu trạng thái dựng từ dữ liệu nguồn, tiến độ mục tiêu của từng đối tượng và quyết định tại điểm kiểm tra. Do hành động của tác tử, thay đổi môi trường và quan hệ tổ chức cùng ảnh hưởng đến công việc chung~\cite{ref-2}, việc đánh giá cần xét cả trạng thái hiện tại lẫn những mốc đã quan sát~\cite{ref-5}. Phần mở rộng dùng bộ đánh giá OCL trên trạng thái đối tượng của USE~\cite{ref-4} để thực hiện bước kiểm chứng này. Các mục sau lần lượt trình bày kiến trúc, cách chạy bốn kịch bản kiểm thử, tiêu chí đối chiếu và kết quả, rồi thảo luận các hạn chế và hướng cải tiến.
 
 Auction có hai phiên với giá và tiến độ riêng nhưng dùng chung một đặc tả. Khóa luận dùng cả hai phiên trong cùng một lần chạy để kiểm tra việc bảo toàn định danh và theo dõi mục tiêu theo từng phiên. Các biến thể của Auction được dùng để khảo sát cách hệ thống phản hồi khi giá tốt nhất bị cập nhật sai hoặc khi dữ liệu giá bị thiếu. Việc đánh giá lại vết của phiên chạy chuẩn cho phép đối chiếu quyết định và kết quả mục tiêu tại từng mốc. Trong kịch bản cơ sở, Bob đóng vai trò người tổ chức và khởi tạo hai phiên a1 và a2. Mỗi phiên có một lược đồ điều phối và một hiện vật riêng để lưu trạng thái mở hoặc đóng, giá tốt nhất và người thắng. Alice, Maria, François và Giacomo đảm nhiệm vai trò người tham gia. Khi kế hoạch trả giá được kích hoạt, tác tử tìm và quan sát hiện vật của đúng phiên, rồi có thể gửi một mức giá. Vì đây là đấu giá chọn giá thấp hơn, hiện vật chỉ thay giá tốt nhất khi nhận được mức thấp hơn giá đang giữ. Khi đến lượt quyết định, Bob đóng phiên và hiện vật công bố kết quả.
 
@@ -1273,9 +1273,11 @@ Mục~\ref{sec:3-1} trình bày kiến trúc phần mềm. Mục~\ref{sec:3-2} h
 
 \section{Kiến trúc phần mềm}\label{sec:3-1}
 
-Kiến trúc tích hợp dựa trên bộ máy UML/OCL của USE. JaCaMo cung cấp dữ liệu tại các ranh giới đã chọn để tiến trình USE quản lý mô hình và thực hiện đánh giá. Việc phân chia dựa trên vai trò của lõi và giao diện trong bản USE trước khi mở rộng.
+Để thực hiện kiểm chứng trong lúc JaCaMo chạy, phần mềm cần chuyển dữ liệu nguồn tới bộ đánh giá và trả quyết định về đúng mốc đang chờ. Kiến trúc tích hợp phân chia công việc giữa hai tiến trình, trong đó JaCaMo cung cấp dữ liệu và USE quản lý mô hình cùng việc đánh giá. Phần dưới giới thiệu lõi và giao diện của USE trước khi mở rộng, rồi xác định các thành phần bổ sung để kết nối với JaCaMo.
 
 \subsection{USE trước khi mở rộng}\label{sec:3-1-1}
+
+Trước khi xem các thành phần tích hợp JaCaMo, cần xác định USE đã cung cấp những chức năng nào cho việc kiểm tra mô hình và trạng thái. Lõi xử lý đặc tả và dữ liệu, còn giao diện tổ chức thao tác của người dùng và trình bày kết quả.
 
 Trong bản USE dùng làm nền, việc kiểm tra được tổ chức thành hai thành phần chính. Lõi phần mềm (\texttt{use-core}) đọc đặc tả UML/OCL, quản lý mô hình lớp và trạng thái đối tượng, đồng thời cung cấp bộ đánh giá biểu thức OCL. Một mô hình xác định các lớp, thuộc tính, liên kết và ràng buộc; trạng thái đối tượng cung cấp các thể hiện cụ thể trên đó ràng buộc được tính. Tầng tương tác (\texttt{use-gui}) sử dụng lõi để thực hiện lệnh của người dùng và hiển thị các góc nhìn như biểu đồ lớp, biểu đồ đối tượng và kết quả bất biến. USE còn cung cấp cơ chế nạp plugin và đưa chức năng bổ sung vào trình đơn~\cite{ref-17}.
 
@@ -1290,7 +1292,7 @@ Hình~\ref{fig:3-use-standard} chụp bản USE 7.5.0 với ví dụ \texttt{Civ
 
 \subsection{Kiến trúc USE---JaCaMo}\label{sec:3-1-2}
 
-Phần mở rộng giữ lại bộ máy UML/OCL và bổ sung cơ chế thu thập, chuyển đổi và đánh giá trạng thái của JaCaMo. Hình~\ref{fig:3-architecture} thể hiện vị trí của các thành phần tham gia luồng này.
+Từ các chức năng sẵn có của USE, cần bổ sung đường thu nhận dữ liệu JaCaMo và gửi phản hồi tại điểm kiểm tra. Phần mở rộng kết hợp bộ máy UML/OCL với cơ chế thu thập, chuyển đổi và theo dõi lịch sử trạng thái. Hình~\ref{fig:3-architecture} xác định các thành phần tham gia trước khi phần dưới mô tả luồng dữ liệu giữa hai tiến trình.
 
 \begin{figure}
 \centering
@@ -1338,6 +1340,8 @@ Hình~\ref{fig:3-use-jacamo} chụp phiên Auction trong cửa sổ thực nghi�
 
 \section{Hướng dẫn cài đặt và kịch bản kiểm thử}\label{sec:3-2}
 
+Để đối chiếu các kết quả ở phần sau, trước hết cần dựng được môi trường thực nghiệm và biết mỗi lần chạy kiểm tra điều gì. Mục này hướng dẫn cài đặt, chạy gói Auction và thiết lập bốn kịch bản TN01–TN04, gồm vận hành chuẩn, đánh giá lại vết đã lưu, vi phạm mục tiêu và thiếu dữ liệu.
+
 Bản thực nghiệm sử dụng USE 7.5.0 và plugin JaCaMo 1.0.1. Để tạo bản chạy từ mã nguồn, cần Git, JDK 21, Maven 3.9 và Python 3. Có thể kiểm tra phiên bản bằng \texttt{java -version}, \texttt{mvn -version} và \texttt{python3 --version}. Lệnh dưới đây tải đúng phiên bản mã nguồn được dùng để đối chiếu cách cài đặt, đưa các thư viện JaCaMo có hỗ trợ điểm kiểm tra vào kho Maven cục bộ và đóng gói bản chạy. Trên Windows, dùng \texttt{python} thay cho \texttt{python3} nếu đó là tên lệnh của Python trên máy. Các lệnh cài đặt được thực hiện từ thư mục gốc của kho USE.
 
 \begin{thesiscode}
@@ -1375,7 +1379,7 @@ TN01 kiểm tra việc bảo toàn định danh, giá tốt nhất và tiến đ
 
 \section{Tiêu chí kiểm thử}\label{sec:3-3}
 
-Để đánh giá phản hồi tại mỗi mốc, cần đối chiếu kết quả của USE với ảnh chụp nguồn và nhật ký JaCaMo. Ảnh chụp cho biết dữ liệu bộ kiểm chứng đã nhận. Nhật ký xác nhận những thao tác thực sự xảy ra trong lần chạy.
+Sau khi xác định bốn kịch bản, cần đặt tiêu chí để biết kết quả của công cụ có đáp ứng yêu cầu kiểm chứng hay không. Việc đối chiếu dùng ảnh chụp nguồn để xác định dữ liệu USE đã nhận và nhật ký JaCaMo để xác nhận các thao tác đã xảy ra. Các tiêu chí dưới đây lần lượt xét việc bảo toàn trạng thái và tiến độ trong TN01, phản hồi của TN03–TN04 và khả năng tái hiện trong TN02.
 
 Trong TN01, phép chiếu đạt yêu cầu khi mỗi phiên Auction tương ứng với một đối tượng CSL riêng và giá tốt nhất của từng đối tượng khớp với giá do hiện vật tương ứng công bố. Cùng một phiên phải giữ định danh qua các mốc. Quan hệ giữa tác tử, vai trò và nhóm trong trạng thái CSL cũng phải khớp với dữ liệu tổ chức của JaCaMo. Về tiến độ, nhiệm vụ quan sát giá cải thiện chỉ đạt ở phiên đã có bằng chứng tương ứng. Để xác nhận nhiệm vụ đóng phiên, bộ đánh giá phải quan sát được lúc phiên mở rồi mới ghi nhận phiên chuyển sang đóng. Trạng thái đóng ban đầu chưa đủ làm bằng chứng. Khi kết thúc TN01, kết quả hoàn thành phải được xác nhận riêng cho a1 và a2.
 
@@ -1385,9 +1389,11 @@ Khả năng tái hiện được kiểm tra trong TN02 bằng cách so sánh k�
 
 \section{Kết quả đánh giá}\label{sec:3-4}
 
-Thực nghiệm đối chiếu các biến thể của cùng kịch bản và so sánh kết quả trên vết gốc với kết quả đánh giá lại. Với mỗi kết quả, phép đối chiếu xem xét thao tác đã xảy ra ở JaCaMo, trạng thái USE quan sát được và quyết định kiểm chứng tại mốc tương ứng.
+Dựa vào các tiêu chí đã nêu, phần này đối chiếu kết quả giữa các biến thể của cùng kịch bản và giữa vết gốc với vết đánh giá lại. Mỗi phép đối chiếu xét đồng thời thao tác đã xảy ra ở JaCaMo, trạng thái USE quan sát được và quyết định tại mốc tương ứng. Các tiểu mục lần lượt trình bày việc bảo toàn trạng thái và tiến độ, phản hồi khi có vi phạm hoặc thiếu dữ liệu, rồi khả năng tái hiện kết quả.
 
 \subsection{Bảo toàn trạng thái}\label{sec:3-4-1}
+
+TN01 kiểm tra liệu dữ liệu và bằng chứng về tiến độ có được gắn đúng với từng phiên khi hai phiên đấu giá chạy xen kẽ hay không. Vì hai phiên dùng cùng đặc tả nhưng có giá và tiến độ riêng, kết quả cần được đối chiếu theo từng đối tượng ở cùng một mốc.
 
 Trong TN01, một mốc giữa lần chạy được chọn để đối chiếu phép chiếu trạng thái với kết quả đánh giá mục tiêu. Khi đó, cả hai phiên đấu giá vẫn mở nhưng mới có một phiên thay đổi giá tốt nhất, nên có thể kiểm tra bằng chứng về lượt trả giá cải thiện được ghi nhận cho phiên nào.
 
@@ -1435,6 +1441,8 @@ Trong Hình~\ref{fig:3-auction-progress}, nhiệm vụ \texttt{ObserveBid} ở \
 
 \subsection{Phản hồi kiểm chứng}\label{sec:3-4-2}
 
+Sau khi kiểm tra phép chiếu trên lần chạy chuẩn, cần xem công cụ phản hồi thế nào khi mục tiêu bị vi phạm hoặc dữ liệu bắt buộc bị thiếu. TN03 và TN04 được đối chiếu để kiểm tra công cụ có phân biệt được hai nguyên nhân này và phản hồi có đến kịp để ngăn bước thực thi kế tiếp hay không.
+
 Trong TN03 và TN04, USE yêu cầu JaCaMo duy trì trạng thái tạm dừng vì hai lý do khác nhau. Với bản Auction có lỗi trong TN03, hai ảnh liên tiếp ghi nhận giá tốt nhất thay đổi sau lượt trả giá thứ hai.
 
 \begin{figure}
@@ -1474,13 +1482,17 @@ Trong TN04, ảnh được báo đầy đủ trong phạm vi bộ thu, nhưng ph
 
 \subsection{Tái hiện kết quả}\label{sec:3-4-3}
 
+Với cùng vết quan sát, đặc tả và ánh xạ, cần kiểm tra việc đánh giá lại có tạo cùng quyết định và cùng tập mục tiêu, nhiệm vụ đã đạt tại từng mốc hay không. TN02 dùng vết của TN01 để đối chiếu khả năng tái hiện này.
+
 Khi TN02 đánh giá lại vết gồm 58 ảnh chụp của TN01 với cùng đặc tả và ánh xạ, quyết định kiểm chứng và tập các mục tiêu và nhiệm vụ đã đạt theo từng ngữ cảnh đều khớp với lần đánh giá gốc ở cả 58 mốc. Tại mốc cuối, cả hai lần đánh giá đều xác nhận riêng mục tiêu hoàn thành cho a1 và a2. Kết quả này áp dụng khi đánh giá lại vết đã lưu. Nếu chạy JaCaMo lần nữa, giá trả, thứ tự thực thi và số mốc có thể khác.
 
 \section{Thảo luận và hạn chế}\label{sec:3-5}
 
-Khả năng áp dụng thực tế phụ thuộc trước hết vào công sức chuẩn bị ánh xạ cho mỗi hệ thống và độ phân giải của việc quan sát trong khi chạy. Hai điều kiện này ảnh hưởng đến dữ liệu có thể đưa vào mô hình và thời điểm dữ liệu đó còn dùng được để đánh giá.
+Khả năng áp dụng thực tế phụ thuộc trước hết vào công sức chuẩn bị ánh xạ cho mỗi hệ thống và độ phân giải của việc quan sát trong khi chạy. Hai điều kiện này ảnh hưởng đến dữ liệu có thể đưa vào mô hình và thời điểm dữ liệu đó còn dùng được để đánh giá. Các tiểu mục sau đối chiếu những giới hạn về ánh xạ, lựa chọn điểm kiểm tra và phạm vi quan sát, rồi trình bày các hướng cải tiến tương ứng.
 
 \subsection{Hạn chế của phương pháp}\label{sec:3-5-1}
+
+Những kết quả trên Auction được xác định trong phạm vi đặc tả và dữ liệu đã thu ở các kịch bản. Để xem xét việc áp dụng cho hệ khác, cần làm rõ phần nào vẫn phụ thuộc vào khai báo ánh xạ, cách chọn điểm kiểm tra và dữ liệu do chương trình công bố.
 
 Hạn chế thứ nhất là chưa có phép ánh xạ toàn cục từ mô hình và dữ liệu thực thi JaCaMo sang đặc tả CSL và iStar. Bộ chiếu đã có quy tắc dùng chung để giữ định danh, chuyển giá trị sang kiểu đích và dựng các liên kết phạm vi, thành viên, vai trò và quan sát từ ảnh nguồn. Tuy nhiên, tương ứng cụ thể giữa kiểu nguồn, trường dữ liệu và thuộc tính CSL do người đặc tả khai báo thủ công trong XML. Khi đổi miền ứng dụng, cần xác định lại các tương ứng đó và bổ sung xử lý nếu trạng thái đích đòi hỏi quan hệ ngoài những loại đã hỗ trợ. Cũng chưa có bộ luật chuyển đổi chi tiết để suy ra mục tiêu và nhiệm vụ từ kế hoạch Jason hoặc mục tiêu tổ chức Moise. Người phân tích vẫn phải đặc tả riêng mục tiêu iStar và các điều kiện đánh giá trên CSL. XML hỗ trợ cấu hình phép chiếu theo miền. Để xây dựng đặc tả và thiết lập các tương ứng trong tệp XML, người đặc tả vẫn cần hiểu hệ thống nguồn.
 
@@ -1490,18 +1502,20 @@ Khả năng phát hiện còn phụ thuộc vào dữ liệu chương trình cô
 
 \subsection{Hướng cải tiến}\label{sec:3-5-2}
 
+Các hạn chế trên đặt ra nhu cầu giảm công sức khai báo và chọn được mốc quan sát phù hợp với nghiệp vụ. Những hướng cải tiến dưới đây gắn với hai yếu tố đã ảnh hưởng trực tiếp đến kết quả thực nghiệm, gồm dữ liệu trong vết và thời điểm chương trình nhận phản hồi.
+
 Trong các kịch bản Auction, dữ liệu trong vết quyết định USE có đủ căn cứ xác định vi phạm hay chỉ có thể báo thiếu thông tin. Chẳng hạn, TN03 cần hai giá liên tiếp để đánh giá điều kiện của mục tiêu. Vị trí điểm kiểm tra quyết định USE còn kịp ngăn bước nào của JaCaMo. Ở TN04, cùng một quyết định duy trì trạng thái tạm dừng có thể đến trước hoặc sau khi JaCaMo thực hiện bước kế tiếp.
 
 Một hướng phát triển là xây dựng các luật chuyển đổi có thể tái sử dụng cho những cấu trúc JaCaMo phổ biến, để người đặc tả chỉ cần bổ sung các tương ứng riêng của miền. Hướng thứ hai là cho phép chỉ định mốc nghiệp vụ gắn với thao tác hay sự kiện cần quan sát. Việc đánh giá chính sách chọn mốc cần kiểm tra đồng thời khả năng giữ được bằng chứng, số mốc tạo ra và chi phí thực thi trên các lần chạy có cùng cấu hình. Các phép đo đó mới cho phép xác định nên gom những nhóm kế hoạch nào và nên đặt mốc ở đâu.
 
 \section{Kết luận chương}\label{sec:3-6}
 
-Trong thực nghiệm trên Auction, phần mở rộng của USE giữ được định danh và lịch sử riêng cho hai cuộc đấu giá. Khi đánh giá lại vết gốc, quyết định và tập các mục tiêu và nhiệm vụ đã đạt khớp ở cả 58 mốc. Các biến thể có kiểm soát cho thấy công cụ phân biệt được vi phạm mục tiêu duy trì giá với tình huống thiếu dữ liệu giá. Việc chọn ranh giới quan sát ảnh hưởng đến cả khả năng phát hiện sai lệch và khả năng ngăn bước thực thi kế tiếp. Hai hướng phát triển là xây dựng ánh xạ có hệ thống hơn và hỗ trợ chọn điểm kiểm tra theo mốc nghiệp vụ.
+Qua bốn kịch bản, phần mở rộng của USE đã được đối chiếu về bảo toàn trạng thái, phản hồi kiểm chứng và tái hiện kết quả. Trong TN01, công cụ giữ được định danh và lịch sử riêng cho hai cuộc đấu giá; khi đánh giá lại vết gốc trong TN02, quyết định và tập các mục tiêu và nhiệm vụ đã đạt khớp ở cả 58 mốc. Các biến thể có kiểm soát cho thấy công cụ phân biệt được vi phạm mục tiêu duy trì giá với tình huống thiếu dữ liệu giá. Việc chọn ranh giới quan sát ảnh hưởng đến cả khả năng phát hiện sai lệch và khả năng ngăn bước thực thi kế tiếp. Những kết quả này dẫn đến hai hướng phát triển đã thảo luận, gồm xây dựng ánh xạ có hệ thống hơn và hỗ trợ chọn điểm kiểm tra theo mốc nghiệp vụ.
 
 \chapter*{KẾT LUẬN}\label{ket-luan}
 \addcontentsline{toc}{chapter}{KẾT LUẬN}
 
-Khóa luận nghiên cứu cách mở rộng công cụ USE để đặc tả và kiểm chứng hệ thống đa tác tử JaCaMo khi thực thi. Khảo sát kiến trúc JaCaMo, mô hình mục tiêu iStar, UML/OCL và các phương pháp kiểm chứng hệ đa tác tử cho thấy cần xét cả tính hợp lệ của trạng thái lẫn bằng chứng về tiến độ thực hiện mục tiêu. Phương pháp đề xuất dùng CSL làm mô hình trạng thái chung để đối chiếu kết quả kiểm tra bất biến OCL với kết quả đánh giá mục tiêu và nhiệm vụ trong iStar mở rộng trên cùng một vết quan sát. Phần mở rộng của USE chuyển dữ liệu JaCaMo thành trạng thái có kiểu, duy trì lịch sử đánh giá của từng đối tượng và gửi phản hồi tại điểm kiểm tra (điểm kiểm tra).
+Từ nhu cầu kiểm tra trạng thái và theo dõi tiến độ của hệ đa tác tử đang chạy, khóa luận nghiên cứu cách mở rộng USE để đặc tả và kiểm chứng JaCaMo khi thực thi. Việc khảo sát kiến trúc JaCaMo, mô hình mục tiêu iStar, UML/OCL và các phương pháp kiểm chứng làm rõ yêu cầu xét đồng thời tính hợp lệ của trạng thái và bằng chứng về tiến độ mục tiêu. Phương pháp đề xuất dùng CSL làm mô hình trạng thái chung để đối chiếu kết quả kiểm tra bất biến OCL với kết quả đánh giá mục tiêu và nhiệm vụ trong iStar mở rộng trên cùng một vết quan sát. Phần mở rộng của USE chuyển dữ liệu JaCaMo thành trạng thái có kiểu, duy trì lịch sử đánh giá của từng đối tượng và gửi phản hồi tại điểm kiểm tra.
 
 Trong thực nghiệm trên Auction, công cụ dùng chung một đặc tả để theo dõi riêng hai phiên đấu giá, phân biệt vi phạm mục tiêu với tình huống thiếu dữ liệu và tái hiện kết quả khi đánh giá lại vết đã ghi với cùng đặc tả và ánh xạ. Trong phạm vi ca nghiên cứu cục bộ này, kết quả cho thấy có thể kết hợp đặc tả trạng thái và đặc tả mục tiêu để kiểm chứng một hệ JaCaMo đang chạy. Khả năng áp dụng phụ thuộc vào ánh xạ do người đặc tả thiết lập và dữ liệu thu được tại các điểm kiểm tra, vì những thay đổi giữa hai mốc có thể không xuất hiện trong vết kiểm chứng. Hướng phát triển tiếp theo là xây dựng quy tắc ánh xạ có thể dùng lại, cho phép chọn điểm kiểm tra theo sự kiện nghiệp vụ và đánh giá độ bao phủ cùng chi phí kiểm chứng trên các hệ đa tác tử khác.
 
