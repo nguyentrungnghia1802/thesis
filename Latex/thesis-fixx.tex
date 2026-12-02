@@ -259,7 +259,6 @@ XML & Extensible Markup Language & Ngôn ngữ đánh dấu mở rộng \\
 \(k\) & Chỉ số checkpoint \\
 \(\sigma_{k-1}\) & Trạng thái CSL ngay trước lần cập nhật tại checkpoint \(k\) \\
 \(\sigma_k\) & Trạng thái CSL sau lần cập nhật tại checkpoint \(k\) \\
-\(\Phi\) & Tập bất biến OCL trong mô hình CSL \\
 \(\sigma \models \varphi\) & Trạng thái \(\sigma\) thỏa mãn ràng buộc \(\varphi\) \\
 \(\mu_i(x)\) & Giá trị đánh dấu của phần tử ý định \(x\) tại bước \(i\) \\
 \(\perp\) & Trạng thái vi phạm \\
@@ -762,7 +761,7 @@ Sau một quyết định cho tiếp tục, nếu lần chạy chưa kết thúc
 
 \section{Đặc tả CSL trong USE}\label{sec:2-4}
 
-Ở bước đầu của JCM2USE, cần xác định một cách mô tả chung để USE đọc được cả dữ liệu nghiệp vụ và quan hệ tổ chức của hệ đa tác tử. Phương pháp kế thừa CSL (Composite State Language) của Nguyen và cộng sự~\cite{ref-28}, trong đó mô hình lớp UML được mở rộng với ngữ cảnh tổ chức và vai trò để biểu diễn cả giá trị nghiệp vụ lẫn việc chủ thể đảm nhiệm vai trò. Trong nghiên cứu gốc~\cite{ref-28}, các điều kiện của iStar và BPMN cùng đọc trạng thái CSL dù hai mô hình được xây dựng độc lập. Mục này giới thiệu các thành phần CSL, cách biên dịch vào USE và một ví dụ đặc tả cho ca Auction.
+Ở bước đầu của JCM2USE, cần xác định một cách mô tả chung để USE đọc được cả dữ liệu nghiệp vụ và quan hệ tổ chức của hệ đa tác tử. Phương pháp kế thừa CSL (Composite State Language) của Nguyen và cộng sự~\cite{ref-28}, trong đó mô hình lớp UML được mở rộng với ngữ cảnh tổ chức và vai trò để biểu diễn cả giá trị nghiệp vụ lẫn việc chủ thể đảm nhiệm vai trò. Mục này giới thiệu các thành phần CSL, cách biên dịch vào USE và một ví dụ đặc tả cho ca Auction.
 
 \begin{figure}
 \centering
@@ -774,19 +773,9 @@ Trong siêu mô hình CSL ở Hình~\ref{fig:2-1}, \texttt{CslModel} tập hợp
 
 Mỗi \texttt{Association} có ít nhất hai \texttt{AssociationEnd}, mỗi đầu chỉ tới đúng một kiểu \texttt{Object} và có thể có tên điều hướng \texttt{role}~\cite{ref-28}. Cận dưới \texttt{lower} và cận trên \texttt{upper} đều mặc định bằng 1~\cite{ref-28}. Tên điều hướng chỉ đầu liên kết; vị trí trong tổ chức được biểu diễn bằng kiểu \texttt{Role}~\cite{ref-28}. Mỗi \texttt{Attribute} có tên và đúng một kiểu \texttt{DataType}~\cite{ref-28}. Hai cờ \texttt{optional} và \texttt{mutable} cho phép lần lượt việc thiếu giá trị và thay đổi giá trị; cả hai mặc định bằng \texttt{false}~\cite{ref-28}. Trường \texttt{defaultValue} lưu biểu diễn của giá trị mặc định nếu có~\cite{ref-28}.
 
-\begin{samepage}
+Mô hình CSL xác định những kiểu đối tượng có thể xuất hiện, các liên kết giữa chúng và các bất biến OCL dùng để kiểm tra trạng thái~\cite{ref-28}. Tại một thời điểm cụ thể, trạng thái CSL ghi nhận những đối tượng đang tồn tại, giá trị thuộc tính, liên kết giữa các đối tượng và chủ thể đang đảm nhiệm từng vai trò~\cite{ref-28}.
 
-\thesisdisplaytitle{Định nghĩa 2.1}{Mô hình CSL}
-
-\begin{equation}\label{eq:csl-model}
-S = \langle O_{S},L_{S},\Phi,H\rangle,\quad L_{S} \subseteq O_{S} \times O_{S}.
-\end{equation}
-
-\end{samepage}
-
-Trong công thức, \(S\) là mô hình CSL, \(O_S\) là tập đối tượng CSL có kiểu và \(L_S\) là tập các quan hệ cấu trúc giữa các đối tượng~\cite{ref-28}. Ký hiệu \(\Phi\) chỉ tập ràng buộc OCL, còn \(H\) nối các khai báo tổ chức trong CSL với các phần tử của iStar và BPMN~\cite{ref-28}. Trong mô hình kết hợp, mỗi vùng tham gia (Pool) của BPMN tương ứng với một kiểu \texttt{OrgCtx}~\cite{ref-28}. Mỗi tác nhân của iStar hoặc làn (Lane) của BPMN tương ứng với một kiểu \texttt{Role}~\cite{ref-28}.
-
-Trạng thái \(\sigma\) ghi các thể hiện, giá trị thuộc tính, liên kết và việc đảm nhiệm vai trò~\cite{ref-28}. Trong công trình của Nguyen và cộng sự, mỗi trạng thái dùng trong kịch bản phải thỏa mọi ràng buộc trong \(\Phi\), ký hiệu \(\sigma \vDash \Phi\)~\cite{ref-28}. Khi kiểm chứng JaCaMo, bộ thu có thể ghi lại cả trạng thái vi phạm để USE đánh giá lần lượt các ảnh chụp thực tế.
+Trong JCM2USE, dữ liệu thu từ JaCaMo tại mỗi điểm kiểm tra được dùng để dựng trạng thái CSL tương ứng. Trên trạng thái này, USE kiểm tra các bất biến OCL, ghi nhận vi phạm nếu có và đánh giá các điều kiện của mục tiêu, nhiệm vụ.
 
 Khi nạp đặc tả CSL vào USE, CslFrontend.compile đọc và kiểm tra mô hình. Sau bước này, CslModelCompiler.compile tạo các lớp, thuộc tính, liên kết và bất biến trong USE. CslContextSchema.installObservations bổ sung các liên kết để điều hướng từ mỗi thực thể tới ngữ cảnh chứa thực thể hoặc tới tác tử đang quan sát. Mục~\ref{sec:2-6} trình bày cách dựng các thể hiện từ dữ liệu JaCaMo. Mục~\ref{sec:2-7} giải thích cách kiểm tra bất biến và đánh giá các điều kiện iStar trên trạng thái đã dựng.
 
@@ -836,7 +825,7 @@ Mỗi mục tiêu có tối đa một điều kiện, còn mỗi nhiệm vụ c�
 
 \begin{samepage}
 
-\thesisdisplaytitle{Định nghĩa 2.2}{Mô hình iStar mở rộng}
+\thesisdisplaytitle{Định nghĩa 2.1}{Mô hình iStar mở rộng}
 
 \begin{equation}\label{eq:istar-model}
 G = \langle A,N,R,\tau,\kappa_{G}\rangle,\quad\tau:N \rightharpoonup T.
