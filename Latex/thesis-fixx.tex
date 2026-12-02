@@ -716,66 +716,82 @@ Hình~\ref{fig:method-overview} trình bày cách JCM2USE đưa yêu cầu nghi�
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-  x=1mm,y=1.22mm,font=\small,
-  block/.style={draw=black!75,line width=.55pt,align=center,
-                minimum width=25mm,minimum height=13mm,inner sep=1.4mm},
-  data/.style={block,fill=white},
-  activity/.style={block,rounded corners=1.4mm,fill=violet!10,minimum width=26mm},
-  io/.style={block,trapezium,trapezium left angle=68,trapezium right angle=112,
-             trapezium stretches=true,text width=19mm,fill=blue!9},
-  result/.style={io,fill=green!12},
-  decision/.style={block,diamond,aspect=2.2,fill=red!10,inner sep=.25mm},
-  step badge/.style={circle,draw=black!65,fill=white,inner sep=0pt,
-               minimum size=4.2mm,font=\footnotesize},
-  flow/.style={-{Latex[length=1.8mm,width=1.25mm]},draw=black!80,line width=.6pt},
-  answer/.style={font=\footnotesize,inner sep=.65mm},
-  legend text/.style={anchor=west,font=\scriptsize,inner sep=.4mm}
+  x=1mm, y=1.18mm, font=\footnotesize,
+  block/.style={draw=black!75, line width=.55pt, align=center,
+                minimum width=24mm, minimum height=12mm, inner sep=1.2mm},
+  data/.style={block, fill=white},
+  activity/.style={block, rounded corners=1.4mm, fill=violet!10, minimum width=25mm},
+  io/.style={block, trapezium, trapezium left angle=70, trapezium right angle=110,
+             trapezium stretches=true, minimum width=23mm, text width=17mm, fill=blue!9},
+  result/.style={io, fill=green!12},
+  decision/.style={block, diamond, aspect=2.15, fill=red!10, inner sep=.2mm,
+                   minimum width=24mm, minimum height=12mm},
+  step badge/.style={circle, draw=black!65, fill=white, inner sep=0pt,
+                     minimum size=4mm, font=\scriptsize},
+  flow/.style={-{Latex[length=1.8mm,width=1.2mm]}, draw=black!80, line width=.6pt},
+  answer/.style={font=\scriptsize, inner sep=.7mm},
+  legend text/.style={anchor=west, font=\scriptsize, inner sep=.4mm}
 ]
-\node[io] (requirements) at (16,0) {Yêu cầu\\nghiệp vụ};
-\node[activity] (specification) at (48,0) {Đặc tả\\yêu cầu};
-\node[data] (models) at (80,0) {Mô hình\\CSL \& iStar};
-\node[activity] (setup) at (112,0) {Sinh bộ\\kiểm chứng};
-\node[data] (checker) at (144,0) {Bộ\\kiểm chứng};
+  % Khung bao ngoài toàn hình
+  \draw[black!55, line width=.55pt, rounded corners=1mm] (1, 10) rectangle (158, -71);
 
-\node[io] (jacamo) at (48,-25) {Hệ thống\\JaCaMo};
-\node[activity] (runtime) at (80,-25) {Chạy runtime};
-\node[data] (state) at (112,-25) {Trạng thái\\hệ thống};
-\node[activity] (evaluate) at (144,-25) {Đánh giá\\trạng thái};
+  % Hàng 1: Đặc tả và sinh bộ kiểm chứng
+  \node[io] (requirements) at (17, 0) {Yêu cầu\\nghiệp vụ};
+  \node[activity] (specification) at (49, 0) {Đặc tả\\yêu cầu};
+  \node[data] (models) at (81, 0) {Mô hình\\CSL \& iStar};
+  \node[activity] (setup) at (113, 0) {Sinh bộ\\kiểm chứng};
+  \node[data, minimum width=22mm] (checker) at (144, 0) {Bộ\\kiểm chứng};
 
-\node[result,text width=22mm,trapezium left angle=78,trapezium right angle=102] (report) at (47.5,-52) {Kết quả\\kiểm chứng};
-\node[decision] (finished) at (80,-52) {Kết thúc?};
-\node[decision] (valid) at (112,-52) {Hợp lệ?};
-\node[result] (stop) at (144,-52) {Báo dừng};
+  % Hàng 2: Chạy runtime và đánh giá
+  \node[io] (jacamo) at (49, -24) {Hệ thống\\JaCaMo};
+  \node[activity] (runtime) at (81, -24) {Chạy runtime};
+  \node[data] (state) at (113, -24) {Trạng thái\\hệ thống};
+  \node[activity, minimum width=22mm] (evaluate) at (144, -24) {Đánh giá\\trạng thái};
 
-\node[step badge] at (specification.north east) {1};
-\node[step badge] at (setup.north east) {2};
-\node[step badge] at (runtime.north east) {3};
-\node[step badge] at (evaluate.north east) {4};
+  % Hàng 3: Quyết định và đầu ra
+  \node[result, minimum width=24mm, text width=18mm] (report) at (45, -49) {Kết quả\\kiểm chứng};
+  \node[decision] (finished) at (81, -49) {Kết thúc?};
+  \node[decision] (valid) at (113, -49) {Hợp lệ?};
+  \node[result, minimum width=21mm, text width=15mm] (stop) at (144, -49) {Báo dừng};
 
-\draw[flow] (requirements.east) -- (specification.west);
-\draw[flow] (specification.east) -- (models.west);
-\draw[flow] (models.east) -- (setup.west);
-\draw[flow] (setup.east) -- (checker.west);
-\draw[flow] (checker.south) -- (evaluate.north);
-\draw[flow] (jacamo.east) -- (runtime.west);
-\draw[flow] (runtime.east) -- (state.west);
-\draw[flow] (state.east) -- (evaluate.west);
-\draw[flow] (evaluate.south) -- (144,-39) -| (valid.north);
-\draw[flow] (valid.east) -- node[answer,above=2.2mm,xshift=-2mm] {Không} (stop.west);
-\draw[flow] (valid.west) -- node[answer,above=1.5mm] {Có} (finished.east);
-\draw[flow] (finished.west) -- node[answer,above=2.2mm,xshift=1.2mm] {Có} (report.east);
-\draw[flow] (finished.north) -- node[answer,right] {Chưa} (runtime.south);
+  % Số thứ tự các bước
+  \node[step badge] at (specification.north east) {1};
+  \node[step badge] at (setup.north east) {2};
+  \node[step badge] at (runtime.north east) {3};
+  \node[step badge] at (evaluate.north east) {4};
 
-\draw[black!60,dashed,rounded corners=.6mm] (1,-35) rectangle (31.5,-60);
-\node[legend text,font=\scriptsize\bfseries] at (3,-38) {Chú giải};
-\draw[black!75,fill=blue!9] (3,-44) -- (7.4,-44) -- (8.4,-41.5) -- (4,-41.5) -- cycle;
-\draw[black!75,fill=violet!10,rounded corners=.55mm] (3,-48.5) rectangle (8.4,-46);
-\draw[black!75,fill=red!10] (3,-52) -- (5.7,-50.1) -- (8.4,-52) -- (5.7,-53.9) -- cycle;
-\draw[black!75,fill=white] (3,-57.9) rectangle (8.4,-55.4);
-\node[legend text] at (9,-42.75) {Đầu vào / Đầu ra};
-\node[legend text] at (9,-47.25) {Hoạt động};
-\node[legend text] at (9,-52) {Quyết định};
-\node[legend text] at (9,-56.65) {Dữ liệu};
+  % Các mũi tên luồng xử lý
+  \draw[flow] (requirements.east) -- (specification.west);
+  \draw[flow] (specification.east) -- (models.west);
+  \draw[flow] (models.east) -- (setup.west);
+  \draw[flow] (setup.east) -- (checker.west);
+  \draw[flow] (checker.south) -- (evaluate.north);
+  \draw[flow] (jacamo.east) -- (runtime.west);
+  \draw[flow] (runtime.east) -- (state.west);
+  \draw[flow] (state.east) -- (evaluate.west);
+  \draw[flow] (evaluate.south) -- (144, -37) -| (valid.north);
+  \draw[flow] (valid.east) -- node[answer, above=1.6mm] {Không} (stop.west);
+  \draw[flow] (valid.west) -- node[answer, above=1.6mm] {Có} (finished.east);
+  \draw[flow] (finished.west) -- node[answer, above=1.6mm] {Có} (report.east);
+  \draw[flow] (finished.north) -- node[answer, right=1mm] {Chưa} (runtime.south);
+
+  % Thanh chú giải nằm ngang gọn gàng ở đáy khung
+  \draw[black!40, line width=.4pt] (5, -59) -- (154, -59);
+
+  \draw[black!75, fill=blue!9] (7, -66.5) -- (12.2, -66.5) -- (13.2, -63.3) -- (8, -63.3) -- cycle;
+  \node[legend text] at (14, -64.9) {Đầu vào};
+
+  \draw[black!75, fill=green!12] (36, -66.5) -- (41.2, -66.5) -- (42.2, -63.3) -- (37, -63.3) -- cycle;
+  \node[legend text] at (43, -64.9) {Đầu ra};
+
+  \draw[black!75, fill=violet!10, rounded corners=.55mm] (65, -66.5) rectangle (71.2, -63.3);
+  \node[legend text] at (72, -64.9) {Hoạt động};
+
+  \draw[black!75, fill=red!10] (98, -64.9) -- (101.2, -62.9) -- (104.4, -64.9) -- (101.2, -66.9) -- cycle;
+  \node[legend text] at (105.2, -64.9) {Quyết định};
+
+  \draw[black!75, fill=white] (131, -66.5) rectangle (137.2, -63.3);
+  \node[legend text] at (138, -64.9) {Dữ liệu};
 \end{tikzpicture}
 \caption{Tổng quan phương pháp JCM2USE.}\label{fig:method-overview}
 \end{figure}
