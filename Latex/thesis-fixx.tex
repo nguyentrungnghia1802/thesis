@@ -616,6 +616,8 @@ Một kế hoạch (plan) gồm sự kiện kích hoạt, điều kiện áp d�
 
 Hình~\ref{fig:1-6} minh họa chu trình diễn giải của AgentSpeak(L)~\cite{ref-37}. Cảm nhận từ môi trường có thể làm thay đổi niềm tin và tạo sự kiện~\cite{ref-37}. Bộ thông dịch chọn một sự kiện (\(S_e\)), tìm các kế hoạch phù hợp rồi chọn một kế hoạch có thể áp dụng (\(S_o\))~\cite{ref-37}. Sau khi tạo hoặc cập nhật ý định, bộ thông dịch chọn ý định (\(S_i\)) để thực hiện bước tiếp theo~\cite{ref-37}.
 
+Chu trình này cho thấy việc nhận ra một sự kiện và việc chọn hành động là hai bước khác nhau. Một kế hoạch có thể phù hợp với sự kiện nhưng chỉ được chọn nếu các điều kiện của nó phù hợp với những gì tác tử đang biết~\cite{ref-37}.
+
 \begin{figure}
 \centering
 \includegraphics[width=.92\linewidth,height=.75\textheight]{figures/fig-1-6.png}
@@ -652,6 +654,8 @@ Hình~\ref{fig:1-8} minh họa hiện vật đấu giá trong ví dụ xây nhà
 \includegraphics[width=.75\linewidth,height=.60\textheight]{figures/fig-1-8.png}
 \caption[Giao diện hiện vật đấu giá.]{Giao diện hiện vật đấu giá~\cite{ref-39}.}\label{fig:1-8}
 \end{figure}
+
+Ví dụ đấu giá cho thấy một hiện vật vừa công bố dữ liệu để tác tử quan sát, vừa cung cấp thao tác để tác tử tác động lên môi trường~\cite{ref-39}. Ví dụ \texttt{Counter} minh họa hai vai trò đó qua một bộ đếm: tác tử có thể đọc giá trị hiện tại hoặc gọi thao tác tăng đếm. Khi giá trị thay đổi do thao tác này, hiện vật còn phát tín hiệu để tác tử đang theo dõi biết có sự kiện mới~\cite{ref-38}.
 
 \par\noindent\begin{minipage}{\linewidth}
 \thesiscodetitle{code:cartago-counter}{Định nghĩa hiện vật \texttt{Counter} trong Java~\cite{ref-38}.}
@@ -872,6 +876,8 @@ Trong mô hình của Nguyen và cộng sự, kết quả của nhiệm vụ ch�
 Khi đánh giá trên trạng thái CSL, mô hình của Nguyen và cộng sự dùng từng đối tượng ngữ cảnh để xác định một thể hiện của mô hình mục tiêu. Đối tượng đó cung cấp giá trị \textit{self}, nên cùng một biểu thức có thể được đánh giá riêng cho nhiều đối tượng ngữ cảnh~\cite{ref-28}. Trong plugin JaCaMo, \textit{@csl-state} xác định kiểu mặc định và \textit{@csl-context} khai báo tương ứng cho từng chủ thể. \textit{SnapshotVerifier} yêu cầu các chủ thể trong cùng một đồ thị quy về cùng kiểu CSL đã ánh xạ. Bộ kiểm chứng gán \textit{self} cho từng đối tượng phù hợp và duy trì một \textit{GoalTaskSession} riêng qua các điểm kiểm tra. Quy trình này xử lý mục tiêu và nhiệm vụ. Siêu mô hình của Nguyen và cộng sự cũng định nghĩa chất lượng và tài nguyên~\cite{ref-28}.
 
 Trong đặc tả iStar, dạng \mbox{\texttt{goal <Name> : <GoalType>}} khai báo mục tiêu có kiểu thời gian. Dạng \mbox{\texttt{task <Name> > <Parent>}} khai báo nhiệm vụ tham gia tinh chỉnh AND của phần tử cha. Tiền điều kiện và hậu điều kiện lần lượt dùng dạng \mbox{\texttt{pre \{[ <OCL> ]\}}} và \mbox{\texttt{post \{[ <OCL> ]\}}}.
+
+Để đọc mô hình đấu giá, có thể bắt đầu từ mục tiêu hoàn thành phiên của cả nhóm rồi lần theo các quan hệ phụ thuộc đến từng vai trò. Cách đọc này làm rõ ai phụ trách từng phần việc và cho thấy vì sao mở phiên hoặc ghi nhận một lượt trả giá mới chỉ đáp ứng một phần mục tiêu chung.
 
 \begin{figure}
 \centering
@@ -1471,6 +1477,8 @@ Trong biến thể có lỗi của TN03, hai khung ở Hình~\ref{fig:3-bid-chan
 Hình~\ref{fig:3-bid-verdict} cho thấy mục tiêu duy trì giá không tăng (\texttt{BidNeverIncreases}) bị vi phạm ở ngữ cảnh \texttt{a1}. Cùng mốc đó, 17 lượt đánh giá bất biến đều đạt và USE vẫn trả \texttt{HOLD\_FAILURE}. Vết nguồn xác nhận phản hồi.
 
 Nhật ký không ghi nhận việc thực hiện bước mà kịch bản đặt sau mốc chuyển giao. Đối chứng hợp lệ giữ giá ở 10 và được phép tiếp tục với cả hai cách bố trí mốc. Với bản có lỗi nhưng chỉ chụp cuối nhóm, nhật ký nguồn vẫn ghi 10 rồi 20. Tuy nhiên, ảnh chụp sau hai lượt chỉ ghi giá 20, nên lần chạy được phép tiếp tục vì vết thiếu cặp giá cần thiết để kết luận vi phạm.
+
+Ba khung dưới đây cho thấy sự khác nhau giữa kiểm tra giá tại một mốc và kiểm tra sự thay đổi của giá qua hai mốc. Giá 20 vẫn thỏa điều kiện không âm, nhưng cặp quan sát 10 rồi 20 cho thấy giá tốt nhất đã tăng. Có thể đọc lần lượt dấu vi phạm mục tiêu ở khung (a), kết quả kiểm tra bất biến ở khung (b) và quyết định dừng ở khung (c).
 
 \begin{figure}
 \centering
