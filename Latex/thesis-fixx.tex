@@ -379,9 +379,7 @@ Trong kiến trúc bốn tầng của UML, một đối tượng cụ thể thu�
 
 \subsection{ANTLR và quy trình xử lý ngôn ngữ}\label{sec:1-2-3}
 
-ANTLR (ANother Tool for Language Recognition) sinh bộ phân tích từ vựng và bộ phân tích cú pháp từ ngữ pháp viết theo dạng EBNF~\cite{ref-7}. Quy tắc từ vựng giúp bộ phân tích nhận ra từng đơn vị như tên hoặc toán tử. Quy tắc cú pháp cho biết các đơn vị đó kết hợp thành biểu thức hay câu lệnh như thế nào~\cite{ref-31}.
-
-Trong ngữ pháp Ex ở Hình~\ref{fig:1-4}, quy tắc \texttt{ID} nhận diện định danh và \texttt{WS} bỏ qua khoảng trắng~\cite{ref-30}. Với đầu vào \texttt{a=b+c;}, bộ phân tích từ vựng nhận ra các định danh \texttt{a}, \texttt{b}, \texttt{c}~\cite{ref-30}. Bộ phân tích cú pháp dựa vào \texttt{stat} để nhận diện phép gán, rồi dùng \texttt{expr} để đọc hai vế~\cite{ref-30}.
+ANTLR (ANother Tool for Language Recognition) sinh bộ phân tích từ vựng và bộ phân tích cú pháp từ ngữ pháp viết theo dạng EBNF~\cite{ref-7}. Hai bộ phân tích làm việc nối tiếp nhau. Bộ phân tích từ vựng nhận diện từng đơn vị như tên hay toán tử, còn bộ phân tích cú pháp xác định cách các đơn vị đó kết hợp thành biểu thức hoặc câu lệnh~\cite{ref-31}. Chẳng hạn, với đầu vào \texttt{a=b+c;} trong ngữ pháp Ex ở Hình~\ref{fig:1-4}, quy tắc \texttt{ID} nhận ra ba định danh \texttt{a}, \texttt{b} và \texttt{c}, còn \texttt{WS} bỏ qua khoảng trắng nếu có. Sau đó, quy tắc \texttt{stat} nhận diện phép gán và gọi \texttt{expr} để phân tích từng vế, gồm \texttt{a} ở bên trái và \texttt{b+c} ở bên phải~\cite{ref-30}.
 
 Khi duyệt cây phân tích, chương trình có thể dùng bộ lắng nghe (listener) để nhận thông báo khi đi vào và ra khỏi mỗi nút~\cite{ref-31}. Bộ duyệt (visitor) phù hợp với những bước xử lý cần chủ động chọn nút con sẽ đọc hoặc cần lấy kết quả trả về sau khi xử lý nút con đó~\cite{ref-31}. Dựa trên cấu trúc của cây phân tích, chương trình có thể xây dựng mô hình tương ứng và kiểm tra ngữ nghĩa, chẳng hạn kiểm tra xem một tên xuất hiện trong biểu thức đã được khai báo hay chưa và kiểu của các toán hạng có phù hợp với phép cộng đang xét hay không~\cite{ref-27}.
 
