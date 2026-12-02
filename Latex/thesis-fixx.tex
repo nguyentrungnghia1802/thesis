@@ -339,7 +339,7 @@ Với DSL dạng văn bản, bộ phân tích nhận diện các đơn vị từ
 \end{figure}
 \afterfiguretext
 
-Siêu mô hình (metamodel) quy định những loại phần tử, thuộc tính và liên kết mà mô hình được phép sử dụng, giúp công cụ kiểm tra xem một mô hình có tuân theo đúng ngôn ngữ đã định nghĩa hay không~\cite{ref-14,ref-3}. Trong kiến trúc bốn tầng của UML, một đối tượng cụ thể thuộc tầng M0, còn lớp mô tả đối tượng đó thuộc tầng M1; tầng M2 quy định cấu trúc của lớp và liên kết trong UML, còn tầng M3 cung cấp các khái niệm để định nghĩa chính siêu mô hình ở M2~\cite{ref-14}. Chẳng hạn, Hình~\ref{fig:1-3} cho thấy mỗi liên kết phải có ít nhất hai đầu. Đây là điều kiện có thể kiểm tra ngay trên đặc tả. Ngữ nghĩa tĩnh xét những điều kiện cấu trúc như vậy, còn ngữ nghĩa động cho biết khai báo được hiểu thế nào khi xét các đối tượng và liên kết thực sự có mặt ở một trạng thái hoặc khi trạng thái thay đổi.
+Siêu mô hình (metamodel) quy định những loại phần tử, thuộc tính và liên kết mà mô hình được phép sử dụng~\cite{ref-14}, giúp công cụ kiểm tra xem một mô hình có tuân theo đúng ngôn ngữ đã định nghĩa hay không~\cite{ref-3}. Trong kiến trúc bốn tầng của UML, một đối tượng cụ thể thuộc tầng M0, còn lớp mô tả đối tượng đó thuộc tầng M1; tầng M2 quy định cấu trúc của lớp và liên kết trong UML, còn tầng M3 cung cấp các khái niệm để định nghĩa chính siêu mô hình ở M2~\cite{ref-14}. Chẳng hạn, Hình~\ref{fig:1-3} cho thấy mỗi liên kết phải có ít nhất hai đầu. Đây là điều kiện có thể kiểm tra ngay trên đặc tả. Ngữ nghĩa tĩnh xét những điều kiện cấu trúc như vậy, còn ngữ nghĩa động cho biết khai báo được hiểu thế nào khi xét các đối tượng và liên kết thực sự có mặt ở một trạng thái hoặc khi trạng thái thay đổi.
 
 \begin{figure}
 \centering
@@ -361,7 +361,7 @@ Khi duyệt cây phân tích, chương trình có thể dùng bộ lắng nghe (
 
 \section{Mô hình mục tiêu iStar}\label{sec:1-4}
 
-Khi nhiều bên tham gia một hệ thống, cần biết mỗi bên muốn đạt gì và cần ai hỗ trợ. iStar 2.0 mô tả các mục tiêu, cách thực hiện và sự phụ thuộc giữa các bên~\cite{ref-12}. Các ví dụ của piStar minh họa cách trình bày thông tin này trên sơ đồ~\cite{ref-41}. Các tiểu mục tiếp theo giới thiệu các bên tham gia và phần tử ý định, giải thích các quan hệ rồi phân tích một ví dụ để thấy cách đọc toàn bộ mô hình.
+Trong kỹ nghệ yêu cầu hướng mục tiêu, khi nhiều bên tham gia một hệ thống, cần làm rõ mỗi bên muốn đạt gì và cần ai hỗ trợ~\cite{ref-13}. iStar 2.0 mô tả các mục tiêu, cách thực hiện và sự phụ thuộc giữa các bên~\cite{ref-12}. Các ví dụ của piStar minh họa cách trình bày thông tin này trên sơ đồ~\cite{ref-41}. Các tiểu mục tiếp theo giới thiệu các bên tham gia và phần tử ý định, giải thích các quan hệ rồi phân tích một ví dụ để thấy cách đọc toàn bộ mô hình.
 
 \subsection{Tác nhân và các phần tử ý định}\label{sec:1-4-1}
 
@@ -814,7 +814,7 @@ Mỗi thuộc tính (\texttt{Attribute}) có tên và đúng một kiểu dữ l
 
 Một mô hình CSL hoàn chỉnh gồm bốn thành phần chính: tập các kiểu đối tượng CSL, các liên kết cấu trúc giữa chúng, tập bất biến OCL quy định điều kiện hợp lệ của trạng thái, và các tương ứng tổ chức để kết nối với mô hình mục tiêu iStar.
 
-Về mặt hiển thị, CSL hỗ trợ cả cú pháp đồ họa và cú pháp văn bản. Bảng~\ref{tab:csl-notation} minh họa ký pháp đồ họa của các thành phần CSL chính, trong đó thuộc tính được đặt bên dưới tên kiểu theo dạng tên kèm kiểu dữ liệu. Ở dạng văn bản, thuộc tính được khai báo theo mẫu \mbox{\texttt{attribute <Name> : <Type>;}} và bất biến OCL được viết theo mẫu \mbox{\texttt{context <Type> inv <Name>: <OCL>;}}.
+Về mặt hiển thị, CSL hỗ trợ cả cú pháp đồ họa và cú pháp văn bản. Bảng~\ref{tab:csl-notation} minh họa ký pháp đồ họa của các thành phần CSL chính, trong đó thuộc tính được đặt bên dưới tên kiểu theo dạng tên kèm kiểu dữ liệu. Ở dạng văn bản, các khối cấu trúc được bao trong cặp ngoặc nhọn \texttt{\{\}}, thuộc tính được khai báo theo mẫu \mbox{\texttt{attribute <Name> : <Type> [required] [mutable];}} và bất biến OCL được viết theo mẫu \mbox{\texttt{context <Type> inv <Name>: <OCL>;}}.
 
 \begin{thesistablefloat}
 \centering
@@ -840,23 +840,27 @@ Về mặt hiển thị, CSL hỗ trợ cả cú pháp đồ họa và cú pháp
 \par\noindent\begin{minipage}{\linewidth}
 \thesiscodetitle{code:csl-auction-sample}{Trích đoạn đặc tả văn bản CSL của bài toán Auction.}
 \begin{thesiscode}
-model AuctionState
-  entity Auction
-    attribute id : String;
-    attribute running : Boolean;
-    attribute task : String;
-    attribute best_bid : Real;
-    attribute winner : String;
-  end
-  orgContext AuctionOrg
-    attribute name : String;
-    orgContext auctionGroup
-      attribute name : String;
-      role auctioneer;
-      role participant;
-      entity Auction;
-    end
-  end
+csl v4.0 AuctionState {
+    orgContext AuctionOrg {
+        attribute name : String required;
+        orgContext auctionGroup {
+            attribute name : String required;
+            role auctioneer;
+            role participant;
+            orgContext auction_capabilities {
+                attribute name : String required;
+            }
+            entity Auction {
+                attribute id : String required;
+                attribute running : Boolean required mutable;
+                attribute task : String required mutable;
+                attribute best_bid : Real required mutable;
+                attribute winner : String required mutable;
+            }
+        }
+    }
+    ...
+}
 \end{thesiscode}
 \end{minipage}\par
 
@@ -952,7 +956,7 @@ Tại điểm kiểm tra, JaCaMo tạm dừng để thu ảnh chụp từ hiện
 \paragraph{Khai báo tương ứng bằng XML.}
 Trước khi chuyển dữ liệu, cần trả lời trường nào của JaCaMo sẽ cung cấp giá trị cho thuộc tính nào trong CSL. Tệp XML ghi các tương ứng đó theo loại nguồn và kiểu đích để cùng một luật có thể áp dụng cho các thể hiện phù hợp.
 
-Một khai báo trong XML chọn loại nguồn, kiểu nguồn và trường dữ liệu, sau đó chỉ ra thuộc tính CSL nhận giá trị. Đối với hiện vật, kiểu nguồn lấy từ lớp Java của hiện vật và kiểu đích phải là Entity. Đối với tác tử, tổ chức và nhóm, kiểu nguồn được nhận diện từ chương trình AgentSpeak hoặc đặc tả Moise và được ánh xạ sang kiểu đích OrgContext. Một trường nguồn có thể là thuộc tính quan sát hoặc thông tin định danh như tên, mã định danh và workspace. Vì luật khớp theo kiểu, cùng một khai báo được áp dụng cho mọi thể hiện phù hợp.
+Một khai báo trong XML chọn loại nguồn, kiểu nguồn và trường dữ liệu, sau đó chỉ ra thuộc tính CSL nhận giá trị. Đối với hiện vật, kiểu nguồn lấy từ lớp Java của hiện vật và kiểu đích phải là Entity. Đối với tác tử, tổ chức và nhóm, kiểu nguồn được nhận diện từ chương trình AgentSpeak hoặc đặc tả Moise và được ánh xạ sang kiểu đích \texttt{OrgCtx}. Một trường nguồn có thể là thuộc tính quan sát hoặc thông tin định danh như tên, mã định danh và workspace. Vì luật khớp theo kiểu, cùng một khai báo được áp dụng cho mọi thể hiện phù hợp.
 
 USE kiểm tra tệp cấu hình và đối chiếu với mô hình CSL trước khi chạy. Mỗi thuộc tính đích chỉ nhận giá trị từ một khai báo và phải tồn tại trong kiểu đích, đồng thời cho phép gán. Mỗi kiểu thực thể hoặc ngữ cảnh phải có nguồn thể hiện được khai báo. XML là nơi chỉ định các tương ứng theo miền. Các quan hệ phạm vi, quan sát, thành viên và đảm nhiệm vai trò được dựng từ dữ liệu thực thi và khai báo CSL theo phép chiếu trong Thuật toán~\ref{alg:state-projection}.
 
@@ -1234,7 +1238,7 @@ Trạng thái \textit{running} = false có thể chỉ một phiên chưa mở h
 
 Với mục tiêu lá, bộ kiểm chứng đọc kết quả điều kiện OCL theo kiểu thời gian của mục tiêu. Mục tiêu \texttt{Achieve} được ghi nhận ngay lần đầu điều kiện đúng. Với \texttt{Maintain}, điều kiện phải đúng từ đầu và một lần sai đủ để ghi nhận vi phạm. Với \texttt{Sustain}, mục tiêu có thể chờ đến lần đầu đạt, nhưng nếu điều kiện sai sau mốc đó thì mục tiêu bị vi phạm. Kiểu \texttt{None} dùng kết quả tại mốc đang xét.
 
-Với các mục tiêu không phải lá, bộ kiểm chứng tổng hợp kết quả từ lịch sử đã cập nhật theo hai bước: tính toán trên các quan hệ tinh chỉnh (AND, OR), lan truyền kết quả qua các quan hệ phụ thuộc, rồi cập nhật lại các mục tiêu cha liên quan. Kết quả AND là vi phạm nếu có một nhánh vi phạm và chỉ đạt khi mọi nhánh đều đạt. Với OR, chỉ cần một nhánh đạt. Khi chưa có nhánh đạt, một nhánh đang chờ cho kết quả chờ. Nếu chỉ có nhánh vi phạm hoặc chưa xác định và có ít nhất một nhánh vi phạm, mã hiện tại trả VIOLATED. Với quan hệ phụ thuộc, công cụ truyền kết quả \texttt{FULFILLED} từ phần tử được trông cậy sang phần tử phụ thuộc.
+Với các mục tiêu không phải lá, bộ kiểm chứng tổng hợp kết quả từ lịch sử đã cập nhật theo hai bước: tính toán trên các quan hệ tinh chỉnh (AND, OR), lan truyền kết quả qua các quan hệ phụ thuộc, rồi cập nhật lại các mục tiêu cha liên quan. Kết quả AND là vi phạm nếu có ít nhất một nhánh vi phạm và chỉ đạt khi mọi nhánh đều đạt. Với OR, chỉ cần một nhánh đạt là mục tiêu cha đạt; khi chưa có nhánh đạt, nếu còn nhánh đang chờ (\texttt{PENDING}) thì kết quả vẫn ở trạng thái chờ. So với quy tắc tổng quát ở Bảng~\ref{tab:istar-eval-rules}, trong cài đặt thực thi của JCM2USE, nhánh OR được đánh dấu \texttt{VIOLATED} ngay khi chỉ còn các nhánh vi phạm hoặc chưa xác định (trong đó có ít nhất một nhánh vi phạm), còn quan hệ phụ thuộc tập trung lan truyền kết quả đạt (\texttt{FULFILLED}) từ phần tử được trông cậy sang phần tử phụ thuộc.
 
 \begin{samepage}
 
@@ -1254,11 +1258,11 @@ Nếu đối tượng đã tồn tại, giá tốt nhất hiện tại phải nh
 Tại điểm kiểm tra, bộ kiểm chứng tổng hợp kết quả theo thứ tự ưu tiên sau.
 \begin{itemize}
 \item Nếu có bất biến OCL sai (\texttt{FAIL}) hoặc có mục tiêu, nhiệm vụ bị vi phạm (\texttt{VIOLATED}), USE trả \texttt{HOLD\_FAILURE}.
-\item Nếu chưa ghi nhận vi phạm nhưng có phép kiểm tra chưa xác định được kết quả, USE trả \texttt{HOLD\_UNVERIFIED}. Ảnh chụp thiếu dữ liệu được giữ dừng ngay trước bước chiếu. Lỗi xử lý ảnh cũng dẫn đến phản hồi này.
+\item Nếu chưa ghi nhận vi phạm nhưng có phép kiểm tra chưa xác định được kết quả, USE trả \texttt{HOLD\_UNVERIFIED}. Ảnh chụp thiếu dữ liệu sẽ khiến hệ thống tạm dừng ngay trước bước chiếu. Lỗi xử lý ảnh cũng dẫn đến phản hồi này.
 \item Nếu đủ căn cứ và không có vi phạm, USE trả \texttt{APPROVE}. Một nhiệm vụ đang chờ (\texttt{PENDING}) vẫn cho phép JaCaMo chạy tiếp.
 \end{itemize}
 
-Khi nhận quyết định từ USE, phía JaCaMo xác thực phản hồi bằng cách đối chiếu đúng phiên chạy, mã điểm kiểm tra và phạm vi tạm dừng. Hệ thống chỉ mở lại luồng thực thi khi mọi yêu cầu trong đợt tạm dừng đều được phê duyệt (\texttt{APPROVE}). Nếu nhận lệnh giữ dừng (\texttt{HOLD\_FAILURE} hoặc \texttt{HOLD\_UNVERIFIED}), hết thời gian chờ hoặc gặp lỗi truyền tin, JaCaMo tiếp tục giữ nguyên trạng thái tạm dừng để bảo đảm an toàn.
+Khi nhận quyết định từ USE, phía JaCaMo xác thực phản hồi bằng cách đối chiếu đúng phiên chạy, mã điểm kiểm tra và phạm vi tạm dừng. Hệ thống chỉ mở lại luồng thực thi khi mọi yêu cầu trong đợt tạm dừng đều được phê duyệt (\texttt{APPROVE}). Nếu nhận lệnh tạm dừng (\texttt{HOLD\_FAILURE} hoặc \texttt{HOLD\_UNVERIFIED}), hết thời gian chờ hoặc gặp lỗi truyền tin, JaCaMo tiếp tục giữ nguyên trạng thái tạm dừng để bảo đảm an toàn.
 
 Hình~\ref{fig:2-9} cho thấy điểm kiểm tra khởi tạo và các mốc kết thúc nhóm kế hoạch ở đầu lần chạy Auction 804fdea5. Cột \texttt{Decision} ghi \texttt{APPROVE} ở các mốc được hiển thị. Trong ca ở Mục~\ref{sec:3-4-1}, JaCaMo cũng được phép tiếp tục dù \texttt{a1} còn chờ một lượt trả giá tốt hơn. Trạng thái \texttt{PENDING} khi đó phản ánh tiến độ của nhiệm vụ. Nếu USE xác định một mục tiêu đã bị vi phạm, công cụ trả \texttt{HOLD\_FAILURE} ngay cả khi các bất biến đều đạt. Ảnh chụp, kết quả đánh giá và phản hồi được lưu tại từng điểm kiểm tra, làm cơ sở đối chiếu kết quả khi đánh giá lại cùng vết với cùng đặc tả (Mục~\ref{sec:3-4-3}).
 
