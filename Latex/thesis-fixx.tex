@@ -279,9 +279,9 @@ Trong những năm gần đây, sự phát triển mạnh mẽ của trí tuệ 
 
 Tuy nhiên, cùng với mức độ phổ biến ngày càng cao, việc bảo đảm tính đúng đắn và độ tin cậy cho hệ thống đa tác tử lại đặt ra nhiều thách thức lớn~\cite{ref-26}. Khác với các phần mềm truyền thống có luồng xử lý cố định, mỗi tác tử có thể tự ra quyết định dựa trên thông tin riêng, các hoạt động thường diễn ra xen kẽ và chịu tác động từ môi trường biến đổi liên tục, khiến hành vi tổng thể khó dự đoán và chưa được kiểm chứng đầy đủ. Để có thể tin cậy vào hệ thống khi vận hành, việc kiểm chứng cần bao quát nhiều khía cạnh khác nhau, từ việc tuân thủ giao thức trao đổi giữa các tác tử, tính hợp lệ của trạng thái dữ liệu và cấu trúc tổ chức, cho đến mức độ đạt được của các mục tiêu chung. Ngoài ra, trong điều kiện chạy thực tế, việc thiếu hụt dữ liệu quan sát cũng là một giới hạn đáng kể khiến bộ kiểm chứng không đủ căn cứ để đưa ra kết luận chắc chắn~\cite{ref-23}.
 
-Trước những thách thức này, nhiều phương pháp đã được nghiên cứu nhằm kiểm chứng các khía cạnh khác nhau của hệ thống đa tác tử. Hướng kiểm chứng mô hình cho phép phân tích các hành vi có thể xảy ra trước khi triển khai dựa trên mô hình hình thức của chương trình tác tử~\cite{ref-19}, tiêu biểu như công cụ MCMAS~\cite{ref-20}, nhưng thường gặp hạn chế khi quy mô trạng thái tăng nhanh và khó bao quát hết mọi diễn biến lúc chạy~\cite{ref-22}. Để bổ sung, kiểm chứng khi thực thi tập trung đánh giá hành vi thực tế dựa trên dữ liệu thu thập trong quá trình hệ thống hoạt động~\cite{ref-5}, hoặc kết hợp với kiểm chứng mô hình cho những điều kiện chưa thể kết luận từ trước~\cite{ref-25}. Trên nền tảng xây dựng hệ đa tác tử JaCaMo~\cite{ref-2}, công cụ RV4JaCa hỗ trợ giám sát và phát hiện các vi phạm giao thức tương tác giữa các tác tử~\cite{ref-24}. Ở góc độ mô hình hóa, công cụ USE hỗ trợ kiểm tra ràng buộc trên trạng thái hệ thống~\cite{ref-4}, còn mô hình iStar biểu diễn mục tiêu cùng các nhiệm vụ thành phần~\cite{ref-12}, và đã có nghiên cứu kết hợp hai góc nhìn này để kiểm tra sự phù hợp của quy trình~\cite{ref-28}. Dù đạt được nhiều kết quả, các phương pháp hiện có vẫn còn hạn chế khi phần lớn mới giải quyết từng khía cạnh riêng lẻ, hoặc chỉ phân tích trên mô hình tĩnh, hoặc mới giám sát riêng luồng trao đổi thông điệp, mà chưa kết nối trực tiếp việc kiểm tra tính hợp lệ của trạng thái với việc theo dõi tiến độ đạt mục tiêu ngay trong quá trình hệ thống đa tác tử đang chạy.
+Trước những thách thức này, nhiều phương pháp đã được nghiên cứu nhằm kiểm chứng các khía cạnh khác nhau của hệ thống đa tác tử. Hướng kiểm chứng mô hình cho phép phân tích các hành vi có thể xảy ra trước khi triển khai dựa trên mô hình hình thức của chương trình tác tử~\cite{ref-19}, tiêu biểu như công cụ MCMAS~\cite{ref-20}, nhưng thường gặp hạn chế khi quy mô trạng thái tăng nhanh và khó bao quát hết mọi diễn biến lúc chạy~\cite{ref-22}. Để bổ sung, kiểm chứng khi thực thi tập trung đánh giá hành vi thực tế dựa trên dữ liệu thu thập trong quá trình hệ thống hoạt động~\cite{ref-5}, hoặc kết hợp với kiểm chứng mô hình cho những điều kiện chưa thể kết luận từ trước~\cite{ref-25}. Trên nền tảng xây dựng hệ đa tác tử JaCaMo~\cite{ref-2}, công cụ RV4JaCa hỗ trợ giám sát và phát hiện các vi phạm giao thức tương tác giữa các tác tử~\cite{ref-24}. Ở góc độ mô hình hóa, công cụ USE hỗ trợ kiểm tra ràng buộc trên trạng thái hệ thống~\cite{ref-4}, còn mô hình iStar biểu diễn mục tiêu cùng các nhiệm vụ thành phần~\cite{ref-12}. Dù đạt được nhiều kết quả, các phương pháp hiện có vẫn còn hạn chế khi phần lớn mới giải quyết từng khía cạnh riêng lẻ, hoặc chỉ phân tích trên mô hình tĩnh, hoặc mới giám sát riêng luồng trao đổi thông điệp, mà chưa kết nối trực tiếp việc kiểm tra tính hợp lệ của trạng thái với việc theo dõi tiến độ đạt mục tiêu ngay trong quá trình hệ thống đa tác tử đang chạy.
 
-Để giải quyết bài toán đặc tả và kiểm chứng hệ thống đa tác tử khi thực thi, khóa luận đề xuất phương pháp JCM2USE. Ý tưởng cốt lõi của phương pháp là chuyển đổi dữ liệu hoạt động của hệ thống đa tác tử sang một dạng biểu diễn mô hình thống nhất, kết hợp mô hình trạng thái với mô hình mục tiêu~\cite{ref-28}, rồi sử dụng công cụ USE để kiểm chứng trực tiếp trong lúc hệ thống đang vận hành. Cụ thể, tại các điểm kiểm tra trong quá trình chạy, trạng thái thực tế của hệ thống được thu thập và ánh xạ sang mô hình trong USE nhằm kiểm tra đồng thời tính hợp lệ của trạng thái và tiến độ hoàn thành mục tiêu, nhiệm vụ theo lịch sử của từng tiến trình. Dựa trên kết quả đánh giá, cơ chế kiểm chứng phản hồi quyết định cho phép hệ thống tiếp tục hay tạm dừng, đồng thời phân biệt rõ trường hợp phát hiện vi phạm với trường hợp chưa đủ dữ liệu để kết luận. Phương pháp đã được cài đặt, thực nghiệm trên công cụ USE và đánh giá qua 4 kịch bản kiểm thử, bao gồm kịch bản vận hành chuẩn với nhiều tiến trình chạy xen kẽ, kịch bản đánh giá lại vết thực thi đã lưu, cùng các kịch bản biến thể nhằm kiểm tra khả năng phát hiện vi phạm mục tiêu và xử lý tình huống thiếu dữ liệu.
+Để giải quyết bài toán đặc tả và kiểm chứng hệ thống đa tác tử khi thực thi, khóa luận đề xuất phương pháp JCM2USE. Ý tưởng cốt lõi của phương pháp là chuyển đổi dữ liệu hoạt động của hệ thống đa tác tử sang một dạng biểu diễn mô hình thống nhất, kết hợp mô hình trạng thái với mô hình mục tiêu, rồi sử dụng công cụ USE để kiểm chứng trực tiếp trong lúc hệ thống đang vận hành. Cụ thể, tại các điểm kiểm tra trong quá trình chạy, trạng thái thực tế của hệ thống được thu thập và ánh xạ sang mô hình trong USE nhằm kiểm tra đồng thời tính hợp lệ của trạng thái và tiến độ hoàn thành mục tiêu, nhiệm vụ theo lịch sử của từng tiến trình. Dựa trên kết quả đánh giá, cơ chế kiểm chứng phản hồi quyết định cho phép hệ thống tiếp tục hay tạm dừng, đồng thời phân biệt rõ trường hợp phát hiện vi phạm với trường hợp chưa đủ dữ liệu để kết luận. Phương pháp đã được cài đặt, thực nghiệm trên công cụ USE và đánh giá qua 4 kịch bản kiểm thử, bao gồm kịch bản vận hành chuẩn với nhiều tiến trình chạy xen kẽ, kịch bản đánh giá lại vết thực thi đã lưu, cùng các kịch bản biến thể nhằm kiểm tra khả năng phát hiện vi phạm mục tiêu và xử lý tình huống thiếu dữ liệu.
 
 Đóng góp chính của khóa luận là đề xuất phương pháp JCM2USE và xây dựng phần mở rộng trên công cụ USE nhằm hỗ trợ kiểm tra trạng thái, theo dõi tiến độ mục tiêu của hệ thống JaCaMo ngay khi thực thi. Khả năng áp dụng của phương pháp và công cụ được thử nghiệm qua bài toán đấu giá.
 
@@ -328,7 +328,7 @@ Lợi ích này cần được cân nhắc với chi phí thiết kế và duy t
 
 \subsection{Cú pháp, ngữ nghĩa và siêu mô hình}\label{sec:1-2-2}
 
-Sau khi xác định phạm vi của DSL, cần mô tả rõ ngôn ngữ để người dùng viết được và công cụ phân tích được đặc tả. Fowler~\cite{ref-27} phân biệt cú pháp cụ thể (concrete syntax), tức hình thức người dùng viết hoặc nhìn thấy, với cú pháp trừu tượng (abstract syntax), tức các thành phần và quan hệ cần giữ lại sau khi đọc đặc tả. Ngữ nghĩa (semantics) xác định cách diễn giải các khai báo, chẳng hạn điều kiện được đánh giá trên trạng thái nào~\cite{ref-28}.
+Sau khi xác định phạm vi của DSL, cần mô tả rõ ngôn ngữ để người dùng viết được và công cụ phân tích được đặc tả. Fowler~\cite{ref-27} phân biệt cú pháp cụ thể (concrete syntax), tức hình thức người dùng viết hoặc nhìn thấy, với cú pháp trừu tượng (abstract syntax), tức các thành phần và quan hệ cần giữ lại sau khi đọc đặc tả. Ngữ nghĩa (semantics) xác định cách diễn giải các khai báo, chẳng hạn điều kiện được đánh giá trên trạng thái nào~\cite{ref-27}.
 
 Với DSL dạng văn bản, bộ phân tích nhận diện các đơn vị từ vựng rồi dựng cây phân tích theo ngữ pháp~\cite{ref-30}. Hình~\ref{fig:1-2} minh họa hai cách phân tích cùng biểu thức a\%b+c~\cite{ref-30}. Cây bên trái nhóm a\%b trước khi cộng với c, còn cây bên phải nhóm b+c thành toán hạng của phép \%~\cite{ref-30}. Khi phép \% có độ ưu tiên cao hơn phép cộng, bộ phân tích chọn cách nhóm thứ nhất~\cite{ref-30}. Từ cây phân tích, chương trình dựng cây cú pháp trừu tượng (AST), giữ lại toán tử, toán hạng và cách nhóm chúng. Cấu trúc này là cơ sở để xây dựng mô hình ngữ nghĩa và kiểm tra các khai báo~\cite{ref-27}.
 
@@ -369,7 +369,7 @@ Khi nhiều bên tham gia một hệ thống, cần biết mỗi bên muốn đ�
 
 Trong đường bao của tác nhân, mục tiêu (Goal) mô tả kết quả muốn đạt, còn nhiệm vụ (Task) mô tả công việc có thể thực hiện để đạt kết quả đó~\cite{ref-12}. Tài nguyên (Resource) biểu diễn vật thể hoặc thông tin cần dùng để thực hiện công việc trong phạm vi của tác nhân~\cite{ref-12}. Chất lượng (Quality) diễn tả đặc tính mà tác nhân mong muốn ở quá trình thực hiện công việc, ở kết quả thu được hoặc ở tài nguyên được sử dụng~\cite{ref-12}. Bảng~\ref{tab:1-1} trình bày ký pháp và ý nghĩa của các dạng tác nhân cùng những phần tử ý định được mô tả trong đường bao của tác nhân.
 
-Cách đọc các phần tử trong bảng dựa trên hướng dẫn iStar 2.0~\cite{ref-12}. Ký pháp minh họa sử dụng bộ ký hiệu trong chú giải của mô hình mở rộng~\cite{ref-28}, riêng ký hiệu tài nguyên dùng bộ ký hiệu của piStar~\cite{ref-41}.
+Cách đọc và ký pháp minh họa các phần tử trong bảng tuân theo hướng dẫn iStar 2.0~\cite{ref-12} và bộ ký hiệu của công cụ piStar~\cite{ref-41}.
 
 \begin{thesistablefloat}
 \centering
@@ -411,7 +411,7 @@ Trong siêu mô hình Ecore của Ayala và cộng sự, \texttt{Agent} và \tex
 
 \subsection{Các quan hệ ý định}\label{sec:1-4-2}
 
-Đường nối trên sơ đồ cho biết các bên cần nhau ra sao và các công việc góp phần đạt mục tiêu thế nào. Bảng~\ref{tab:istar-relations} trình bày các ký pháp đường nối của iStar 2.0~\cite{ref-12}. Cột cách đọc trong bảng tuân theo hướng dẫn iStar 2.0~\cite{ref-12}. Ký hiệu tinh chỉnh AND, OR, phụ thuộc và đóng góp dùng chú giải của mô hình mở rộng~\cite{ref-28}, các nét còn lại dùng bộ ký hiệu của piStar~\cite{ref-41}.
+Đường nối trên sơ đồ cho biết các bên cần nhau ra sao và các công việc góp phần đạt mục tiêu thế nào. Bảng~\ref{tab:istar-relations} trình bày các ký pháp đường nối của iStar 2.0~\cite{ref-12}. Cột cách đọc và ký pháp đường nối trong bảng tuân theo hướng dẫn iStar 2.0~\cite{ref-12} và bộ ký hiệu của công cụ piStar~\cite{ref-41}.
 
 Quan hệ chuyên biệt hóa (is-a) nối tác nhân cụ thể hơn với tác nhân tổng quát hơn~\cite{ref-12}. Quan hệ tham gia (participates-in) cho biết một tác nhân tham gia vào tác nhân khác, chẳng hạn khi một tác tử đảm nhiệm một vai trò~\cite{ref-12}. Quan hệ phụ thuộc (Dependency) cho biết bên phụ thuộc (depender) cần bên được trông cậy (dependee) cung cấp kết quả nào, được ghi bằng phần tử được trông cậy (dependum)~\cite{ref-12}. Hai đầu của quan hệ cũng có thể gắn với các phần tử ý định cụ thể qua \texttt{dependerElmt} và \texttt{dependeeElmt}~\cite{ref-42}.
 
@@ -795,7 +795,7 @@ Trong một hệ thống đa tác tử, trạng thái tại mỗi thời điểm
 \begin{figure}
 \centering
 \includegraphics[width=4.6063in,height=.75\textheight]{figures/fig-2-1.png}
-\caption[Siêu mô hình CSL.]{Siêu mô hình CSL~\cite{ref-28}.}\label{fig:2-1}
+\caption{Siêu mô hình CSL.}\label{fig:2-1}
 \end{figure}
 \afterfiguretext
 
@@ -820,7 +820,7 @@ Về mặt hiển thị, CSL hỗ trợ cả cú pháp đồ họa và cú pháp
 \centering
 \small
 \renewcommand{\arraystretch}{1.15}
-\caption[Ký pháp thành phần CSL]{Ký pháp thành phần CSL~\cite{ref-28}.}\label{tab:csl-notation}
+\caption{Ký pháp thành phần CSL.}\label{tab:csl-notation}
 \begin{tabular}{@{}>{\centering\arraybackslash}m{.19\linewidth}
   >{\raggedright\arraybackslash}m{.22\linewidth}
   >{\raggedright\arraybackslash}m{.53\linewidth}@{}}
@@ -887,7 +887,7 @@ Một mô hình iStar mở rộng gồm năm thành phần chính: tập các t�
 \begin{figure}
 \centering
 \includegraphics[width=5.1181in,height=.75\textheight]{figures/fig-2-3.png}
-\caption[Siêu mô hình iStar mở rộng.]{Siêu mô hình iStar mở rộng~\cite{ref-28}.}\label{fig:2-3}
+\caption{Siêu mô hình iStar mở rộng.}\label{fig:2-3}
 \end{figure}
 \afterfiguretext
 
@@ -1232,7 +1232,7 @@ task StopAuction > decide
 
 Trạng thái \textit{running} = false có thể chỉ một phiên chưa mở hoặc một phiên đã đóng. Bộ kiểm chứng ghi nhận \textit{StopAuction} hoàn thành khi đã quan sát phiên mở và sau đó thấy chính phiên ấy đóng. Nếu đã ghi nhận phiên mở và vẫn chờ bằng chứng phiên đóng, nhiệm vụ ở trạng thái \texttt{PENDING}.
 
-Với mục tiêu lá, bộ kiểm chứng đọc kết quả điều kiện OCL theo kiểu thời gian của mục tiêu. Mục tiêu \texttt{Achieve} được ghi nhận ngay lần đầu điều kiện đúng. Với \texttt{Maintain}, điều kiện phải đúng từ đầu và một lần sai đủ để ghi nhận vi phạm. Với \texttt{Sustain}, mục tiêu có thể chờ đến lần đầu đạt, nhưng nếu điều kiện sai sau mốc đó thì mục tiêu bị vi phạm. Kiểu \texttt{None} dùng kết quả tại mốc đang xét~\cite{ref-28}.
+Với mục tiêu lá, bộ kiểm chứng đọc kết quả điều kiện OCL theo kiểu thời gian của mục tiêu. Mục tiêu \texttt{Achieve} được ghi nhận ngay lần đầu điều kiện đúng. Với \texttt{Maintain}, điều kiện phải đúng từ đầu và một lần sai đủ để ghi nhận vi phạm. Với \texttt{Sustain}, mục tiêu có thể chờ đến lần đầu đạt, nhưng nếu điều kiện sai sau mốc đó thì mục tiêu bị vi phạm. Kiểu \texttt{None} dùng kết quả tại mốc đang xét.
 
 Với các mục tiêu không phải lá, bộ kiểm chứng tổng hợp kết quả từ lịch sử đã cập nhật theo hai bước: tính toán trên các quan hệ tinh chỉnh (AND, OR), lan truyền kết quả qua các quan hệ phụ thuộc, rồi cập nhật lại các mục tiêu cha liên quan. Kết quả AND là vi phạm nếu có một nhánh vi phạm và chỉ đạt khi mọi nhánh đều đạt. Với OR, chỉ cần một nhánh đạt. Khi chưa có nhánh đạt, một nhánh đang chờ cho kết quả chờ. Nếu chỉ có nhánh vi phạm hoặc chưa xác định và có ít nhất một nhánh vi phạm, mã hiện tại trả VIOLATED. Với quan hệ phụ thuộc, công cụ truyền kết quả \texttt{FULFILLED} từ phần tử được trông cậy sang phần tử phụ thuộc.
 
@@ -1553,7 +1553,7 @@ Từ nhu cầu kiểm tra trạng thái và theo dõi tiến độ của hệ đ
 
 Trong thực nghiệm trên Auction, công cụ dùng chung một đặc tả để theo dõi riêng hai phiên đấu giá, phân biệt vi phạm mục tiêu với tình huống thiếu dữ liệu và tái hiện kết quả khi đánh giá lại vết đã ghi với cùng đặc tả và ánh xạ. Trong phạm vi ca nghiên cứu cục bộ này, kết quả cho thấy có thể kết hợp đặc tả trạng thái và đặc tả mục tiêu để kiểm chứng một hệ JaCaMo đang chạy. Khả năng áp dụng phụ thuộc vào ánh xạ do người đặc tả thiết lập và dữ liệu thu được tại các điểm kiểm tra, vì những thay đổi giữa hai mốc có thể không xuất hiện trong vết kiểm chứng. Hướng phát triển tiếp theo là xây dựng quy tắc ánh xạ có thể dùng lại, cho phép chọn điểm kiểm tra theo sự kiện nghiệp vụ và đánh giá độ bao phủ cùng chi phí kiểm chứng trên các hệ đa tác tử khác.
 
-\begin{thebibliography}{45}
+\begin{thebibliography}{44}
 \raggedright
 
 \bibitem{ref-1}
@@ -1663,10 +1663,6 @@ M. Fisher et al., ``Towards a framework for certification of reliable autonomous
 \bibitem{ref-27}
 
 M. Fowler, \emph{Domain-Specific Languages}. Addison-Wesley Professional, 2010. ISBN: 978-0-321-71294-3.
-
-\bibitem{ref-28}
-
-D.-Q. Nguyen, M.-P. Hoang, H.-H. Dao, and D.-H. Dang, ``On Checking the Conformance between iStar and BPMN Models,'' manuscript.
 
 \bibitem{ref-29}
 
