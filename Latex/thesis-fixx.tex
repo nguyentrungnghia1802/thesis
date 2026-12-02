@@ -281,7 +281,17 @@ XML & Extensible Markup Language & Ngôn ngữ đánh dấu mở rộng \\
 \par
 \endgroup
 
+% Use the same row spacing across chapter boundaries in the list of figures.
+\makeatletter
+\begingroup
+\let\thesis@savedstarttoc\@starttoc
+\def\@starttoc#1{%
+  \let\addvspace\@gobble
+  \thesis@savedstarttoc{#1}%
+}
 \listoffigures
+\endgroup
+\makeatother
 \listoftables
 \tocfile{\listalgorithmname}{loa}
 
