@@ -69,7 +69,8 @@
 \renewcommand{\floatpagefraction}{.72}
 \setlength{\textfloatsep}{15pt plus 2pt minus 3pt}
 \setlength{\intextsep}{10pt plus 1pt minus 2pt}
-\AddToHook{env/figure/begin}{\setlength{\intextsep}{5pt plus 1pt minus 1pt}}
+% Align a caption followed by prose with the normal body-text baseline spacing.
+\newcommand{\afterfiguretext}{\vspace{-21.5pt}}
 \captionsetup{font=normalsize,labelfont={bf,small},labelsep=space,justification=centering}
 \captionsetup[table]{position=top,skip=6pt}
 % Tighten the space around numbered tables without changing figure spacing.
@@ -343,6 +344,7 @@ newOrder.to.buy(100.shares.of('IBM')) {
 \end{minipage}
 \caption[Hai cách biểu đạt lệnh giao dịch bằng DSL.]{Hai cách biểu đạt lệnh giao dịch bằng DSL~\cite{ref-43}.}\label{fig:1-1}
 \end{figure}
+\afterfiguretext
 
 Trong ví dụ của Ghosh~\cite{ref-43}, Hình~\ref{fig:1-1}(a) dùng cú pháp riêng của DSL bên ngoài để mua cổ phiếu IBM ở giá 100 cho tài khoản NOMURA. Hình~\ref{fig:1-1}(b) dùng cú pháp Groovy để đặt mua 100 cổ phiếu IBM với giá giới hạn 300, chỉ định khớp toàn bộ số lượng và cách tính giá trị lệnh.
 
@@ -363,6 +365,7 @@ Với DSL dạng văn bản, bộ phân tích nhận diện các đơn vị từ
 \includegraphics[width=3.189in,height=.75\textheight]{figures/fig-1-2.png}
 \caption[Phân tích cú pháp của biểu thức a\%b+c.]{Phân tích cú pháp của biểu thức a\%b+c~\cite{ref-30}.}\label{fig:1-2}
 \end{figure}
+\afterfiguretext
 
 Siêu mô hình (metamodel) quy định những loại phần tử, thuộc tính và liên kết mà mô hình được phép sử dụng~\cite{ref-14}. Quy tắc này giúp công cụ kiểm tra mô hình có tuân theo ngôn ngữ đã định nghĩa hay không~\cite{ref-3}.
 
@@ -434,6 +437,7 @@ Cách đọc các phần tử trong bảng dựa trên hướng dẫn iStar 2.0~
 \includegraphics[width=6.063in,height=.75\textheight]{figures/fig-1-12.png}
 \caption[Ký pháp iStar 2.0.]{Ký pháp iStar 2.0~\cite{ref-41}.}\label{fig:1-12}
 \end{figure}
+\afterfiguretext
 
 Trong siêu mô hình Ecore của Ayala và cộng sự, \texttt{Agent} và \texttt{Role} là hai kiểu chuyên biệt của \texttt{Actor}~\cite{ref-42}. Tham chiếu \texttt{wants} nối tác nhân với các phần tử ý định thuộc lớp \texttt{IntentionalElement}~\cite{ref-42}. Lớp \texttt{Dependency} có ba tham chiếu bắt buộc \texttt{depender}, \texttt{dependee}, \texttt{dependum} và hai tham chiếu tùy chọn \texttt{dependerElmt}, \texttt{dependeeElmt}~\cite{ref-42}.
 
@@ -518,6 +522,7 @@ Nếu tự đặt vé, Mike cần thẻ tín dụng để thanh toán, được 
 \includegraphics[width=4.9606in,height=.75\textheight]{figures/fig-1-15.png}
 \caption[Trạng thái đối tượng của mô hình việc làm.]{Trạng thái đối tượng của mô hình việc làm~\cite{ref-16}.}\label{fig:1-15}
 \end{figure}
+\afterfiguretext
 
 Mô hình việc làm ở Hình~\ref{fig:1-14} gồm ba lớp \texttt{Person}, \texttt{Company} và \texttt{Job}~\cite{ref-16}. Mỗi đối tượng \texttt{Job} gắn một người lao động với một công ty, còn liên kết \texttt{BossWorker} biểu diễn quan hệ cấp trên và cấp dưới giữa các công việc~\cite{ref-16}. Hình~\ref{fig:1-15} cho thấy một trạng thái do tệp \texttt{twoRoleTC.cmd} tạo ra, trong đó Cher làm việc ở hai công ty nên có hai đối tượng \texttt{Job} với định danh và mức lương riêng~\cite{ref-16}.
 
@@ -567,6 +572,7 @@ USE (UML-based Specification Environment) nạp mô hình lớp UML/OCL, xây d�
 \includegraphics[width=6.0236in,height=.75\textheight]{figures/fig-1-16.png}
 \caption[Trạng thái đối tượng và kết quả OCL trong USE.]{Trạng thái đối tượng và kết quả OCL trong USE~\cite{ref-4}.}\label{fig:1-16}
 \end{figure}
+\afterfiguretext
 
 Sau khi viết các bất biến, có thể dùng chức năng sinh trạng thái của USE để tìm xem chúng có thể đồng thời được thỏa hay không~\cite{ref-16}. Tập bất biến nhất quán nếu tạo được ít nhất một trạng thái đối tượng thỏa mãn tất cả các bất biến~\cite{ref-16}. Để kiểm tra một bất biến có độc lập hay không, có thể tìm trạng thái thỏa mọi bất biến còn lại nhưng vi phạm chính bất biến đang xét; một trạng thái như vậy cho thấy các bất biến khác không đủ để suy ra bất biến đó~\cite{ref-4}.
 
@@ -613,6 +619,7 @@ Chu trình này phân biệt bước nhận ra sự kiện vừa xuất hiện v
 \includegraphics[width=.92\linewidth,height=.75\textheight]{figures/fig-1-6.png}
 \caption[Chu trình diễn giải AgentSpeak(L).]{Chu trình diễn giải AgentSpeak(L)~\cite{ref-37}.}\label{fig:1-6}
 \end{figure}
+\afterfiguretext
 
 Đoạn mã~\ref{code:mars-agent} minh họa cách robot thăm dò Sao Hỏa chọn kế hoạch dựa vào thông tin hiện có~\cite{ref-29}. Khi phát hiện một mẫu đá và chưa có thông tin rằng pin yếu, kế hoạch đầu tiên truy vấn tọa độ, yêu cầu di chuyển đến vị trí đó rồi kiểm tra mẫu~\cite{ref-29}. Khi xử lý mục tiêu di chuyển, robot dùng các kế hoạch khác nhau tùy đường đi an toàn hay không; dấu ba chấm giữ chỗ cho phần xử lý không được trình bày trong ví dụ gốc~\cite{ref-29}.
 
@@ -644,6 +651,7 @@ Hình~\ref{fig:1-8} minh họa hiện vật đấu giá trong ví dụ xây nhà
 \includegraphics[width=.75\linewidth,height=.60\textheight]{figures/fig-1-8.png}
 \caption[Giao diện hiện vật đấu giá.]{Giao diện hiện vật đấu giá~\cite{ref-39}.}\label{fig:1-8}
 \end{figure}
+\afterfiguretext
 
 Ví dụ đấu giá cho thấy một hiện vật vừa công bố dữ liệu để tác tử quan sát, vừa cung cấp thao tác để tác tử tác động lên môi trường~\cite{ref-39}. Ví dụ \texttt{Counter} minh họa hai vai trò đó qua một bộ đếm: tác tử có thể đọc giá trị hiện tại hoặc gọi thao tác tăng đếm. Khi giá trị thay đổi do thao tác này, hiện vật còn phát tín hiệu để tác tử đang theo dõi biết có sự kiện mới~\cite{ref-38}.
 
@@ -687,6 +695,7 @@ Trong lược đồ ở Hình~\ref{fig:1-10}~\cite{ref-40}, mục tiêu ghi bàn
 \includegraphics[width=5.9843in,height=.75\textheight]{figures/fig-1-10.png}
 \caption[Lược đồ mục tiêu của phương án tấn công biên.]{Lược đồ mục tiêu của phương án tấn công biên~\cite{ref-40}.}\label{fig:1-10}
 \end{figure}
+\afterfiguretext
 
 Thực thể tổ chức (Organisational Entity, OE) là một thể hiện của đặc tả. OE ghi nhận các nhóm đã tạo, tác tử đang đảm nhiệm từng vai trò và các cam kết đã hình thành~\cite{ref-40}. Vì những quan hệ này thay đổi khi hệ thống chạy, một nhóm đã được tạo vẫn có thể chưa đáp ứng bội số quy định trong đặc tả. Chẳng hạn, ở thời điểm được ghi nhận trong Hình~\ref{fig:1-11}~\cite{ref-40}, Marcos đã đảm nhiệm vai trò thủ môn trong nhóm phòng ngự nhưng nhóm vẫn thiếu cả ba hậu vệ so với yêu cầu tối thiểu.
 
@@ -811,6 +820,7 @@ Hình~\ref{fig:method-overview} trình bày cách JCM2USE đưa yêu cầu nghi�
 \end{tikzpicture}
 \caption{Tổng quan phương pháp JCM2USE.}\label{fig:method-overview}
 \end{figure}
+\afterfiguretext
 
 Trước khi JaCaMo chạy, người đặc tả chuyển yêu cầu nghiệp vụ thành hai mô hình. Ở bước (1), CSL mô tả các đối tượng, thuộc tính, vai trò và quan hệ cần theo dõi, cùng những bất biến OCL phải được thỏa mãn trên trạng thái (Mục~\ref{sec:2-4}). Mô hình iStar mở rộng xác định mục tiêu, nhiệm vụ và các điều kiện để đánh giá chúng trên trạng thái CSL (Mục~\ref{sec:2-5}). Sang bước (2), phần mở rộng của USE nạp và kiểm tra hai mô hình cùng cấu hình ánh xạ XML. USE biên dịch các khai báo CSL thành mô hình đối tượng (Mục~\ref{sec:csl-state}) và chuẩn bị bộ đánh giá mục tiêu, nhiệm vụ từ mô hình iStar. Cấu hình XML xác định dữ liệu JaCaMo tương ứng với các thành phần CSL (Mục~\ref{sec:2-6-1}). Các mô hình và cấu hình này được dùng để khởi tạo bộ kiểm chứng cho hệ thống đang xét.
 
@@ -831,6 +841,7 @@ Tiếp theo, \textbf{nút quyết định \emph{Kết thúc?}} kiểm tra xem ph
 \includegraphics[width=4.6063in,height=.75\textheight]{figures/fig-2-1.png}
 \caption[Siêu mô hình CSL.]{Siêu mô hình CSL~\cite{ref-28}.}\label{fig:2-1}
 \end{figure}
+\afterfiguretext
 
 Trong siêu mô hình CSL ở Hình~\ref{fig:2-1}, \texttt{CslModel} tập hợp các khai báo \texttt{Object} và \texttt{DataType}~\cite{ref-28}. \texttt{Object} là lớp trừu tượng có tên và danh sách thuộc tính, với bốn kiểu chuyên biệt \texttt{Entity}, \texttt{Role}, \texttt{OrgCtx} và \texttt{Association}~\cite{ref-28}. Khai báo quy định cấu trúc, còn các đối tượng cụ thể xuất hiện trong từng trạng thái~\cite{ref-28}. Thực thể nghiệp vụ thụ động được mô tả bằng \texttt{Entity}, với tối đa một kiểu tổng quát trực tiếp theo bội số của \texttt{generalization}~\cite{ref-28}. Phần tử \texttt{OrgCtx} xác định phạm vi tổ chức và có thể chứa các \texttt{Entity}, \texttt{Role} hoặc \texttt{OrgCtx} con~\cite{ref-28}. Khi thực thi, một tác tử hoặc một thể hiện \texttt{OrgCtx} có thể đảm nhiệm \texttt{Role} trong một ngữ cảnh cụ thể~\cite{ref-28}. Thể hiện vai trò có thể mang dữ liệu trạng thái riêng~\cite{ref-28}. Quan hệ \texttt{roleGeneralization} cho phép tối đa một vai trò cha, còn \texttt{compatibility} xác định những vai trò một chủ thể có thể đồng thời đảm nhiệm~\cite{ref-28}.
 
@@ -865,6 +876,7 @@ Bảng~\ref{tab:csl-notation} minh họa ký pháp các thành phần CSL~\cite{
 \caption{Mô hình CSL của Auction.}\label{fig:2-2}
 \thesissource{Mô hình CSL của ca Auction trên USE}
 \end{figure}
+\afterfiguretext
 
 Hình~\ref{fig:2-2} cho thấy \texttt{AuctionOrg} chứa ngữ cảnh \texttt{auctionGroup}, nơi khai báo hai vai trò \texttt{auctioneer}, \texttt{participant} và thực thể \texttt{Auction}. Các thuộc tính \texttt{running}, \texttt{best\_bid} và \texttt{winner} mô tả dữ liệu của từng phiên đấu giá.
 
@@ -889,6 +901,7 @@ Mô hình gồm các tác nhân, phần tử ý định và quan hệ giữa ch�
 \includegraphics[width=5.1181in,height=.75\textheight]{figures/fig-2-3.png}
 \caption[Siêu mô hình iStar mở rộng.]{Siêu mô hình iStar mở rộng~\cite{ref-28}.}\label{fig:2-3}
 \end{figure}
+\afterfiguretext
 
 Mỗi mục tiêu có tối đa một điều kiện, còn mỗi nhiệm vụ có tối đa một tiền điều kiện và một hậu điều kiện~\cite{ref-28}. Biểu thức OCL có thể đọc thuộc tính và điều hướng qua liên kết trong trạng thái CSL~\cite{ref-28}. Mô hình iStar mở rộng dùng tiền và hậu điều kiện để đánh giá nhiệm vụ tại từng bước~\cite{ref-28}. Trong bộ kiểm chứng JaCaMo, \textit{SnapshotVerifier} yêu cầu khai báo đúng một tiền điều kiện và một hậu điều kiện cho mỗi nhiệm vụ.
 
@@ -903,6 +916,7 @@ Có thể đọc mô hình đấu giá từ mục tiêu hoàn thành phiên củ
 \caption{Mô hình iStar đầy đủ của Auction.}\label{fig:2-4}
 \thesissource{Mô hình iStar của ca Auction trên USE}
 \end{figure}
+\afterfiguretext
 
 Hình~\ref{fig:2-4} cho thấy một phiên đấu giá được xem là hoàn thành khi cả ba mục tiêu thành phần đều đạt. Nhóm \texttt{AuctionGroup} cần vai trò \texttt{Auctioneer} mở phiên và quyết định kết quả, đồng thời cần vai trò \texttt{Participant} thực hiện việc trả giá. Ba quan hệ phụ thuộc nối từng mục tiêu của nhóm với mục tiêu tương ứng của vai trò chịu trách nhiệm. Ở phần dưới của sơ đồ, \texttt{auction\_capabilities} cụ thể hóa công việc của hai vai trò. Nhánh mở phiên gồm tạo hiện vật, theo dõi hiện vật và mở đấu giá. Nhánh trả giá gồm thiết lập theo dõi và ghi nhận giá cải thiện. Nhánh quyết định kết quả gắn với nhiệm vụ đóng phiên. Sơ đồ cũng đặt mục tiêu duy trì \texttt{SafeBid} bên cạnh mục tiêu hoàn thành phiên. Với \texttt{SafeBid}, điều kiện giá tốt nhất không âm được kiểm tra tại từng mốc quan sát. Với \texttt{AuctionCompleted}, kết quả tổng hợp từ ba nhánh cho biết phiên đã hoàn thành hay còn bước đang chờ. Hai phiên \texttt{a1} và \texttt{a2} dùng chung đặc tả. USE đánh giá riêng từng phiên dựa trên trạng thái và lịch sử tương ứng. Mục~\ref{sec:3-4-1} minh họa sự khác biệt khi một phiên đã ghi nhận giá cải thiện và phiên kia vẫn chờ.
 
@@ -1105,6 +1119,7 @@ Sau khi chuẩn bị thành công, USE lưu trạng thái trước cập nhật 
 \caption{Giá tốt nhất của hai hiện vật Auction.}\label{fig:2-5}
 \thesissource{Dữ liệu JaCaMo tại điểm kiểm tra 47}
 \end{figure}
+\afterfiguretext
 
 Hình~\ref{fig:2-5} ghi hai giá tốt nhất khác nhau do các hiện vật \texttt{a1} và \texttt{a2} công bố tại điểm kiểm tra 47. Có thể đối chiếu từng giá trị nguồn với thuộc tính của đối tượng CSL tương ứng trong phần (a) của Hình~\ref{fig:2-6}, được dựng từ trạng thái đã lưu tại cùng điểm kiểm tra.
 
@@ -1120,6 +1135,7 @@ Hình~\ref{fig:2-5} ghi hai giá tốt nhất khác nhau do các hiện vật \t
 \caption{Trạng thái Auction trong OAL State theo nhóm liên kết.}\label{fig:2-6}
 \thesissource{Trạng thái trên USE tại điểm kiểm tra 47}
 \end{figure}
+\afterfiguretext
 
 Hình~\ref{fig:2-6} tách các liên kết của cùng một trạng thái thành ba khung để thấy rõ đầu nối. Khung (a) cho thấy \texttt{a1} và \texttt{a2} là hai đối tượng riêng trong nhóm \texttt{agrp} và giá tốt nhất của mỗi đối tượng khớp với dữ liệu nguồn ở Hình~\ref{fig:2-5}. Khung (b) đặt mỗi thể hiện vai trò cạnh tác tử đảm nhiệm vai trò đó. Khung (c) đặt các tác tử giữa hai đối tượng đấu giá để lần theo các liên kết quan sát. Khung (b) rút gọn tên vai trò, trong khi khung (a) trình bày tập trung các thuộc tính của hai đối tượng đấu giá. Phép chiếu cũng giữ việc đảm nhiệm vai trò trong nhóm. Hai ảnh dưới đây lấy trong cùng phiên Auction 26400acd, khi JaCaMo đang tạm dừng tại điểm kiểm tra 22.
 
@@ -1136,6 +1152,7 @@ Hình~\ref{fig:2-6} tách các liên kết của cùng một trạng thái thàn
 \caption{Tác tử, vai trò và nhóm trong OAL State.}\label{fig:2-8}
 \thesissource{Trạng thái trên USE tại điểm kiểm tra 22}
 \end{figure}
+\afterfiguretext
 
 Trong Hình~\ref{fig:2-7}, mục \texttt{Players} ghi \texttt{bob} (1) đảm nhiệm vai trò \texttt{auctioneer} (2) ở nhóm \texttt{agrp} (3). Trên sơ đồ Hình~\ref{fig:2-8}, tác tử \texttt{bob} được biểu diễn bằng đối tượng CSL kiểu \texttt{auction\_capabilities}. Thể hiện vai trò \texttt{auctioneer} có khung bo tròn và hai đường nối tới đối tượng \texttt{bob} và ngữ cảnh \texttt{agrp}. Các ký hiệu (1), (2) và (3) nối cùng ba thành phần giữa ảnh nguồn và ảnh đích.
 
@@ -1253,6 +1270,7 @@ Trong bản USE dùng làm nền, việc kiểm tra được tổ chức thành 
 \caption{Giao diện USE trước khi tích hợp JaCaMo.}\label{fig:3-use-standard}
 \thesissource{Giao diện USE 7.5.0, ví dụ CivilStatusWorld}
 \end{figure}
+\afterfiguretext
 
 Một mô hình xác định các lớp, thuộc tính, liên kết và ràng buộc; trạng thái đối tượng cung cấp các thể hiện cụ thể trên đó ràng buộc được tính. Tầng tương tác (\texttt{use-gui}) sử dụng lõi để thực hiện lệnh của người dùng và hiển thị các góc nhìn như biểu đồ lớp, biểu đồ đối tượng và kết quả bất biến. USE còn cung cấp cơ chế nạp plugin và đưa chức năng bổ sung vào trình đơn~\cite{ref-17}.
 
@@ -1290,6 +1308,7 @@ Từ các chức năng sẵn có của USE, cần bổ sung đường thu nhận
 \caption{Kiến trúc tích hợp USE và JaCaMo.}\label{fig:3-architecture}
 \thesissource{Sơ đồ kiến trúc phần mở rộng}
 \end{figure}
+\afterfiguretext
 
 Phần trong đường nét đứt của Hình~\ref{fig:3-architecture} nằm trong mô đun \texttt{use-plugin}. Cửa sổ thực nghiệm tiếp nhận một gói \texttt{.mrv}, mở các đặc tả và điều phối vòng đời của lần chạy.
 
@@ -1303,6 +1322,7 @@ Phía JaCaMo được khởi chạy trong một tiến trình Java do phiên th�
 \caption{Giao diện USE sau khi tích hợp JaCaMo.}\label{fig:3-use-jacamo}
 \thesissource{Giao diện USE trong thực nghiệm Auction}
 \end{figure}
+\afterfiguretext
 
 Phía USE, bộ điều phối chuyển ảnh đã nhận vào bộ kiểm chứng. Bộ đọc CSL xây dựng mô hình đối tượng mà lõi USE có thể quản lý. Trên mô hình này, bộ chiếu áp dụng các tương ứng XML và dựng liên kết từ dữ liệu quan sát được theo Mục~\ref{sec:2-6}. Sau khi cập nhật trạng thái, plugin gọi bộ đánh giá OCL có sẵn của USE để kiểm tra bất biến và tính các điều kiện dùng trong iStar. Dựa vào kết quả đó và lịch sử của từng đối tượng, phần mở rộng cập nhật từng mục tiêu và nhiệm vụ, tổng hợp quyết định tại điểm kiểm tra rồi gửi phản hồi về đúng yêu cầu đang chờ ở tiến trình nguồn. USE lưu trạng thái và phản hồi để người dùng xem lại từng mốc trong cửa sổ thực nghiệm. Nhờ tách khâu thu ảnh khỏi khâu đánh giá, có thể kiểm thử bộ xử lý trạng thái bằng cách đưa các ảnh đã lưu vào cùng bộ kiểm chứng theo thứ tự, không cần mở một tiến trình JaCaMo mới. Khi chạy trực tiếp, có thể kiểm thử toàn bộ luồng.
 
@@ -1333,6 +1353,7 @@ Hình~\ref{fig:3-launch} minh họa thao tác sau khi USE mở. Trong trình đ�
 \caption{Lệnh chạy thực nghiệm và hộp thoại chọn gói.}\label{fig:3-launch}
 \thesissource{Thao tác chạy USE và mở gói Auction}
 \end{figure}
+\afterfiguretext
 
 Trong Hình~\ref{fig:3-workbench}, khung bên trái trình bày dữ liệu nguồn và khung bên phải trình bày kết quả USE. Để đối chiếu một trạng thái, chọn một hàng ở thẻ \texttt{Checkpoints}.
 
@@ -1342,6 +1363,7 @@ Trong Hình~\ref{fig:3-workbench}, khung bên trái trình bày dữ liệu ngu�
 \caption{Cửa sổ thực nghiệm Auction.}\label{fig:3-workbench}
 \thesissource{Giao diện theo dõi ca Auction}
 \end{figure}
+\afterfiguretext
 
 Xem các dòng \texttt{a1} và \texttt{a2} ở thẻ \texttt{Artifacts}, sau đó chuyển qua \texttt{OAL State}, \texttt{OCL} và \texttt{iStarSCN} để lần lượt xem đối tượng đích, kết quả bất biến và trạng thái mục tiêu tại mốc đã chọn. Trong \texttt{iStarSCN}, mục \texttt{Execution} chọn cuộc đấu giá cần xem. \texttt{Follow live} đưa cửa sổ về mốc mới nhất. Đường dẫn ghi sau dòng \texttt{Run evidence} trong \texttt{Console} chỉ tới thư mục chứa vết của phiên.
 
@@ -1375,6 +1397,7 @@ Trong TN01, một mốc giữa lần chạy được chọn để đối chiếu
 \caption{Hai đối tượng Auction trong OAL State.}\label{fig:3-auction-oal}
 \thesissource{Trạng thái trên USE trong TN01}
 \end{figure}
+\afterfiguretext
 
 Hình~\ref{fig:3-auction-oal} hiển thị hai đối tượng trong thẻ \texttt{OAL State}. Tên \texttt{a1} và \texttt{a2} tương ứng với hai hiện vật tại JaCaMo. Giá tốt nhất và trạng thái mở trên hai đối tượng khớp với dữ liệu nguồn ở cùng mốc. Phiên \texttt{a1} vẫn có giá trị khởi tạo, được hiển thị dưới dạng số mũ trong hình. Giá tốt nhất của \texttt{a2} đã giảm xuống khoảng 105,11 sau một lượt trả giá. Công cụ lưu hai giá trị trên hai đối tượng riêng thuộc cùng kiểu \emph{Auction}. Để đánh giá nhiệm vụ ghi nhận lượt trả giá, USE dùng giá tốt nhất của từng đối tượng để kiểm tra hậu điều kiện và kết hợp với tiền điều kiện đã ghi nhận cho chính phiên đó (Mục~\ref{sec:2-7-2}). Mức giá khoảng 105,11 chỉ là bằng chứng hoàn thành nhiệm vụ cho a2. Sơ đồ iStarSCN của phiên này thể hiện kết quả đánh giá tương ứng.
 
@@ -1386,6 +1409,7 @@ Hình~\ref{fig:3-auction-scn} giữ nguyên mốc trên và chọn \texttt{a2} �
 \caption{Nhánh trả giá trong iStarSCN.}\label{fig:3-auction-scn}
 \thesissource{Kết quả đánh giá iStar trong TN01}
 \end{figure}
+\afterfiguretext
 
 Dấu cộng cạnh \texttt{ObserveBid} cho biết USE đã quan sát được giá thấp hơn giá khởi tạo của phiên này. Kết quả của hai nhiệm vụ được tổng hợp theo quan hệ tinh chỉnh AND, nên mục tiêu trả giá (\texttt{bid}) cũng được đánh dấu đạt. Bảng \texttt{Markings} cho phép đối chiếu trạng thái của cùng nhiệm vụ giữa hai phiên.
 
@@ -1400,6 +1424,7 @@ Trong Hình~\ref{fig:3-auction-progress}, nhiệm vụ \texttt{ObserveBid} ở \
 \caption{Tiến độ ghi nhận lượt trả giá cải thiện của a1 và a2.}\label{fig:3-auction-progress}
 \thesissource{Kết quả đánh giá iStar trong TN01}
 \end{figure}
+\afterfiguretext
 
 Ở cuối lần chạy, hai khung của Hình~\ref{fig:3-auction-end} cho thấy mục tiêu hoàn thành cuộc đấu giá (\texttt{AuctionCompleted}) đã đạt trong cả hai ngữ cảnh. Mỗi ngữ cảnh có bằng chứng riêng cho việc ghi nhận giá cải thiện và đóng phiên. Vết gốc cũng ghi đủ 58 quyết định cho tiếp tục và 58 bản xác nhận tương ứng của JaCaMo. Trong TN01, tiến độ được ghi nhận riêng cho từng đối tượng và chương trình vẫn có thể tiếp tục khi một nhiệm vụ đang chờ bằng chứng, miễn là các điều kiện tại mốc kiểm chứng được đáp ứng.
 
@@ -1428,6 +1453,7 @@ Trong TN03 và TN04, USE yêu cầu JaCaMo duy trì trạng thái tạm dừng v
 \caption{Giá tốt nhất trước và sau lượt trả giá kém hơn.}\label{fig:3-bid-change}
 \thesissource{Vết thực thi của biến thể có lỗi trong TN03}
 \end{figure}
+\afterfiguretext
 
 Trong biến thể có lỗi của TN03, hai khung ở Hình~\ref{fig:3-bid-change} ghi nhận giá tốt nhất của a1 và a2 đều tăng từ 10 lên 20. Vì định danh giữ nguyên qua hai mốc, bộ kiểm chứng có thể so sánh giá hiện tại với giá trước đó của cùng đối tượng. Giá 20 vẫn thỏa bất biến về giá không âm tại mốc cuối. Mức tăng từ 10 lên 20 là căn cứ xác định vi phạm mục tiêu duy trì giá không tăng trong hình kế tiếp.
 
@@ -1448,6 +1474,7 @@ Ba khung dưới đây cho thấy sự khác nhau giữa kiểm tra giá tại m
 \caption{Vi phạm mục tiêu duy trì giá trong TN03.}\label{fig:3-bid-verdict}
 \thesissource{Kết quả kiểm chứng TN03}
 \end{figure}
+\afterfiguretext
 
 Trong TN04, ảnh được báo đầy đủ trong phạm vi bộ thu, nhưng phép chiếu phát hiện thiếu một thuộc tính bắt buộc. Bên trái Hình~\ref{fig:3-missing-bid}, hai hiện vật vẫn công bố trạng thái mở, công việc và người thắng nhưng không công bố giá tốt nhất. Thanh trạng thái ghi lý do thiếu giá và quyết định \texttt{HOLD\_UNVERIFIED}. Với mốc chuyển giao được minh họa, JaCaMo xác nhận phản hồi và nhật ký chưa ghi nhận bước xử lý kế tiếp. Kiểm tra ở cuối nhóm kế hoạch cũng phát hiện thiếu giá và đưa ra cùng quyết định, nhưng nhật ký cho thấy bước đó đã diễn ra trước mốc kiểm chứng.
 
