@@ -244,8 +244,10 @@ DAI & Distributed Artificial Intelligence & Trí tuệ nhân tạo phân tán \\
 DSL & Domain-Specific Language & Ngôn ngữ hướng miền \\ \hline
 EBNF & Extended Backus--Naur Form & Dạng Backus--Naur mở rộng \\ \hline
 FIPA & Foundation for Intelligent Physical Agents & Tổ chức xây dựng tiêu chuẩn cho tác tử thông minh \\ \hline
+GPL & General-Purpose Language & Ngôn ngữ lập trình mục đích chung \\ \hline
 JDK & Java Development Kit & Bộ công cụ phát triển Java \\ \hline
 MAS & Multi-Agent System & Hệ thống đa tác tử \\ \hline
+MDE & Model-Driven Engineering & Kỹ nghệ hướng mô hình \\ \hline
 OCL & Object Constraint Language & Ngôn ngữ ràng buộc đối tượng \\ \hline
 UML & Unified Modeling Language & Ngôn ngữ mô hình hóa thống nhất \\ \hline
 USE & UML-based Specification Environment & Môi trường đặc tả dựa trên UML \\ \hline
@@ -444,6 +446,7 @@ Quan hệ chuyên biệt hóa (is-a) nối tác nhân cụ thể hơn với tác
 
 Quan hệ tinh chỉnh (Refinement) nối mục tiêu hoặc nhiệm vụ cha với các phần tử con trong cùng phạm vi tác nhân~\cite{ref-12}. Vạch ngang ở đầu cha biểu thị tinh chỉnh AND, còn mũi tên hướng về cha biểu thị tinh chỉnh OR~\cite{ref-12}. Hai quy tắc được biểu diễn bằng công thức sau~\cite{ref-12}.
 
+\noindent\begin{minipage}{\linewidth}
 \begin{equation}\label{eq:istar-refinement-and}
 \text{AND:}\quad s(p) \Leftrightarrow \bigwedge_{c\in C(p)} s(c)
 \end{equation}
@@ -451,6 +454,7 @@ Quan hệ tinh chỉnh (Refinement) nối mục tiêu hoặc nhiệm vụ cha v�
 \begin{equation}\label{eq:istar-refinement-or}
 \text{OR:}\quad s(p) \Leftrightarrow \bigvee_{c\in C(p)} s(c)
 \end{equation}
+\end{minipage}
 
 Trong hai công thức, \(p\) là phần tử cha, \(C(p)\) là tập phần tử con trực tiếp và \(c\) là một phần tử trong tập đó. Ký hiệu \(s(x)\) cho biết phần tử \(x\) đã đạt hay chưa; \(\Leftrightarrow\) đọc là “khi và chỉ khi”. Dấu \(\bigwedge\) yêu cầu mọi phần tử con đều đạt~\cite{ref-12}. Dấu \(\bigvee\) yêu cầu ít nhất một phần tử con đạt và cho phép nhiều phần tử cùng đạt~\cite{ref-12}.
 
@@ -1201,7 +1205,7 @@ Tại mỗi điểm kiểm tra, USE giữ cố định cặp trạng thái ngay 
 
 Bộ đánh giá trả PASS hoặc FAIL tùy biểu thức đúng hay sai. Ba mã UNDEFINED, ERROR và SKIPPED lần lượt chỉ giá trị không xác định, lỗi đánh giá và phép kiểm tra bị bỏ qua. Với điều kiện mục tiêu hoặc nhiệm vụ nhận FAIL, quy tắc đánh giá tương ứng chỉ dùng kết quả này như một giá trị sai. Khi phép kiểm tra của một ngữ cảnh cho kết quả ngoài PASS và FAIL, bộ kiểm chứng bỏ qua cập nhật lịch sử của ngữ cảnh đó.
 
-\begin{samepage}
+\noindent\begin{minipage}{\linewidth}
 
 \thesiscodetitle{code:auction-invariants}{Bất biến của Auction}
 
@@ -1213,7 +1217,7 @@ context Auction inv RunningAuctionIsObserved:
         self.cslEntityScope.oclAsType(auctionGroup).auctioneer->exists(r | r.player = a));
 \end{thesiscode}
 
-\end{samepage}
+\end{minipage}
 
 ValidBid kiểm tra giá tốt nhất của đối tượng đang xét. Nếu xác định được giá, bất biến nhận \texttt{PASS} khi giá không âm hoặc \texttt{FAIL} khi giá âm. RunningAuctionIsObserved yêu cầu khi đấu giá đang mở phải có ít nhất một tác tử quan sát hiện vật và đảm nhiệm vai trò auctioneer trong nhóm tương ứng.
 
@@ -1272,7 +1276,7 @@ JCM2USE dùng CSL để mô tả đối tượng, liên kết và bất biến, 
 
 \chapter{TRIỂN KHAI VÀ THỰC NGHIỆM}\label{sec:3}
 
-Chương này trình bày việc triển khai phần mở rộng trên công cụ USE nhằm hiện thực hóa phương pháp JCM2USE ở Chương~\ref{sec:2} và các thực nghiệm đánh giá tính khả thi của phương pháp trên bài toán đấu giá. Mục~\ref{sec:3-1} giới thiệu kiến trúc tổng thể, các thành phần cài đặt chính, luồng tương tác và hướng dẫn sử dụng công cụ. Mục~\ref{sec:3-2} mô tả bài toán nghiên cứu, môi trường thực nghiệm, các câu hỏi nghiên cứu cùng thiết lập bốn kịch bản kiểm thử. Mục~\ref{sec:3-3} phân tích chi tiết kết quả đối chiếu theo từng kịch bản. Cuối cùng, Mục~\ref{sec:3-4} thảo luận về các hạn chế, các yếu tố ảnh hưởng đến tính hợp lệ của kết quả cùng hướng cải tiến, trước khi tổng kết chương ở Mục~\ref{sec:3-5}.
+Chương này trình bày việc triển khai phần mở rộng trên công cụ USE nhằm hiện thực hóa phương pháp JCM2USE ở Chương~\ref{sec:2} và các thực nghiệm đánh giá tính khả thi của phương pháp trên bài toán đấu giá. Mục~\ref{sec:3-1} giới thiệu kiến trúc tổng thể, luồng tương tác cùng hướng dẫn cài đặt và sử dụng công cụ. Mục~\ref{sec:3-2} mô tả bài toán nghiên cứu, môi trường thực nghiệm, các câu hỏi nghiên cứu cùng thiết lập bốn kịch bản kiểm thử. Mục~\ref{sec:3-3} phân tích chi tiết kết quả đối chiếu theo từng kịch bản. Cuối cùng, Mục~\ref{sec:3-4} thảo luận về các hạn chế, các yếu tố ảnh hưởng đến tính hợp lệ của kết quả cùng hướng cải tiến, trước khi tổng kết chương ở Mục~\ref{sec:3-5}.
 
 \section{Kiến trúc và cài đặt phần mở rộng}\label{sec:3-1}
 
@@ -1353,7 +1357,7 @@ Kiến trúc của hệ thống USE--JaCaMo được tổ chức theo mô hình 
 
 Trong kiến trúc trên, môi trường USE gốc đóng vai trò nền tảng cung cấp giao diện người dùng kèm cơ chế nạp plugin (\texttt{use-gui}) và lõi quản lý mô hình đối tượng cùng bộ đánh giá OCL (\texttt{use-core})~\cite{ref-17}. Toàn bộ phần chức năng mới của phương pháp JCM2USE được đóng gói thành một plugin độc lập (\texttt{use-plugin}) gồm ba khối chính là biên dịch đặc tả, điều phối phiên kèm giao diện thực nghiệm, và chiếu trạng thái kết hợp kiểm chứng. Khi người dùng chọn một gói thực nghiệm \texttt{.mrv} (bao gồm đặc tả CSL, đặc tả iStar, cấu hình ánh xạ XML cùng mã nguồn JaCaMo), khối biên dịch đặc tả sẽ đọc và kiểm tra tính hợp lệ của các mô hình, biên dịch CSL sang mô hình lớp trong lõi USE và khởi tạo bộ kiểm chứng.
 
-Ở phía thực thi, hệ thống JaCaMo (gồm các tác tử Jason, môi trường CArtAgO và tổ chức Moise) chạy trong một tiến trình Java riêng do bộ điều phối phiên quản lý. Việc tách tiến trình giúp cô lập hoàn toàn các thư viện vận hành của JaCaMo khỏi môi trường nạp plugin của USE, đồng thời tạo ra luồng trao đổi tường minh giữa khâu thu ảnh và khâu kiểm chứng. Luồng tương tác theo thời gian giữa người dùng, plugin, lõi USE và tiến trình JaCaMo được tóm tắt trên Hình~\ref{fig:3-sequence}. Tại mỗi điểm kiểm tra, tiến trình JaCaMo tạm dừng và gửi ảnh chụp sang plugin; plugin chiếu ảnh chụp thành trạng thái CSL trên lõi USE, gọi bộ đánh giá OCL để kiểm tra bất biến và cập nhật tiến độ mục tiêu iStar, rồi trả về quyết định \texttt{APPROVE} hoặc giữ dừng (\texttt{HOLD\_FAILURE}, \texttt{HOLD\_UNVERIFIED}). Nhờ tách biệt khâu thu ảnh khỏi khâu đánh giá, công cụ còn cho phép nạp lại dãy ảnh chụp từ vết đã lưu để kiểm chứng lại mà không cần khởi chạy lại JaCaMo.
+Ở phía thực thi, hệ thống JaCaMo (gồm các tác tử Jason, môi trường CArtAgO và tổ chức Moise) chạy trong một tiến trình Java riêng do bộ điều phối phiên quản lý. Việc tách tiến trình giúp cô lập hoàn toàn các thư viện vận hành của JaCaMo khỏi môi trường nạp plugin của USE, đồng thời tạo ra luồng trao đổi tường minh giữa khâu thu ảnh và khâu kiểm chứng. Luồng tương tác theo thời gian giữa người dùng, plugin, lõi USE và tiến trình JaCaMo được tóm tắt trên Hình~\ref{fig:3-sequence}. Tại mỗi điểm kiểm tra, tiến trình JaCaMo tạm dừng và gửi ảnh chụp sang plugin; plugin chiếu ảnh chụp thành trạng thái CSL trên lõi USE, gọi bộ đánh giá OCL để kiểm tra bất biến và cập nhật tiến độ mục tiêu iStar, rồi trả về quyết định \texttt{APPROVE} hoặc tạm dừng (\texttt{HOLD\_FAILURE}, \texttt{HOLD\_UNVERIFIED}). Nhờ tách biệt khâu thu ảnh khỏi khâu đánh giá, công cụ còn cho phép nạp lại dãy ảnh chụp từ vết đã lưu để kiểm chứng lại mà không cần khởi chạy lại JaCaMo.
 
 \begin{figure}[htbp]
 \centering
@@ -1463,7 +1467,7 @@ Quá trình thực nghiệm được thiết kế nhằm trả lời ba câu h�
 
 Kịch bản \textbf{TN02} (trả lời RQ3) sử dụng lại toàn bộ vết ảnh chụp thu được từ TN01 để chạy đánh giá lại trên cùng đặc tả CSL, mô hình iStar và tệp ánh xạ XML. Tiêu chí đạt là quyết định tại từng mốc và tập các mục tiêu, nhiệm vụ đã đạt theo từng bộ ba (phiên đấu giá, chủ thể, tên phần tử) phải khớp tuyệt đối với lần đánh giá trực tiếp ban đầu.
 
-Hai kịch bản biến thể \textbf{TN03} và \textbf{TN04} (trả lời RQ2) được thiết kế để kiểm tra cơ chế phản hồi khi xảy ra sự cố và tác động của vị trí đặt điểm kiểm tra. Trong TN03, hai mức giá 10 và 20 được đưa vào lần lượt. Bản đối chứng hợp lệ giữ nguyên giá tốt nhất ở mức 10 (phải nhận \texttt{APPROVE}), trong khi bản có lỗi ghi đè giá tốt nhất lên 20 (phải phát hiện vi phạm mục tiêu \texttt{BidNeverIncreases} và trả \texttt{HOLD\_FAILURE} nếu vết ghi nhận đủ cặp giá 10 và 20). Trong TN04, mã hiện vật được sửa để bỏ công bố thuộc tính \texttt{best\_bid} nhưng giữ nguyên khai báo ánh xạ bắt buộc, nhằm kiểm tra xem USE có trả về \texttt{HOLD\_UNVERIFIED} và giữ dừng hệ thống đúng mốc hay không. Cả TN03 và TN04 đều được chạy đối chiếu trên hai chế độ chọn mốc là chụp cuối nhóm kế hoạch và chụp tại mốc chuyển giao để khảo sát khả năng giữ bằng chứng cũng như độ kịp thời khi ngăn bước thực thi kế tiếp.
+Hai kịch bản biến thể \textbf{TN03} và \textbf{TN04} (trả lời RQ2) được thiết kế để kiểm tra cơ chế phản hồi khi xảy ra sự cố và tác động của vị trí đặt điểm kiểm tra. Trong TN03, hai mức giá 10 và 20 được đưa vào lần lượt. Bản đối chứng hợp lệ giữ nguyên giá tốt nhất ở mức 10 (phải nhận \texttt{APPROVE}), trong khi bản có lỗi ghi đè giá tốt nhất lên 20 (phải phát hiện vi phạm mục tiêu \texttt{BidNeverIncreases} và trả \texttt{HOLD\_FAILURE} nếu vết ghi nhận đủ cặp giá 10 và 20). Trong TN04, mã hiện vật được sửa để bỏ công bố thuộc tính \texttt{best\_bid} nhưng giữ nguyên khai báo ánh xạ bắt buộc, nhằm kiểm tra xem USE có trả về \texttt{HOLD\_UNVERIFIED} và tạm dừng hệ thống đúng mốc hay không. Cả TN03 và TN04 đều được chạy đối chiếu trên hai chế độ chọn mốc là chụp cuối nhóm kế hoạch và chụp tại mốc chuyển giao để khảo sát khả năng giữ bằng chứng cũng như độ kịp thời khi ngăn bước thực thi kế tiếp.
 
 \section{Kết quả đánh giá}\label{sec:3-3}
 
@@ -1528,12 +1532,12 @@ Như minh họa qua ba khung của Hình~\ref{fig:3-bid-verdict}, dù tất cả
 
 \begin{figure}[htbp]
 \centering
-\begin{minipage}[c]{.46\linewidth}
+\noindent\begin{minipage}[c]{0.46\linewidth}
   \centering
   \small (a) Mục tiêu trong iStarSCN\par\smallskip
   \includegraphics[width=\linewidth]{figures/fig-3-11.png}
 \end{minipage}\hfill
-\begin{minipage}[c]{.51\linewidth}
+\begin{minipage}[c]{0.49\linewidth}
   \centering
   \small (b) Bất biến trong OCL\par\smallskip
   \includegraphics[width=\linewidth]{figures/fig-3-12.png}
