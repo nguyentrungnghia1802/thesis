@@ -183,9 +183,13 @@
 \titlespacing{\chapter}{0pt}{-20pt}{2pt}
 \chapter*{TÓM TẮT}
 
-Trong hệ thống đa tác tử, các tác tử hoạt động tự chủ và phối hợp để thực hiện mục tiêu chung. Những tương tác giữa chúng khiến việc đánh giá tính đúng đắn của hệ thống và mức độ đạt mục tiêu trở nên phức tạp. Đặc tả và kiểm chứng dựa trên mô hình, kết hợp với ngôn ngữ ràng buộc OCL, giúp đánh giá tính hợp lệ của trạng thái. Mô hình iStar hỗ trợ biểu diễn và phân tích mục tiêu, nhiệm vụ cùng các quan hệ giữa chúng. Để áp dụng các mô hình đặc tả này trong khi hệ thống đang chạy, khóa luận mở rộng công cụ USE cho hệ thống đa tác tử xây dựng trên JaCaMo. Phương pháp sử dụng CSL để mô tả cấu trúc và ràng buộc, đồng thời dùng iStar để đánh giá tiến độ của mục tiêu và nhiệm vụ. Tại mỗi điểm kiểm tra, công cụ thu thập và ánh xạ dữ liệu thực thi sang trạng thái dùng để kiểm chứng. Trong thực nghiệm, phần mở rộng theo dõi riêng hai phiên hoạt động xen kẽ và phân biệt được vi phạm mục tiêu với trường hợp thiếu dữ liệu kiểm chứng.
+Trong nhiều hệ thống thông minh hiện nay, công việc không do một chương trình đơn lẻ đảm nhận mà được chia cho nhiều thành phần độc lập gọi là \emph{tác tử}. Các tác tử này tự ra quyết định và phối hợp với nhau để hoàn thành mục tiêu chung, tạo thành một \emph{hệ thống đa tác tử}. Tuy nhiên, chính sự tự chủ và tương tác linh hoạt giữa các tác tử lại khiến hành vi của toàn hệ thống trở nên khó lường. Khi hệ thống đang vận hành, nếu một tác tử xử lý sai dữ liệu hoặc phối hợp lệch nhịp, toàn bộ quy trình có thể thất bại mà không dễ phát hiện kịp thời.
 
-\emph{Từ khóa: JaCaMo, USE, CSL, iStar, kiểm chứng hệ thống đa tác tử.}
+Các cách kiểm tra truyền thống hiện nay vẫn còn nhiều hạn chế. Những phương pháp kiểm tra trước khi chạy thường gặp khó khăn khi hệ thống có quá nhiều tình huống kết hợp và khó phản ánh đúng mọi diễn biến thực tế. Trong khi đó, các công cụ giám sát lúc hệ thống đang chạy chủ yếu chỉ kiểm tra từng khía cạnh riêng lẻ, như luồng trao đổi tin nhắn, mà chưa kết nối được dữ liệu thực tế với việc đánh giá xem các mục tiêu chung có đang đạt được hay không. Thách thức đặt ra là làm sao vừa kiểm tra được tính hợp lệ của dữ liệu và cấu trúc tổ chức, vừa theo dõi được tiến độ mục tiêu ngay trong lúc hệ thống đang hoạt động, kể cả khi thông tin quan sát được bị thiếu.
+
+Để giải quyết vấn đề này, khóa luận đề xuất phương pháp JCM2USE và mở rộng công cụ mô hình hóa USE nhằm kiểm chứng hệ thống đa tác tử xây dựng trên nền tảng JaCaMo trong khi thực thi. Phương pháp sử dụng ngôn ngữ CSL để mô tả cấu trúc dữ liệu, vai trò tổ chức và các quy tắc cần tuân thủ, đồng thời dùng mô hình iStar để biểu diễn và theo dõi các mục tiêu, nhiệm vụ cần đạt. Tại mỗi điểm kiểm tra trong quá trình chạy, công cụ tự động thu thập dữ liệu thực tế từ hệ thống, chuyển sang mô hình tương ứng trong USE để kiểm tra đồng thời các quy tắc dữ liệu và tiến độ mục tiêu, từ đó quyết định cho hệ thống tiếp tục hay tạm dừng. Kết quả thực nghiệm trên bài toán đấu giá cho thấy công cụ có thể theo dõi độc lập nhiều phiên hoạt động chạy xen kẽ, đồng thời phân biệt rõ trường hợp hệ thống vi phạm mục tiêu với trường hợp chưa đủ dữ liệu để kết luận.
+
+\textbf{Từ khóa:} JaCaMo, USE, CSL, iStar, kiểm chứng hệ thống đa tác tử.
 
 \chapter*{LỜI CAM ĐOAN}
 
@@ -292,11 +296,11 @@ Trước những thách thức này, nhiều phương pháp đã được nghiê
 
 Để giải quyết bài toán đặc tả và kiểm chứng hệ thống đa tác tử khi thực thi, khóa luận đề xuất phương pháp JCM2USE. Ý tưởng cốt lõi của phương pháp là chuyển đổi dữ liệu hoạt động của hệ thống đa tác tử sang một dạng biểu diễn mô hình thống nhất, kết hợp mô hình trạng thái với mô hình mục tiêu~\cite{ref-28}, rồi sử dụng công cụ USE để kiểm chứng trực tiếp trong lúc hệ thống đang vận hành. Cụ thể, tại các điểm kiểm tra trong quá trình chạy, trạng thái thực tế của hệ thống được thu thập và ánh xạ sang mô hình trong USE nhằm kiểm tra đồng thời tính hợp lệ của trạng thái và tiến độ hoàn thành mục tiêu, nhiệm vụ theo lịch sử của từng tiến trình. Dựa trên kết quả đánh giá, cơ chế kiểm chứng phản hồi quyết định cho phép hệ thống tiếp tục hay tạm dừng, đồng thời phân biệt rõ trường hợp phát hiện vi phạm với trường hợp chưa đủ dữ liệu để kết luận. Phương pháp đã được cài đặt, thực nghiệm trên công cụ USE và đánh giá qua 4 kịch bản kiểm thử, bao gồm kịch bản vận hành chuẩn với nhiều tiến trình chạy xen kẽ, kịch bản đánh giá lại vết thực thi đã lưu, cùng các kịch bản biến thể nhằm kiểm tra khả năng phát hiện vi phạm mục tiêu và xử lý tình huống thiếu dữ liệu.
 
-Các đóng góp của khóa luận gồm hai phần.
+Những kết quả chính của khóa luận bao gồm:
 
 \begin{enumerate}
-\item Đề xuất cách kiểm tra ràng buộc và theo dõi tiến độ mục tiêu của hệ thống JaCaMo tại các điểm kiểm tra.
-\item Cài đặt phương pháp dưới dạng phần mở rộng của USE và thử nghiệm trên một ca nghiên cứu.
+\item Đề xuất phương pháp JCM2USE hỗ trợ kiểm chứng hệ thống đa tác tử khi thực thi bằng cách ánh xạ dữ liệu chạy của JaCaMo sang mô hình trạng thái và mục tiêu trong USE.
+\item Cài đặt phần mở rộng (plugin) trên công cụ USE và thử nghiệm trên bài toán đấu giá (Auction) với 4 kịch bản kiểm thử nhằm minh họa khả năng theo dõi độc lập các phiên chạy xen kẽ, phát hiện vi phạm và xử lý tình huống thiếu dữ liệu.
 \end{enumerate}
 
 Khóa luận gồm ba chương và phần Kết luận. Chương~\ref{sec:1} giới thiệu kiến thức nền tảng. Chương~\ref{sec:2} trình bày phương pháp JCM2USE. Chương~\ref{sec:3} mô tả triển khai và đánh giá thực nghiệm. Phần Kết luận tổng kết đóng góp, hạn chế và hướng phát triển.
@@ -306,19 +310,13 @@ Khóa luận gồm ba chương và phần Kết luận. Chương~\ref{sec:1} gi�
 
 \chapter{KIẾN THỨC NỀN TẢNG}\label{sec:1}
 
-Để làm cơ sở cho phương pháp JCM2USE ở Chương~\ref{sec:2}, chương này trình bày các kiến thức nền tảng xoay quanh ba nhóm nội dung chính: công cụ đặc tả, đối tượng cần kiểm chứng và phương pháp kiểm chứng. Trước hết, chương giới thiệu ngôn ngữ hướng miền cùng các phương tiện mô hình hóa được sử dụng trong khóa luận, bao gồm mô hình mục tiêu iStar để biểu diễn ý định và sự phối hợp giữa các bên, kết hợp với UML/OCL trên môi trường USE để mô tả trạng thái và kiểm tra ràng buộc. Tiếp theo, kiến trúc hệ thống đa tác tử trên nền tảng JaCaMo được trình bày nhằm làm rõ dữ liệu đầu vào cho quá trình kiểm chứng phát sinh từ đâu. Cuối cùng, chương tổng quan các hướng tiếp cận kiểm chứng hệ đa tác tử và đối chiếu các nghiên cứu liên quan để định vị vấn đề mà JCM2USE tập trung giải quyết.
+Chương này trình bày các kiến thức nền tảng phục vụ cho khóa luận. Trước hết, chương giới thiệu ngôn ngữ hướng miền cùng các phương tiện mô hình hóa được sử dụng, bao gồm mô hình mục tiêu iStar để biểu diễn ý định và sự phối hợp giữa các bên, kết hợp với UML/OCL trên môi trường USE để mô tả trạng thái và kiểm tra ràng buộc. Tiếp theo, kiến trúc hệ thống đa tác tử trên nền tảng JaCaMo được trình bày nhằm làm rõ dữ liệu đầu vào cho quá trình kiểm chứng phát sinh từ đâu. Cuối cùng, chương tổng quan các hướng tiếp cận kiểm chứng hệ đa tác tử và đối chiếu các nghiên cứu liên quan để định vị vấn đề mà JCM2USE tập trung giải quyết.
 
-\section{Ngôn ngữ mô hình hoá chuyên biệt miền}\label{sec:1-2}
+\section{Ngôn ngữ mô hình hóa chuyên biệt miền (DSL)}\label{sec:1-2}
 
-Khi viết một quy tắc nghiệp vụ, người đọc cần nhận ra ngay đối tượng và điều kiện được nói đến. Java và Python có thể giải quyết nhiều loại bài toán, nhưng để diễn đạt một quy tắc chuyên biệt, người viết thường phải dùng thêm các cấu trúc lập trình chung. Ngôn ngữ hướng miền (Domain-Specific Language, DSL) được thiết kế cho một lĩnh vực cụ thể để người dùng có thể viết đặc tả ngắn gọn bằng các khái niệm quen thuộc trong lĩnh vực đó~\cite{ref-6}. Ví dụ, một DSL để mô tả trạng thái có thể cho phép khai báo trực tiếp kiểu đối tượng, quan hệ và điều kiện hợp lệ~\cite{ref-28}. Phần này lần lượt làm rõ phạm vi và cách lựa chọn DSL, các thành phần của đặc tả, rồi cách ANTLR đọc đặc tả đó.
+Một yêu cầu viết bằng ngôn ngữ tự nhiên có thể được hiểu theo nhiều cách. Khi chuyển yêu cầu sang Java hay Python, người đọc lại cần hiểu cả những chi tiết lập trình. Ngôn ngữ hướng miền (Domain-Specific Language, DSL) cho phép chuyên gia nghiệp vụ và lập trình viên diễn đạt yêu cầu bằng các khái niệm quen thuộc trong lĩnh vực của họ, theo một cú pháp mà công cụ có thể xử lý~\cite{ref-6}.
 
-\subsection{Khái niệm, phạm vi và lựa chọn DSL}\label{sec:1-2-1}
-
-Để chọn DSL phù hợp, trước hết cần xác định ngôn ngữ sẽ diễn đạt những công việc nào. Theo Fowler~\cite{ref-27}, DSL có khả năng biểu đạt giới hạn và tập trung vào một lĩnh vực ứng dụng cụ thể. Những khái niệm được giữ lại tùy thuộc vào phạm vi bài toán~\cite{ref-6}, chẳng hạn lệnh giao dịch tài chính~\cite{ref-43} hoặc khai báo trạng thái và ràng buộc hệ thống~\cite{ref-28}.
-
-Theo tổng quan về DSL~\cite{ref-6}, cách viết sát nghiệp vụ giúp người phân tích và lập trình viên trao đổi trên cùng đặc tả, đồng thời giảm công sức khi dùng lại cách khai báo và bộ kiểm tra cho nhiều hệ thống cùng miền. Khi lựa chọn cách tiếp cận này, cần cân nhắc lợi ích đó với chi phí xây dựng công cụ, duy trì quy tắc và học ngôn ngữ mới.
-
-Khi chọn cách xây dựng ngôn ngữ, Fowler~\cite{ref-27} phân biệt DSL nội bộ (internal DSL), dùng cú pháp và công cụ sẵn có của ngôn ngữ chủ như Groovy, với DSL bên ngoài (external DSL), có cú pháp riêng và cần bộ phân tích riêng. Hình~\ref{fig:1-1} bao gồm hai ví dụ viết lệnh giao dịch~\cite{ref-43}.
+Theo Fowler, DSL là một ngôn ngữ máy tính được thiết kế để con người dễ đọc. Các thành phần của ngôn ngữ kết hợp theo quy tắc để tạo thành khai báo hoặc câu lệnh hoàn chỉnh. Khả năng biểu đạt được giới hạn có chủ đích và tập trung vào một miền cụ thể~\cite{ref-27}. Khi chọn cách xây dựng ngôn ngữ, Fowler~\cite{ref-27} phân biệt DSL nội bộ (internal DSL), dùng cú pháp và công cụ sẵn có của ngôn ngữ chủ như Groovy, với DSL bên ngoài (external DSL), có cú pháp riêng và cần bộ phân tích riêng. Hình~\ref{fig:1-1} bao gồm hai ví dụ viết lệnh giao dịch~\cite{ref-43}.
 
 \begin{figure}
 \centering
@@ -342,15 +340,17 @@ newOrder.to.buy(100.shares.of('IBM')) {
 
 Trong ví dụ của Ghosh~\cite{ref-43}, Hình~\ref{fig:1-1}(a) dùng cú pháp riêng của DSL bên ngoài để mua cổ phiếu IBM ở giá 100 cho tài khoản NOMURA. Hình~\ref{fig:1-1}(b) dùng cú pháp Groovy để đặt mua 100 cổ phiếu IBM với giá giới hạn 300, chỉ định khớp toàn bộ số lượng và cách tính giá trị lệnh.
 
-Sau khi chọn cách xây dựng DSL, cần xác định người dùng sẽ viết đặc tả thế nào và công cụ sẽ diễn giải nội dung đó ra sao~\cite{ref-27}.
+\subsection{Lợi ích và hạn chế của DSL}\label{sec:1-2-1}
+
+Khi nhiều hệ thống cùng xử lý một loại công việc, nhóm phát triển có thể dùng lại các khai báo và công cụ kiểm tra của DSL. Người viết đặc tả bớt phải lặp lại mã xử lý, còn chuyên gia nghiệp vụ có thể đọc và trao đổi trực tiếp về các quy tắc đã viết~\cite{ref-6}.
+
+Lợi ích này cần được cân nhắc với chi phí thiết kế và duy trì ngôn ngữ. Với DSL bên ngoài, nhóm phát triển còn phải xây dựng bộ phân tích và công cụ báo lỗi. Người dùng phải học cách viết mới, đôi khi phải học nhiều DSL cho các phần khác nhau của hệ thống. Chi phí ban đầu dễ được bù đắp hơn nếu ngôn ngữ được dùng lâu dài. Khi bài toán thay đổi, việc cố diễn đạt một yêu cầu mới bằng các khái niệm cũ cũng có thể làm đặc tả khó hiểu~\cite{ref-27}.
 
 \subsection{Cú pháp, ngữ nghĩa và siêu mô hình}\label{sec:1-2-2}
 
-Sau khi xác định phạm vi của DSL, cần mô tả rõ ngôn ngữ để người dùng viết được và công cụ phân tích được đặc tả. Fowler~\cite{ref-27} phân biệt cú pháp cụ thể (concrete syntax), tức hình thức người dùng viết hoặc nhìn thấy, với cú pháp trừu tượng (abstract syntax), tức các thành phần và quan hệ cần giữ lại sau khi đọc đặc tả. Ngữ nghĩa (semantics) xác định cách diễn giải các khai báo, chẳng hạn điều kiện được đánh giá trên trạng thái nào~\cite{ref-28}. Với DSL dạng văn bản, bộ phân tích nhận diện các đơn vị như từ khóa, định danh và số trước khi xác định chúng tạo thành biểu thức hay khai báo nào~\cite{ref-30}.
+Sau khi xác định phạm vi của DSL, cần mô tả rõ ngôn ngữ để người dùng viết được và công cụ phân tích được đặc tả. Fowler~\cite{ref-27} phân biệt cú pháp cụ thể (concrete syntax), tức hình thức người dùng viết hoặc nhìn thấy, với cú pháp trừu tượng (abstract syntax), tức các thành phần và quan hệ cần giữ lại sau khi đọc đặc tả. Ngữ nghĩa (semantics) xác định cách diễn giải các khai báo, chẳng hạn điều kiện được đánh giá trên trạng thái nào~\cite{ref-28}.
 
-Hình~\ref{fig:1-2} minh họa hai cách phân tích cùng biểu thức a\%b+c~\cite{ref-30}. Cây bên trái nhóm a\%b trước khi cộng với c, còn cây bên phải nhóm b+c thành toán hạng của phép \%~\cite{ref-30}. Khi phép \% có độ ưu tiên cao hơn phép cộng, bộ phân tích chọn cách nhóm thứ nhất~\cite{ref-30}.
-
-Cây cú pháp trừu tượng (Abstract Syntax Tree, AST) giữ toán tử và toán hạng, nhưng có thể bỏ dấu ngoặc nếu cách nhóm đã thể hiện trên cây~\cite{ref-27}. Với DSL dùng để mô hình hóa, một phần tử trong cấu trúc trừu tượng cũng có thể tham chiếu đến một khai báo ở nơi khác~\cite{ref-27}.
+Với DSL dạng văn bản, bộ phân tích nhận diện các đơn vị từ vựng rồi dựng cây phân tích theo ngữ pháp~\cite{ref-30}. Hình~\ref{fig:1-2} minh họa hai cách phân tích cùng biểu thức a\%b+c~\cite{ref-30}. Cây bên trái nhóm a\%b trước khi cộng với c, còn cây bên phải nhóm b+c thành toán hạng của phép \%~\cite{ref-30}. Khi phép \% có độ ưu tiên cao hơn phép cộng, bộ phân tích chọn cách nhóm thứ nhất~\cite{ref-30}. Từ cây phân tích, chương trình dựng cây cú pháp trừu tượng (AST), giữ lại toán tử, toán hạng và cách nhóm chúng. Cấu trúc này là cơ sở để xây dựng mô hình ngữ nghĩa và kiểm tra các khai báo~\cite{ref-27}.
 
 \begin{figure}
 \centering
@@ -360,11 +360,7 @@ Cây cú pháp trừu tượng (Abstract Syntax Tree, AST) giữ toán tử và 
 
 Siêu mô hình (metamodel) quy định những loại phần tử, thuộc tính và liên kết mà mô hình được phép sử dụng~\cite{ref-14}. Quy tắc này giúp công cụ kiểm tra mô hình có tuân theo ngôn ngữ đã định nghĩa hay không~\cite{ref-3}.
 
-Có thể hình dung bốn tầng qua ví dụ UML sau, dựa trên kiến trúc nhiều tầng trong đặc tả~\cite{ref-14}. M0 chứa một đối tượng cụ thể, chẳng hạn đối tượng biểu diễn một người; M1 chứa mô hình lớp khai báo kiểu \texttt{Person} cho đối tượng đó. M2 quy định thế nào là một lớp UML và lớp được khai báo những gì. M3 cung cấp các khái niệm để xây dựng chính siêu mô hình ở M2~\cite{ref-14}.
-
-Hình~\ref{fig:1-3} minh họa cách UML mô tả liên kết trong siêu mô hình~\cite{ref-14}. Bội số \texttt{2..*} của \texttt{memberEnd} yêu cầu mỗi liên kết (\texttt{Association}) có ít nhất hai đầu, mỗi đầu được mô tả bằng một \texttt{Property}~\cite{ref-14}. Lớp liên kết (\texttt{AssociationClass}) kết hợp đặc điểm của liên kết và của lớp để biểu diễn một liên kết có thuộc tính riêng~\cite{ref-14}.
-
-Ngữ nghĩa tĩnh quy định những điều kiện có thể kiểm tra ngay trên đặc tả, như sự hợp lệ của tên tham chiếu hoặc kiểu của biểu thức~\cite{ref-15}. Ngữ nghĩa động giải thích các khai báo được hiểu như thế nào trên trạng thái hoặc qua những lần chuyển trạng thái. Với Association trong UML, số đầu của liên kết là một yêu cầu được xác định trong phần mô tả cấu trúc của mô hình. Khi xét trạng thái của hệ thống tại một thời điểm cụ thể, mỗi liên kết được biểu diễn bằng một bộ các thể hiện, trong đó thể hiện ở mỗi đầu phải phù hợp với kiểu đã khai báo cho đầu đó~\cite{ref-14}. Trên tập các đối tượng và liên kết có mặt trong trạng thái đang xét, OCL cho phép đánh giá thêm các bất biến mà người đặc tả đã khai báo cho mô hình~\cite{ref-15}.
+Trong kiến trúc bốn tầng của UML, một đối tượng cụ thể thuộc tầng M0, còn lớp mô tả đối tượng đó thuộc tầng M1. Tầng M2 quy định cấu trúc của lớp và liên kết trong UML. Tầng M3 cung cấp các khái niệm để định nghĩa chính siêu mô hình ở M2~\cite{ref-14}. Chẳng hạn, Hình~\ref{fig:1-3} cho thấy mỗi liên kết phải có ít nhất hai đầu. Đây là điều kiện có thể kiểm tra ngay trên đặc tả. Ngữ nghĩa tĩnh xét những điều kiện như vậy, còn ngữ nghĩa động cho biết khai báo được hiểu thế nào khi xét các đối tượng và liên kết thực sự có mặt ở một trạng thái hoặc khi trạng thái thay đổi.
 
 \begin{figure}
 \centering
@@ -374,7 +370,7 @@ Ngữ nghĩa tĩnh quy định những điều kiện có thể kiểm tra ngay 
 
 \subsection{ANTLR và quy trình xử lý ngôn ngữ}\label{sec:1-2-3}
 
-Khi đã có ngữ pháp, cần một công cụ tự động đọc văn bản đặc tả và nhận ra cấu trúc của nó. ANTLR (ANother Tool for Language Recognition) sinh bộ phân tích từ vựng (lexer) và bộ phân tích cú pháp (parser) từ ngữ pháp~\cite{ref-7}. Bộ phân tích từ vựng tách văn bản thành các đơn vị từ vựng (token), rồi bộ phân tích cú pháp dùng chúng để dựng cây phân tích theo các quy tắc đã khai báo~\cite{ref-31}.
+ANTLR (ANother Tool for Language Recognition) sinh bộ phân tích từ vựng và bộ phân tích cú pháp từ ngữ pháp viết theo dạng EBNF~\cite{ref-7}. Quy tắc từ vựng giúp bộ phân tích nhận ra từng đơn vị như tên hoặc toán tử. Quy tắc cú pháp cho biết các đơn vị đó kết hợp thành biểu thức hay câu lệnh như thế nào~\cite{ref-31}.
 
 Trong ngữ pháp Ex ở Hình~\ref{fig:1-4}, quy tắc \texttt{ID} nhận diện định danh và \texttt{WS} bỏ qua khoảng trắng~\cite{ref-30}. Với đầu vào \texttt{a=b+c;}, bộ phân tích từ vựng nhận ra các định danh \texttt{a}, \texttt{b}, \texttt{c}~\cite{ref-30}. Bộ phân tích cú pháp dựa vào \texttt{stat} để nhận diện phép gán, rồi dùng \texttt{expr} để đọc hai vế~\cite{ref-30}.
 
@@ -810,15 +806,19 @@ Hình~\ref{fig:method-overview} trình bày cách JCM2USE đưa yêu cầu nghi�
 \caption{Tổng quan phương pháp JCM2USE.}\label{fig:method-overview}
 \end{figure}
 
-Trước khi JaCaMo chạy, người đặc tả chuyển yêu cầu nghiệp vụ thành hai mô hình. Ở bước (1), CSL mô tả các đối tượng, thuộc tính, vai trò và quan hệ cần theo dõi, cùng những bất biến OCL phải được thỏa mãn trên trạng thái (Mục~\ref{sec:2-4}). Mô hình iStar mở rộng xác định mục tiêu, nhiệm vụ và các điều kiện để đánh giá chúng trên trạng thái CSL (Mục~\ref{sec:2-5}). Sang bước (2), phần mở rộng của USE nạp và kiểm tra hai mô hình cùng cấu hình ánh xạ XML. USE biên dịch các khai báo CSL thành mô hình đối tượng (Mục~\ref{sec:2-4}) và chuẩn bị bộ đánh giá mục tiêu, nhiệm vụ từ mô hình iStar. Cấu hình XML xác định dữ liệu JaCaMo tương ứng với các thành phần CSL (Mục~\ref{sec:2-6-1}). Các mô hình và cấu hình này được dùng để khởi tạo bộ kiểm chứng cho hệ thống đang xét.
+Trước khi JaCaMo chạy, người đặc tả chuyển yêu cầu nghiệp vụ thành hai mô hình. Ở bước (1), CSL mô tả các đối tượng, thuộc tính, vai trò và quan hệ cần theo dõi, cùng những bất biến OCL phải được thỏa mãn trên trạng thái (Mục~\ref{sec:2-4}). Mô hình iStar mở rộng xác định mục tiêu, nhiệm vụ và các điều kiện để đánh giá chúng trên trạng thái CSL (Mục~\ref{sec:2-5}). Sang bước (2), phần mở rộng của USE nạp và kiểm tra hai mô hình cùng cấu hình ánh xạ XML. USE biên dịch các khai báo CSL thành mô hình đối tượng (Mục~\ref{sec:csl-state}) và chuẩn bị bộ đánh giá mục tiêu, nhiệm vụ từ mô hình iStar. Cấu hình XML xác định dữ liệu JaCaMo tương ứng với các thành phần CSL (Mục~\ref{sec:2-6-1}). Các mô hình và cấu hình này được dùng để khởi tạo bộ kiểm chứng cho hệ thống đang xét.
 
 Khi JaCaMo chạy ở bước (3), hệ thống tạm dừng tại các điểm kiểm tra để thu dữ liệu thực thi trong phạm vi theo dõi. USE dùng cấu hình ánh xạ để dựng trạng thái CSL, giữ định danh để theo dõi lịch sử riêng của từng đối tượng và giữ trạng thái trước, sau cập nhật cho các điều kiện cần so sánh hai thời điểm (Mục~\ref{sec:2-6}). Ở bước (4), bộ kiểm chứng kiểm tra các bất biến OCL, cập nhật tiến độ mục tiêu và nhiệm vụ theo lịch sử rồi tổng hợp phản hồi cho điểm kiểm tra (Mục~\ref{sec:2-7}).
 
-Ô \emph{Hợp lệ?} cho biết JaCaMo có được phép chạy tiếp tại điểm kiểm tra đang xét hay không. Nếu đã phát hiện vi phạm (\texttt{HOLD\_FAILURE}) hoặc chưa đủ căn cứ kiểm chứng (\texttt{HOLD\_UNVERIFIED}), bộ kiểm chứng báo dừng và JaCaMo tiếp tục tạm dừng. Nếu nhận \texttt{APPROVE}, hệ thống được chạy tiếp ngay cả khi một nhiệm vụ vẫn đang chờ (\texttt{PENDING}). Ô \emph{Kết thúc?} xét lần chạy JaCaMo đã hoàn tất hay chưa. Nếu chưa, quy trình quay lại bước (3) để chạy tới điểm kiểm tra tiếp theo. Khi lần chạy hoàn tất, kết quả kiểm chứng được lưu cùng vết thực thi và tiến độ mục tiêu, nhiệm vụ.
+\textbf{Nút quyết định \emph{Hợp lệ?}} xác định xem JaCaMo có được phép chạy tiếp tại điểm kiểm tra đang xét hay không. Nếu phát hiện vi phạm (\texttt{HOLD\_FAILURE}) hoặc chưa đủ dữ liệu để kết luận (\texttt{HOLD\_UNVERIFIED}), bộ kiểm chứng sẽ báo dừng và JaCaMo tiếp tục tạm dừng. Ngược lại, nếu nhận kết quả \texttt{APPROVE}, hệ thống được phép chạy tiếp ngay cả khi một số nhiệm vụ vẫn đang trong trạng thái chờ (\texttt{PENDING}).
 
-\section{Đặc tả CSL trong USE}\label{sec:2-4}
+Tiếp theo, \textbf{nút quyết định \emph{Kết thúc?}} kiểm tra xem phiên chạy JaCaMo đã hoàn tất hay chưa. Nếu chưa, quy trình quay lại bước (3) để tiếp tục chạy tới điểm kiểm tra kế tiếp. Khi lần chạy kết thúc, toàn bộ kết quả kiểm chứng, vết thực thi và tiến độ mục tiêu, nhiệm vụ sẽ được lưu lại.
 
-Ở bước đầu của JCM2USE, cần xác định một cách mô tả chung để USE đọc được cả dữ liệu nghiệp vụ và quan hệ tổ chức của hệ đa tác tử. Phương pháp kế thừa CSL (Composite State Language) của Nguyen và cộng sự~\cite{ref-28}, trong đó mô hình lớp UML được mở rộng với ngữ cảnh tổ chức và vai trò để biểu diễn cả giá trị nghiệp vụ lẫn việc chủ thể đảm nhiệm vai trò. Mục này giới thiệu các thành phần CSL, cách biên dịch vào USE và một ví dụ đặc tả cho ca Auction.
+\section{CSL}\label{sec:2-4}
+
+Để biểu diễn đồng thời dữ liệu nghiệp vụ và cấu trúc tổ chức của hệ đa tác tử, phương pháp sử dụng ngôn ngữ trạng thái hợp thành CSL (Composite State Language). Ngôn ngữ này mở rộng mô hình lớp UML bằng các khái niệm ngữ cảnh tổ chức và vai trò, cho phép mô tả cả các đối tượng dữ liệu lẫn việc các tác tử đảm nhiệm vai trò trong từng nhóm.
+
+\subsection{Cú pháp trừu tượng}\label{sec:csl-abstract}
 
 \begin{figure}
 \centering
@@ -830,11 +830,7 @@ Trong siêu mô hình CSL ở Hình~\ref{fig:2-1}, \texttt{CslModel} tập hợp
 
 Mỗi \texttt{Association} có ít nhất hai \texttt{AssociationEnd}, mỗi đầu chỉ tới đúng một kiểu \texttt{Object} và có thể có tên điều hướng \texttt{role}~\cite{ref-28}. Cận dưới \texttt{lower} và cận trên \texttt{upper} đều mặc định bằng 1~\cite{ref-28}. Tên điều hướng chỉ đầu liên kết; vị trí trong tổ chức được biểu diễn bằng kiểu \texttt{Role}~\cite{ref-28}. Mỗi \texttt{Attribute} có tên và đúng một kiểu \texttt{DataType}~\cite{ref-28}. Hai cờ \texttt{optional} và \texttt{mutable} cho phép lần lượt việc thiếu giá trị và thay đổi giá trị; cả hai mặc định bằng \texttt{false}~\cite{ref-28}. Trường \texttt{defaultValue} lưu biểu diễn của giá trị mặc định nếu có~\cite{ref-28}.
 
-Mô hình CSL xác định những kiểu đối tượng có thể xuất hiện, các liên kết giữa chúng và các bất biến OCL dùng để kiểm tra trạng thái~\cite{ref-28}. Tại một thời điểm cụ thể, trạng thái CSL ghi nhận những đối tượng đang tồn tại, giá trị thuộc tính, liên kết giữa các đối tượng và chủ thể đang đảm nhiệm từng vai trò~\cite{ref-28}.
-
-Trong JCM2USE, dữ liệu thu từ JaCaMo tại mỗi điểm kiểm tra được dùng để dựng trạng thái CSL tương ứng. Trên trạng thái này, USE kiểm tra các bất biến OCL, ghi nhận vi phạm nếu có và đánh giá các điều kiện của mục tiêu, nhiệm vụ.
-
-Khi nạp đặc tả CSL vào USE, CslFrontend.compile đọc và kiểm tra mô hình. Sau bước này, CslModelCompiler.compile tạo các lớp, thuộc tính, liên kết và bất biến trong USE. CslContextSchema.installObservations bổ sung các liên kết để điều hướng từ mỗi thực thể tới ngữ cảnh chứa thực thể hoặc tới tác tử đang quan sát. Mục~\ref{sec:2-6} trình bày cách dựng các thể hiện từ dữ liệu JaCaMo. Mục~\ref{sec:2-7} giải thích cách kiểm tra bất biến và đánh giá các điều kiện iStar trên trạng thái đã dựng.
+\subsection{Cú pháp cụ thể}\label{sec:csl-concrete}
 
 Bảng~\ref{tab:csl-notation} minh họa ký pháp các thành phần CSL~\cite{ref-28}. Trong biểu đồ, thuộc tính được đặt dưới tên kiểu và ghi dưới dạng tên kèm kiểu dữ liệu~\cite{ref-28}. Trong đặc tả CSL, dạng khai báo thuộc tính là \mbox{\texttt{attribute <Name> : <Type>;}} và dạng khai báo bất biến là \mbox{\texttt{context <Type> inv <Name>: <OCL>;}}. Các phần trong dấu ngoặc góc được thay bằng giá trị theo mô hình.
 
@@ -864,13 +860,23 @@ Bảng~\ref{tab:csl-notation} minh họa ký pháp các thành phần CSL~\cite{
 \thesissource{Mô hình CSL của ca Auction trên USE}
 \end{figure}
 
-Hình~\ref{fig:2-2} cho thấy \texttt{AuctionOrg} chứa ngữ cảnh \texttt{auctionGroup}, nơi khai báo hai vai trò \texttt{auctioneer}, \texttt{participant} và thực thể \texttt{Auction}. Các thuộc tính \texttt{running}, \texttt{best\_bid} và \texttt{winner} mô tả dữ liệu của từng phiên đấu giá. Thẻ \texttt{OAL State} hiển thị các đối tượng và giá trị tại điểm kiểm tra mà những điều kiện iStar ở Mục~\ref{sec:2-5} sử dụng.
+Hình~\ref{fig:2-2} cho thấy \texttt{AuctionOrg} chứa ngữ cảnh \texttt{auctionGroup}, nơi khai báo hai vai trò \texttt{auctioneer}, \texttt{participant} và thực thể \texttt{Auction}. Các thuộc tính \texttt{running}, \texttt{best\_bid} và \texttt{winner} mô tả dữ liệu của từng phiên đấu giá.
 
-\section{Đặc tả iStar mở rộng trong USE}\label{sec:2-5}
+\subsection{Trạng thái}\label{sec:csl-state}
 
-Sau khi dùng CSL để xác định cấu trúc trạng thái, người đặc tả tiếp tục bước (1) bằng mô hình iStar mở rộng, trong đó xác định dữ liệu nào cho biết một mục tiêu hoặc nhiệm vụ đã đạt. Trong iStar, tinh chỉnh AND yêu cầu mục tiêu cha đạt mọi nhánh con~\cite{ref-12}; để dùng mô hình này trong lúc chạy, phương pháp kế thừa cách gắn điều kiện đọc trạng thái và quy tắc đánh giá theo thời gian của Nguyen và cộng sự~\cite{ref-28}. Phần dưới trình bày các điều kiện đó, cách duy trì kết quả qua nhiều mốc và cách áp dụng mô hình riêng cho từng đối tượng ngữ cảnh.
+Mô hình CSL xác định những kiểu đối tượng có thể xuất hiện, các liên kết giữa chúng và các bất biến OCL dùng để kiểm tra trạng thái~\cite{ref-28}. Tại một thời điểm cụ thể, trạng thái CSL ghi nhận những đối tượng đang tồn tại, giá trị thuộc tính, liên kết giữa các đối tượng và chủ thể đang đảm nhiệm từng vai trò~\cite{ref-28}. Một trạng thái hợp lệ khi tất cả các bất biến OCL đã khai báo đều được thỏa mãn.
 
-Để đánh giá tiến độ trong khi hệ thống thực thi, Nguyen và cộng sự gắn vào mục tiêu và nhiệm vụ các điều kiện được đánh giá trên trạng thái, đồng thời xác định cách diễn giải kết quả của mục tiêu khi xét các trạng thái theo thời gian~\cite{ref-28}. Hình~\ref{fig:2-3} trình bày lớp \texttt{Condition} cùng các liên kết dùng để gắn điều kiện vào mô hình, gồm \texttt{condition}, \texttt{precondition} và \texttt{postcondition}, đồng thời thể hiện thuộc tính \texttt{goalType} dùng để khai báo kiểu thời gian của mục tiêu~\cite{ref-28}. Trong lớp \texttt{Condition}, hai trường \texttt{condExpr} và \texttt{condLang} lần lượt lưu biểu thức điều kiện và ngôn ngữ dùng để viết biểu thức đó~\cite{ref-28}.
+Trong JCM2USE, dữ liệu thu từ JaCaMo tại mỗi điểm kiểm tra được dùng để dựng trạng thái CSL tương ứng. Trên trạng thái này, USE kiểm tra các bất biến OCL, ghi nhận vi phạm nếu có và đánh giá các điều kiện của mục tiêu, nhiệm vụ.
+
+Khi nạp đặc tả CSL vào USE, CslFrontend.compile đọc và kiểm tra mô hình. Sau bước này, CslModelCompiler.compile tạo các lớp, thuộc tính, liên kết và bất biến trong USE. CslContextSchema.installObservations bổ sung các liên kết để điều hướng từ mỗi thực thể tới ngữ cảnh chứa thực thể hoặc tới tác tử đang quan sát. Mục~\ref{sec:2-6} trình bày cách dựng các thể hiện từ dữ liệu JaCaMo. Mục~\ref{sec:2-7} giải thích cách kiểm tra bất biến và đánh giá các điều kiện iStar trên trạng thái đã dựng.
+
+\section{iStar}\label{sec:2-5}
+
+Trong bước đặc tả yêu cầu, mô hình iStar mở rộng xác định mục tiêu, nhiệm vụ và các điều kiện cho biết chúng đã đạt đến đâu trên trạng thái CSL.
+
+\subsection{Cú pháp trừu tượng mở rộng}\label{sec:istar-abstract}
+
+Mô hình gồm các tác nhân, phần tử ý định và quan hệ giữa chúng. Hình~\ref{fig:2-3} trình bày phần bổ sung cho iStar 2.0. Lớp \texttt{Condition} lưu biểu thức điều kiện và ngôn ngữ sử dụng trong hai trường \texttt{condExpr} và \texttt{condLang}. Liên kết \texttt{condition} gắn điều kiện với mục tiêu, còn \texttt{precondition} và \texttt{postcondition} gắn tiền điều kiện và hậu điều kiện với nhiệm vụ. Thuộc tính \texttt{goalType} xác định cách đánh giá mục tiêu qua thời gian~\cite{ref-28}.
 
 \begin{figure}
 \centering
@@ -878,34 +884,9 @@ Sau khi dùng CSL để xác định cấu trúc trạng thái, người đặc 
 \caption[Siêu mô hình iStar mở rộng.]{Siêu mô hình iStar mở rộng~\cite{ref-28}.}\label{fig:2-3}
 \end{figure}
 
-Mỗi mục tiêu có tối đa một điều kiện, còn mỗi nhiệm vụ có tối đa một tiền điều kiện và một hậu điều kiện~\cite{ref-28}. Biểu thức OCL có thể đọc thuộc tính và điều hướng qua liên kết trong trạng thái CSL~\cite{ref-28}. Mô hình của Nguyen và cộng sự dùng tiền và hậu điều kiện để đánh giá nhiệm vụ tại từng bước~\cite{ref-28}. Trong bộ kiểm chứng JaCaMo, \textit{SnapshotVerifier} yêu cầu khai báo đúng một tiền điều kiện và một hậu điều kiện cho mỗi nhiệm vụ.
-
-\begin{samepage}
-
-\thesisdisplaytitle{Định nghĩa 2.1}{Mô hình iStar mở rộng}
-
-\begin{equation}\label{eq:istar-model}
-G = \langle A,N,R,\tau,\kappa_{G}\rangle,\quad\tau:N \rightharpoonup T.
-\end{equation}
-
-\end{samepage}
-
-Trong công thức, \(G\) là mô hình iStar mở rộng, \(A\) là tập tác nhân, \(N\) là tập phần tử ý định có kiểu và \(R\) là tập quan hệ~\cite{ref-28}. Thành phần \(\kappa_G\) gắn đặc tả phụ thuộc trạng thái vào phần tử lá~\cite{ref-28}. Hàm bộ phận \(\tau\) gán kiểu cho mục tiêu từ tập \(T\) gồm \texttt{Achieve}, \texttt{Maintain}, \texttt{Sustain} và \texttt{None}, với \texttt{None} là mặc định ở cấp siêu mô hình~\cite{ref-28}.
+Mỗi mục tiêu có tối đa một điều kiện, còn mỗi nhiệm vụ có tối đa một tiền điều kiện và một hậu điều kiện~\cite{ref-28}. Biểu thức OCL có thể đọc thuộc tính và điều hướng qua liên kết trong trạng thái CSL~\cite{ref-28}. Mô hình iStar mở rộng dùng tiền và hậu điều kiện để đánh giá nhiệm vụ tại từng bước~\cite{ref-28}. Trong bộ kiểm chứng JaCaMo, \textit{SnapshotVerifier} yêu cầu khai báo đúng một tiền điều kiện và một hậu điều kiện cho mỗi nhiệm vụ.
 
 Kiểu \texttt{Achieve} ghi nhận mục tiêu ngay khi điều kiện đúng lần đầu và giữ kết quả này về sau~\cite{ref-28}. Kiểu \texttt{Maintain} yêu cầu điều kiện phải luôn đúng và ghi nhớ lần vi phạm~\cite{ref-28}. Kiểu \texttt{Sustain} cho phép chờ đến lần đầu điều kiện đúng, sau đó coi việc mất điều kiện là vi phạm~\cite{ref-28}. Kiểu \texttt{None} dùng kết quả tức thời hoặc kết quả lan truyền tại bước hiện tại~\cite{ref-28}.
-
-Tại mỗi bước, giá trị của phần tử lá đến từ điều kiện của nó; giá trị của phần tử được suy ra đến từ các nhánh tinh chỉnh hoặc quan hệ phụ thuộc~\cite{ref-28}. Sau khi áp dụng quy tắc thời gian, hàm đánh dấu được biểu diễn như sau~\cite{ref-28}.
-
-\begin{equation}\label{eq:istar-marking}
-\Delta = \{\bot,?,\top\},\quad\quad\mu_{i}:N \rightarrow \Delta,\quad\quad\mu_{i}(x) = v_{i}(x).
-\end{equation}
-
-Trong công thức, \(i\) là bước đang xét, \(N\) là tập phần tử ý định và \(\Delta\) là tập giá trị đánh dấu gồm vi phạm (\(\bot\)), chưa xác định (\(?\)) và đạt (\(\top\)). Hàm \(\mu_i\) gán cho phần tử \(x\) giá trị \(v_i(x)\) đã đánh giá tại bước đó~\cite{ref-28}.
-
-Trong mô hình của Nguyen và cộng sự, kết quả của nhiệm vụ chưa xác định nếu tiền điều kiện sai. Khi tiền điều kiện đúng, giá trị của hậu điều kiện quyết định nhiệm vụ đạt hay vi phạm tại bước đang xét~\cite{ref-28}. Bộ kiểm chứng JaCaMo tích lũy bằng chứng theo lịch sử, nên tiền điều kiện và hậu điều kiện có thể được ghi nhận tại hai điểm kiểm tra khác nhau. Nếu mới quan sát được tiền điều kiện mà chưa có bằng chứng về hậu điều kiện, nhiệm vụ ở trạng thái PENDING theo quy tắc tại Mục~\ref{sec:2-7-2}.
-
-Khi đánh giá trên trạng thái CSL, mô hình của Nguyen và cộng sự dùng từng đối tượng ngữ cảnh để xác định một thể hiện của mô hình mục tiêu. Đối tượng đó cung cấp giá trị \textit{self}, nên cùng một biểu thức có thể được đánh giá riêng cho nhiều đối tượng ngữ cảnh~\cite{ref-28}. Trong plugin JaCaMo, \textit{@csl-state} xác định kiểu mặc định và \textit{@csl-context} khai báo tương ứng cho từng chủ thể. \textit{SnapshotVerifier} yêu cầu các chủ thể trong cùng một đồ thị quy về cùng kiểu CSL đã ánh xạ. Bộ kiểm chứng gán \textit{self} cho từng đối tượng phù hợp và duy trì một \textit{GoalTaskSession} riêng qua các điểm kiểm tra. Quy trình này xử lý mục tiêu và nhiệm vụ. Siêu mô hình của Nguyen và cộng sự cũng định nghĩa chất lượng và tài nguyên~\cite{ref-28}.
-
 Trong đặc tả iStar, dạng \mbox{\texttt{goal <Name> : <GoalType>}} khai báo mục tiêu có kiểu thời gian. Dạng \mbox{\texttt{task <Name> > <Parent>}} khai báo nhiệm vụ tham gia tinh chỉnh AND của phần tử cha. Tiền điều kiện và hậu điều kiện lần lượt dùng dạng \mbox{\texttt{pre \{[ <OCL> ]\}}} và \mbox{\texttt{post \{[ <OCL> ]\}}}.
 
 Có thể đọc mô hình đấu giá từ mục tiêu hoàn thành phiên của cả nhóm, sau đó lần theo các quan hệ phụ thuộc xuất phát từ mục tiêu chung đến những vai trò tham gia thực hiện từng phần việc. Cách đọc này giúp xác định vai trò nào phụ trách mỗi phần việc trong phiên và làm rõ vì sao việc mở phiên hay việc ghi nhận một lượt trả giá chỉ đáp ứng được một phần mục tiêu mà cả nhóm cần đạt.
@@ -919,17 +900,21 @@ Có thể đọc mô hình đấu giá từ mục tiêu hoàn thành phiên củ
 
 Hình~\ref{fig:2-4} cho thấy một phiên đấu giá được xem là hoàn thành khi cả ba mục tiêu thành phần đều đạt. Nhóm \texttt{AuctionGroup} cần vai trò \texttt{Auctioneer} mở phiên và quyết định kết quả, đồng thời cần vai trò \texttt{Participant} thực hiện việc trả giá. Ba quan hệ phụ thuộc nối từng mục tiêu của nhóm với mục tiêu tương ứng của vai trò chịu trách nhiệm. Ở phần dưới của sơ đồ, \texttt{auction\_capabilities} cụ thể hóa công việc của hai vai trò. Nhánh mở phiên gồm tạo hiện vật, theo dõi hiện vật và mở đấu giá. Nhánh trả giá gồm thiết lập theo dõi và ghi nhận giá cải thiện. Nhánh quyết định kết quả gắn với nhiệm vụ đóng phiên. Sơ đồ cũng đặt mục tiêu duy trì \texttt{SafeBid} bên cạnh mục tiêu hoàn thành phiên. Với \texttt{SafeBid}, điều kiện giá tốt nhất không âm được kiểm tra tại từng mốc quan sát. Với \texttt{AuctionCompleted}, kết quả tổng hợp từ ba nhánh cho biết phiên đã hoàn thành hay còn bước đang chờ. Hai phiên \texttt{a1} và \texttt{a2} dùng chung đặc tả. USE đánh giá riêng từng phiên dựa trên trạng thái và lịch sử tương ứng. Mục~\ref{sec:3-4-1} minh họa sự khác biệt khi một phiên đã ghi nhận giá cải thiện và phiên kia vẫn chờ.
 
-\section{Ánh xạ trạng thái JaCaMo sang CSL}\label{sec:2-6}
+\subsection{Trạng thái}\label{sec:istar-state}
 
-Hai đặc tả chỉ có thể được đánh giá khi dữ liệu thực thi đã được đưa vào đúng đối tượng và thuộc tính trong USE. Phép ánh xạ chuyển ảnh chụp JaCaMo thành trạng thái đối tượng theo mô hình CSL đã biên dịch, từ dữ liệu của hiện vật CArtAgO, tác tử Jason, tổ chức và nhóm Moise cùng các quan hệ đang tồn tại. Để dùng chung bộ chiếu cho nhiều hệ thống, tương ứng theo miền được khai báo trong XML, còn bộ chiếu thực hiện các quy tắc dựng đối tượng, định danh và liên kết. Các tiểu mục lần lượt giải thích cách khai báo tương ứng, thời điểm thu dữ liệu và cách cập nhật trạng thái CSL.
+Tại mỗi điểm kiểm tra, trạng thái của mô hình iStar là kết quả đánh dấu từng mục tiêu và nhiệm vụ. Công cụ ghi nhận phần tử đã đạt (\texttt{FULFILLED}), đã vi phạm (\texttt{VIOLATED}), đang chờ (\texttt{PENDING}) hoặc chưa xác định (\texttt{UNKNOWN}). Khai báo \texttt{@csl-context} xác định kiểu đối tượng dùng làm ngữ cảnh. Mỗi đối tượng thuộc kiểu này đóng vai trò \texttt{self} trong một phiên đánh giá riêng (\texttt{GoalTaskSession}). Hai phiên đấu giá dùng cùng một đặc tả nhưng có lịch sử mục tiêu riêng.
 
-\subsection{Khai báo tương ứng bằng XML}\label{sec:2-6-1}
+\section{Đồng bộ trạng thái}\label{sec:2-6}
+
+Tại điểm kiểm tra, JaCaMo tạm dừng để thu ảnh chụp từ hiện vật CArtAgO, tác tử Jason và tổ chức Moise. USE dùng ảnh chụp để cập nhật các đối tượng CSL, sau đó chuyển trạng thái vừa cập nhật cho phiên theo dõi mục tiêu iStar của từng đối tượng ngữ cảnh.
+
+\subsection{Đồng bộ CSL}\label{sec:2-6-1}\label{sec:2-6-2}\label{sec:2-6-3}
 
 Trước khi chuyển dữ liệu, cần trả lời trường nào của JaCaMo sẽ cung cấp giá trị cho thuộc tính nào trong CSL. Tệp XML ghi các tương ứng đó theo loại nguồn và kiểu đích để cùng một luật có thể áp dụng cho các thể hiện phù hợp.
 
 Một khai báo trong XML chọn loại nguồn, kiểu nguồn và trường dữ liệu, sau đó chỉ ra thuộc tính CSL nhận giá trị. Đối với hiện vật, kiểu nguồn lấy từ lớp Java của hiện vật và kiểu đích phải là Entity. Đối với tác tử, tổ chức và nhóm, kiểu nguồn được nhận diện từ chương trình AgentSpeak hoặc đặc tả Moise và được ánh xạ sang kiểu đích OrgContext. Một trường nguồn có thể là thuộc tính quan sát hoặc thông tin định danh như tên, mã định danh và workspace. Vì luật khớp theo kiểu, cùng một khai báo được áp dụng cho mọi thể hiện phù hợp.
 
-USE kiểm tra tệp cấu hình và đối chiếu với mô hình CSL trước khi chạy. Mỗi thuộc tính đích chỉ nhận giá trị từ một khai báo và phải tồn tại trong kiểu đích, đồng thời cho phép gán. Mỗi kiểu thực thể hoặc ngữ cảnh phải có nguồn thể hiện được khai báo. XML là nơi chỉ định các tương ứng theo miền. Các quan hệ phạm vi, quan sát, thành viên và đảm nhiệm vai trò được dựng từ dữ liệu thực thi và khai báo CSL theo các quy tắc chung ở Mục~\ref{sec:2-6-3}.
+USE kiểm tra tệp cấu hình và đối chiếu với mô hình CSL trước khi chạy. Mỗi thuộc tính đích chỉ nhận giá trị từ một khai báo và phải tồn tại trong kiểu đích, đồng thời cho phép gán. Mỗi kiểu thực thể hoặc ngữ cảnh phải có nguồn thể hiện được khai báo. XML là nơi chỉ định các tương ứng theo miền. Các quan hệ phạm vi, quan sát, thành viên và đảm nhiệm vai trò được dựng từ dữ liệu thực thi và khai báo CSL theo phép chiếu trong Thuật toán~\ref{alg:state-projection}.
 
 Bảng~\ref{tab:2-1} trình bày các tương ứng dùng trong ca Auction. Ba nguồn tổ chức, nhóm và tác tử được nhận diện bằng tên định danh. Hiện vật của mỗi phiên cung cấp tên phiên cùng các giá trị quan sát về tiến trình và kết quả đấu giá.
 
@@ -973,7 +958,6 @@ target="Auction.best_bid"/>
 
 Đoạn mã~\ref{code:mapping-price} minh họa một luật ánh xạ trong cấu hình của Auction. Luật lấy giá tốt nhất quan sát được từ mỗi hiện vật thuộc lớp AuctionArtifact để gán cho thuộc tính tương ứng của đối tượng Auction. Vì a1 và a2 là hai hiện vật riêng, cùng một luật điền giá cho hai đối tượng độc lập.
 
-\subsection{Đồng bộ JaCaMo với CSL}\label{sec:2-6-2}
 
 Khi đã biết cần lấy dữ liệu nào, bước tiếp theo là chọn thời điểm tạm dừng JaCaMo và thu ảnh chụp. Cơ chế đồng bộ xác định ranh giới thực thi, chờ các hoạt động trong phạm vi theo dõi ổn định rồi chuyển ảnh tới USE để kiểm chứng.
 
@@ -1047,17 +1031,10 @@ Tại mốc đã chọn, bộ điều phối tạm ngừng tiếp nhận hoạt 
 \smallskip\hrule
 \end{minipage}
 
-\subsection{Chiếu đối tượng, thuộc tính và quan hệ}\label{sec:2-6-3}
 
 Ảnh chụp đã nhận cần được chuyển thành các đối tượng, giá trị thuộc tính và liên kết mà USE có thể đánh giá. Phép chiếu phải nhận ra cùng một đối tượng qua nhiều ảnh và nối đúng các thành phần có liên quan, để việc cập nhật trạng thái và lịch sử đánh giá gắn với đúng đối tượng nguồn.
 
-USE kiểm tra lần chạy, thứ tự và độ đầy đủ của ảnh trước khi dựng đối tượng. Một yêu cầu lặp lại đúng nội dung của ảnh vừa xử lý có thể nhận kết quả đã ghi. Với ảnh không đầy đủ, công cụ giữ lại trạng thái đã có và chuyển sang quyết định chưa đủ căn cứ kiểm chứng. Ảnh đầy đủ được lập chỉ mục theo định danh nguồn, sau đó các luật XML được áp dụng cho từng nguồn phù hợp. Giá trị phải có mặt và chuyển được sang kiểu của thuộc tính đích, chẳng hạn giá trị giá phải chuyển được sang Real hữu hạn. Với mã lần chạy r, định danh nguồn u và kiểu CSL C, bộ chiếu nhận diện đối tượng bằng khóa sau.
-
-\begin{equation}\label{eq:projection-key}
-K(r,u,C) = (r,u,C)
-\end{equation}
-
-Khóa \(K(r,u,C)\) gồm mã lần chạy \(r\), định danh nguồn \(u\) và kiểu CSL \(C\).
+USE kiểm tra lần chạy, thứ tự và độ đầy đủ của ảnh trước khi dựng đối tượng. Một yêu cầu lặp lại đúng nội dung của ảnh vừa xử lý có thể nhận kết quả đã ghi. Với ảnh không đầy đủ, công cụ giữ lại trạng thái đã có và chuyển sang quyết định chưa đủ căn cứ kiểm chứng. Ảnh đầy đủ được lập chỉ mục theo định danh nguồn, sau đó các luật XML được áp dụng cho từng nguồn phù hợp. Giá trị phải có mặt và chuyển được sang kiểu của thuộc tính đích, chẳng hạn giá trị giá phải chuyển được sang Real hữu hạn. Mỗi đối tượng được nhận diện bằng một bộ ba gồm mã lần chạy, định danh nguồn trong JaCaMo và kiểu CSL đích.
 
 Khóa này cho phép hai nguồn cùng kiểu tạo hai đối tượng riêng, đồng thời đưa các giá trị quan sát lại của cùng một nguồn về đúng đối tượng. Một thể hiện vai trò được xác định từ loại vai trò, chủ thể đảm nhiệm và ngữ cảnh tổ chức. Nếu một chủ thể đảm nhiệm vai trò ở hai ngữ cảnh, mỗi lần đảm nhiệm được biểu diễn bằng một thể hiện riêng. Sau khi xác định đối tượng, bộ chiếu dựng quan hệ giữa chúng. Quan hệ phạm vi nối thực thể hoặc ngữ cảnh con với ngữ cảnh sở hữu dựa trên khai báo CSL và thông tin không gian làm việc hoặc ngữ cảnh cha. Từ dữ liệu quan sát, bộ chiếu nối tác tử với hiện vật đang được quan sát. Thông tin về thành viên xác định liên kết giữa chủ thể và nhóm tương ứng. Khi một chủ thể đảm nhiệm vai trò, bộ chiếu tạo thể hiện vai trò rồi nối thể hiện đó với chủ thể và ngữ cảnh tổ chức. Các quy tắc này được dùng chung cho những mô hình có đủ dữ liệu nguồn tương ứng. Nếu một liên kết nghiệp vụ khác cần có trong trạng thái đích, cần thu được dữ liệu nguồn và bổ sung quy tắc dựng liên kết tương ứng. Nếu một đầu liên kết bắt buộc bị thiếu hoặc có nhiều đối tượng phù hợp, phép chiếu báo lỗi.
 
@@ -1156,29 +1133,17 @@ Hình~\ref{fig:2-6} tách các liên kết của cùng một trạng thái thàn
 
 Trong Hình~\ref{fig:2-7}, mục \texttt{Players} ghi \texttt{bob} (1) đảm nhiệm vai trò \texttt{auctioneer} (2) ở nhóm \texttt{agrp} (3). Trên sơ đồ Hình~\ref{fig:2-8}, tác tử \texttt{bob} được biểu diễn bằng đối tượng CSL kiểu \texttt{auction\_capabilities}. Thể hiện vai trò \texttt{auctioneer} có khung bo tròn và hai đường nối tới đối tượng \texttt{bob} và ngữ cảnh \texttt{agrp}. Các ký hiệu (1), (2) và (3) nối cùng ba thành phần giữa ảnh nguồn và ảnh đích.
 
-\section{Kiểm chứng ràng buộc và đánh giá mục tiêu, nhiệm vụ}\label{sec:2-7}
+\subsection{Đồng bộ mục tiêu}\label{sec:sync-goals}
 
-Sau khi chiếu dữ liệu, USE dùng trạng thái mới để kiểm tra bất biến và dùng cặp trạng thái trước và sau lần cập nhật, cùng lịch sử của từng ngữ cảnh, để đánh giá mục tiêu và nhiệm vụ. Kết quả của các phép đánh giá được chuyển sang bước tổng hợp quyết định tại điểm kiểm tra (Mục~\ref{sec:2-7-4}). Các tiểu mục dưới đây lần lượt trình bày phép đánh giá OCL, cách ghi nhận tiến độ nhiệm vụ, cách đánh giá mục tiêu và quy tắc tổng hợp phản hồi.
+Khi một đối tượng ngữ cảnh mới xuất hiện, USE tạo một phiên theo dõi mục tiêu cho đối tượng đó. Chẳng hạn, khi phiên đấu giá \texttt{a1} được tạo, các điều kiện của phiên được đánh giá với \texttt{self} là \texttt{a1}. Sau mỗi lần cập nhật CSL, bộ kiểm chứng dùng trạng thái trước và sau cập nhật cho từng phiên đang hoạt động. Nhờ vậy, một lượt trả giá trong phiên \texttt{a1} chỉ cập nhật lịch sử của phiên đó. Khi một đối tượng bị xóa khỏi trạng thái CSL, bộ kiểm chứng đóng phiên theo dõi tương ứng.
 
-\subsection{Đánh giá OCL trên trạng thái CSL}\label{sec:2-7-1}
+\section{Kiểm chứng (Đánh giá)}\label{sec:2-7}
 
-Trạng thái vừa dựng cung cấp dữ liệu để kiểm tra bất biến và các điều kiện gắn với mục tiêu, nhiệm vụ. Với điều kiện cần so sánh hai thời điểm, bộ kiểm chứng phải dùng cả trạng thái ngay trước và sau lần cập nhật; các ký hiệu và thành phần cài đặt dưới đây mô tả cách cố định cặp trạng thái này khi đánh giá OCL.
+Sau khi đồng bộ, USE kiểm tra trạng thái CSL và đánh giá tiến độ mục tiêu, nhiệm vụ trong từng ngữ cảnh. Kết quả tại mốc đang xét quyết định JaCaMo được chạy tiếp hay phải duy trì trạng thái tạm dừng.
 
-Gọi \(\sigma_{k}\) là trạng thái CSL sau khi áp dụng ảnh chụp trạng thái tại điểm kiểm tra k và \(\sigma_{k-1}\) là trạng thái ngay trước lần cập nhật đó. Trong \textit{SnapshotVerifier.update}, công cụ lưu lại trạng thái USE trước khi gọi \textit{applySnapshot}, rồi dùng \textit{StateView.pin} để cố định cặp trạng thái trong khi đánh giá. \textit{NativeOclBackend.compile} kiểm tra và biên dịch trước biểu thức theo kiểu ngữ cảnh của \textit{self}. Khi đánh giá một biểu thức \(\varphi\) trên đối tượng o, \textit{NativeOclBackend.evaluate} truyền cặp trạng thái và gán \textit{self} cho o trong bộ đánh giá OCL của USE~\cite{ref-4}.
+\subsection{Đánh giá trạng thái}\label{sec:2-7-1}
 
-\begin{equation}\label{eq:ocl-evaluation}
-v_{k}(\varphi,o) = {eval}_{OCL}\left( \varphi,\sigma_{k - 1},\sigma_{k},\{ self \mapsto o\} \right).
-\end{equation}
-
-Ký hiệu \(\mathrm{eval}_{\mathrm{OCL}}\) chỉ phép đánh giá biểu thức \(\varphi\) trên cặp trạng thái trước và sau cập nhật. Giá trị \(v_k(\varphi,o)\) là kết quả tại điểm kiểm tra \(k\) khi gán ngữ cảnh \texttt{self} cho đối tượng \(o\).
-
-Các tham chiếu thông thường đọc \(\sigma_{k}\). Trong những điều kiện cho phép dùng \textit{@pre}, ký hiệu này đọc \(\sigma_{k-1}\). Vì vậy, so sánh qua \textit{@pre} chỉ phản ánh cặp trạng thái mà bộ kiểm chứng quan sát được. Với bất biến \(\varphi\) khai báo trên kiểu C, \textit{checkInvariants} áp dụng biểu thức cho từng đối tượng thuộc C hoặc lớp con của C.
-
-\begin{equation}\label{eq:ocl-invariant}
-\sigma_{k} \vDash \varphi\quad \Leftrightarrow \quad\forall o \in {Inst}_{\sigma_{k}}(C):v_{k}(\varphi,o) = true.
-\end{equation}
-
-Tập \(\mathrm{Inst}_{\sigma_k}(C)\) gồm các đối tượng thuộc kiểu \(C\) hoặc lớp con của \(C\) trong trạng thái \(\sigma_k\). Trạng thái đó thỏa bất biến \(\varphi\) khi mọi đối tượng trong tập đều cho kết quả đúng.
+Tại mỗi điểm kiểm tra, USE giữ cố định cặp trạng thái ngay trước và sau cập nhật trong suốt quá trình đánh giá. Biểu thức OCL đọc giá trị hiện tại của đối tượng đang xét. Trong điều kiện cho phép dùng \texttt{@pre}, bộ đánh giá lấy giá trị tương ứng từ trạng thái trước. Một bất biến được thỏa mãn khi biểu thức đúng với mọi đối tượng thuộc lớp ngữ cảnh hoặc lớp con của lớp đó.
 
 Bộ đánh giá trả PASS hoặc FAIL tùy biểu thức đúng hay sai. Ba mã UNDEFINED, ERROR và SKIPPED lần lượt chỉ giá trị không xác định, lỗi đánh giá và phép kiểm tra bị bỏ qua. Với điều kiện mục tiêu hoặc nhiệm vụ nhận FAIL, quy tắc đánh giá tương ứng chỉ dùng kết quả này như một giá trị sai. Khi phép kiểm tra của một ngữ cảnh cho kết quả ngoài PASS và FAIL, \textit{checkGoalTasks} bỏ qua cập nhật lịch sử của ngữ cảnh đó.
 
@@ -1198,19 +1163,9 @@ context Auction inv RunningAuctionIsObserved:
 
 ValidBid kiểm tra giá tốt nhất của đối tượng đang xét. Nếu xác định được giá, bất biến nhận \texttt{PASS} khi giá không âm hoặc \texttt{FAIL} khi giá âm. RunningAuctionIsObserved yêu cầu khi đấu giá đang mở phải có ít nhất một tác tử quan sát hiện vật và đảm nhiệm vai trò auctioneer trong nhóm tương ứng.
 
-\subsection{Đánh giá nhiệm vụ}\label{sec:2-7-2}
+\subsection{Đánh giá mục tiêu}\label{sec:2-7-2}\label{sec:2-7-3}\label{sec:2-7-4}
 
-Một nhiệm vụ có thể thỏa tiền điều kiện tại một mốc nhưng chỉ hoàn thành ở mốc sau. Vì vậy, bộ kiểm chứng JaCaMo ghi nhớ đã quan sát được tiền điều kiện và hậu điều kiện của từng nhiệm vụ, thay vì chỉ dựa vào kết quả tại một thời điểm. Hai cờ dưới đây biểu diễn phần lịch sử cần tích lũy.
-
-Bảng I của \cite{ref-28} xác định giá trị tức thời của nhiệm vụ từ tiền và hậu điều kiện. Phiên bản kiểm chứng JaCaMo dùng TaskMarking.update để tích lũy bằng chứng qua các điểm kiểm tra. Với một nhiệm vụ trong một ngữ cảnh, gọi \(p_{k}\) và \(r_{k}\) là giá trị Boolean của tiền điều kiện và hậu điều kiện tại điểm kiểm tra k. Hai cờ \(Q_{k}\) và \(R_{k}\) ghi nhớ đã thấy tiền điều kiện và đã thấy hậu điều kiện ở hoặc sau mốc thỏa tiền điều kiện. Khởi đầu \(Q_{0}\) = \(R_{0}\) = 0. Khi nhiệm vụ được yêu cầu và cả hai giá trị đều xác định, công cụ cập nhật.
-
-\begin{equation}\label{eq:task-memory}
-Q_{k} = Q_{k - 1} \vee p_{k},\quad\quad R_{k} = R_{k - 1} \vee \left( Q_{k} \land r_{k} \right).
-\end{equation}
-
-Hai cờ \(Q_{k-1}\) và \(R_{k-1}\) ghi nhớ các điều kiện đã quan sát đến mốc trước. Ở mốc \(k\), \(p_k\) và \(r_k\) lần lượt là kết quả tiền điều kiện và hậu điều kiện, còn \(Q_k\) và \(R_k\) là hai cờ đã cập nhật.
-
-Nhiệm vụ ở trạng thái UNKNOWN nếu \(Q_{k}\) = 0, PENDING nếu \(Q_{k}\) = 1 và \(R_{k}\) = 0, và FULFILLED nếu \(R_{k}\) = 1. Việc dùng \(Q_{k}\) ở vế phải cho phép ghi nhận cả hai điều kiện ngay tại một điểm kiểm tra. GoalTaskSession.step lưu cặp cờ riêng cho từng thể hiện nhiệm vụ trong ngữ cảnh của đối tượng.
+Đối với mỗi nhiệm vụ, bộ kiểm chứng dùng hai cờ để ghi nhớ các điều kiện đã quan sát. Cờ thứ nhất ghi nhận tiền điều kiện đã đúng ít nhất một lần. Từ mốc đó, nếu hậu điều kiện đúng ngay tại mốc hiện tại hoặc ở một mốc sau, cờ thứ hai ghi nhận nhiệm vụ đã hoàn thành. Khi chưa thấy tiền điều kiện đúng, nhiệm vụ ở trạng thái \texttt{UNKNOWN}. Nếu chỉ cờ thứ nhất được bật, nhiệm vụ ở trạng thái \texttt{PENDING}. Khi cờ thứ hai được bật, nhiệm vụ chuyển sang \texttt{FULFILLED}.
 
 \begin{samepage}
 
@@ -1226,21 +1181,9 @@ task StopAuction > decide
 
 Trạng thái \textit{running} = false có thể chỉ một phiên chưa mở hoặc một phiên đã đóng. Bộ kiểm chứng ghi nhận \textit{StopAuction} hoàn thành khi đã quan sát phiên mở và sau đó thấy chính phiên ấy đóng. Nếu đã ghi nhận phiên mở và vẫn chờ bằng chứng phiên đóng, nhiệm vụ ở trạng thái \texttt{PENDING}.
 
-\subsection{Đánh giá mục tiêu}\label{sec:2-7-3}
+Với mục tiêu lá, bộ kiểm chứng đọc kết quả điều kiện OCL theo kiểu thời gian của mục tiêu. Mục tiêu \texttt{Achieve} được ghi nhận ngay lần đầu điều kiện đúng. Với \texttt{Maintain}, điều kiện phải đúng từ đầu và một lần sai đủ để ghi nhận vi phạm. Với \texttt{Sustain}, mục tiêu có thể chờ đến lần đầu đạt, nhưng nếu điều kiện sai sau mốc đó thì mục tiêu bị vi phạm. Kiểu \texttt{None} dùng kết quả tại mốc đang xét~\cite{ref-28}.
 
-Sau khi theo dõi các nhiệm vụ, cần xác định mục tiêu nào đã đạt và mục tiêu nào phải tiếp tục được duy trì. Bộ kiểm chứng phân biệt mục tiêu có điều kiện OCL trực tiếp với mục tiêu được suy ra từ quan hệ phân rã hoặc phụ thuộc. Nhóm thứ nhất dùng kết quả điều kiện cùng lịch sử theo loại mục tiêu, còn nhóm thứ hai tổng hợp kết quả từ những phần tử liên quan.
-
-Đối với mục tiêu có điều kiện OCL trực tiếp, GoalMarking.update dùng bộ ba (\(A_{k}\), \(P_{k}\), \(S_{k}\)). \(A_{k}\) cho biết mục tiêu đang hoạt động, \(P_{k}\) ghi nhận giá trị điều kiện theo loại mục tiêu và \(S_{k}\) ghi nhận điều kiện có giữ được sau khi đã đúng hay không. Gọi \(b_{k}\) là kết quả OCL đã xác định. Với Achieve, \(P_{k}\) = \(P_{k-1}\) \(\lor\) \(b_{k}\). Với Maintain, Sustain và None, \(P_{k}\) = \(b_{k}\). Cờ ổn định được tính theo quy tắc~\cite{ref-28}.
-
-\begin{equation}\label{eq:goal-stability}
-S_{k} = S_{k - 1} \land \left( \neg P_{k - 1} \vee P_{k} \right).
-\end{equation}
-
-Cờ \(S_k\) chỉ còn đúng nếu lịch sử đến mốc trước vẫn ổn định (\(S_{k-1}\)) và giá trị \(P\) không chuyển từ đúng ở mốc trước sang sai ở mốc hiện tại.
-
-Khi bắt đầu đánh giá, lấy \(S_{k-1}\) = 1 và lấy \(P_{k-1}\) = 1 riêng cho Maintain, bằng 0 cho các loại khác. Achieve giữ kết quả đạt sau lần quan sát đúng đầu tiên. None theo giá trị tại mốc hiện tại. Maintain chỉ đạt khi \(P_{k}\) và \(S_{k}\) đều đúng, nên điều kiện sai ở lần đầu đã cho kết quả vi phạm. Sustain cho phép trạng thái chờ trước lần đúng đầu tiên nhưng báo vi phạm nếu mất điều kiện sau đó. Mục tiêu chưa hoạt động mang trạng thái UNKNOWN. Trong đường kiểm chứng này, SnapshotVerifier.goalTaskInputs cung cấp cờ hoạt động cho những mục tiêu có điều kiện trực tiếp ở ngữ cảnh đang xét.
-
-Với các phần tử suy ra từ quan hệ trong mô hình, \textit{GoalTaskSession.step} dựng kết quả tổng hợp từ lịch sử đã cập nhật. Công cụ gọi \textit{IStarMarking.closePending} và \textit{assignGoalTask} cho các phân rã, gọi \textit{GoalModelInstanceTranslator.propagateDependencies} cho các phụ thuộc, rồi tính lại kết quả phân rã. Kết quả AND là vi phạm nếu có một nhánh vi phạm và chỉ đạt khi mọi nhánh đều đạt. Với OR, chỉ cần một nhánh đạt. Khi chưa có nhánh đạt, một nhánh đang chờ cho kết quả chờ. Nếu chỉ có nhánh vi phạm hoặc chưa xác định và có ít nhất một nhánh vi phạm, mã hiện tại trả VIOLATED. Bảng I của \cite{ref-28} có quy tắc truyền cả kết quả đạt và vi phạm qua quan hệ phụ thuộc. Trong mã hiện tại, hàm lan truyền phụ thuộc chỉ truyền FULFILLED từ phần tử được trông cậy sang phần tử phụ thuộc.
+Với các phần tử suy ra từ quan hệ trong mô hình, \textit{GoalTaskSession.step} dựng kết quả tổng hợp từ lịch sử đã cập nhật. Công cụ gọi \textit{IStarMarking.closePending} và \textit{assignGoalTask} cho các phân rã, gọi \textit{GoalModelInstanceTranslator.propagateDependencies} cho các phụ thuộc, rồi tính lại kết quả phân rã. Kết quả AND là vi phạm nếu có một nhánh vi phạm và chỉ đạt khi mọi nhánh đều đạt. Với OR, chỉ cần một nhánh đạt. Khi chưa có nhánh đạt, một nhánh đang chờ cho kết quả chờ. Nếu chỉ có nhánh vi phạm hoặc chưa xác định và có ít nhất một nhánh vi phạm, mã hiện tại trả VIOLATED. Với quan hệ phụ thuộc, công cụ truyền kết quả \texttt{FULFILLED} từ phần tử được trông cậy sang phần tử phụ thuộc.
 
 \begin{samepage}
 
@@ -1256,35 +1199,12 @@ goal BidNeverIncreases : Maintain condition {[
 
 Nếu đối tượng đã tồn tại, giá tốt nhất hiện tại phải nhỏ hơn hoặc bằng giá tại mốc trước. Khi USE quan sát thấy giá tăng, kiểu Maintain ghi nhận mục tiêu bị vi phạm. Tại mốc đó, điều kiện OCL nhận \texttt{FAIL} và mục tiêu được đánh dấu \texttt{VIOLATED}.
 
-\subsection{Tổng hợp quyết định điểm kiểm tra}\label{sec:2-7-4}
-
-Các phép đánh giá ở trên cung cấp nhiều loại kết quả, từ bất biến đúng hoặc sai đến mục tiêu đã đạt, đang chờ hoặc vi phạm. Bước tổng hợp dùng những kết quả đó để xác định liệu JaCaMo có được tiếp tục tại mốc đang chờ, đồng thời phân biệt vi phạm đã xác định với trường hợp chưa đủ căn cứ kiểm chứng.
-
-Gọi \(I_{k}\) là tập các lần đánh giá bất biến CSL tại điểm kiểm tra thứ k, \(C_{k}\) là tập kết quả kiểm tra bất biến và điều kiện iStar. Ký hiệu \(E_{k}\) chỉ tập kết quả mục tiêu và nhiệm vụ được tạo tại mốc đó. Từ các tập này, \textit{SnapshotVerifier.update} xác định \(F_{k}\) để ghi nhận vi phạm đã xác định và \(U_{k}\) để ghi nhận phép kiểm tra chưa cho kết quả đúng hoặc sai.
-
-\begin{equation}\label{eq:failure-flag}
-F_{k} = \left( \exists i \in I_{k}:verdict(i) = FAIL \right) \vee \left( \exists e \in E_{k}:status(e) = VIOLATED \right).
-\end{equation}
-
-Cờ \(F_k\) bật khi có lần đánh giá bất biến \(i\) trong \(I_k\) trả \texttt{FAIL} hoặc có kết quả mục tiêu, nhiệm vụ \(e\) trong \(E_k\) mang trạng thái \texttt{VIOLATED}.
-
-\begin{equation}\label{eq:unverified-flag}
-U_{k} = \exists c \in C_{k}:verdict(c) \notin \{ PASS,FAIL\}.
-\end{equation}
-
-Cờ \(U_k\) bật khi tồn tại một phép kiểm tra \(c\) trong \(C_k\) có kết quả ngoài \texttt{PASS} và \texttt{FAIL}.
-
-\begin{equation}\label{eq:checkpoint-decision}
-D_{k} = \left\{ \begin{matrix}
-HOLD\_ FAILURE, & F_{k} \\
-HOLD\_ UNVERIFIED, & \neg F_{k} \land U_{k} \\
-APPROVE, & \neg F_{k} \land \neg U_{k}.
-\end{matrix} \right.\
-\end{equation}
-
-Quyết định \(D_k\) ưu tiên vi phạm đã xác định qua \(F_k\), sau đó xét trường hợp chưa đủ căn cứ qua \(U_k\). Khi cả hai cờ đều tắt, kết quả là \texttt{APPROVE}.
-
-Công thức trên áp dụng khi ảnh chụp đầy đủ và đi qua đường đánh giá. Khi ảnh chụp được đánh dấu thiếu, \textit{SnapshotVerifier.update} trả HOLD\_UNVERIFIED trước bước chiếu. Nếu quá trình xử lý ảnh chụp phát sinh ngoại lệ, \textit{VerificationSession.handleCheckpoint} tạo phản hồi HOLD\_UNVERIFIED thay cho kết quả đánh giá. Trong đường đánh giá thông thường, một vi phạm đã xác định được ưu tiên hơn kết quả chưa xác định ở phép kiểm tra khác. Một tiền hoặc hậu điều kiện cho kết quả FAIL có thể chỉ phản ánh tiến độ chưa đạt. Trạng thái PENDING của nhiệm vụ hay kết quả FAILED của kế hoạch ở siêu dữ liệu nguồn cũng không tự chúng được tính là vi phạm.
+Tại điểm kiểm tra, bộ kiểm chứng tổng hợp kết quả theo thứ tự ưu tiên sau.
+\begin{itemize}
+\item Nếu có bất biến OCL sai (\texttt{FAIL}) hoặc có mục tiêu, nhiệm vụ bị vi phạm (\texttt{VIOLATED}), USE trả \texttt{HOLD\_FAILURE}.
+\item Nếu chưa ghi nhận vi phạm nhưng có phép kiểm tra chưa xác định được kết quả, USE trả \texttt{HOLD\_UNVERIFIED}. Ảnh chụp thiếu dữ liệu được giữ dừng ngay trước bước chiếu. Lỗi xử lý ảnh cũng dẫn đến phản hồi này.
+\item Nếu đủ căn cứ và không có vi phạm, USE trả \texttt{APPROVE}. Một nhiệm vụ đang chờ (\texttt{PENDING}) vẫn cho phép JaCaMo chạy tiếp.
+\end{itemize}
 
 Khi nhận quyết định từ USE, \textit{StateProducer} xác thực phản hồi và dùng \textit{CheckpointProtocol.approved} để đối chiếu phiên, token, mã băm yêu cầu, phạm vi tạm dừng và kết quả. \textit{JaCaMoCheckpoints.drain} chỉ mở lại cổng tiếp nhận sau khi tất cả yêu cầu trong đợt giữ được phê duyệt và hàng đợi đã hết. Nếu có HOLD, hết thời gian chờ hoặc lỗi truyền, phía nguồn không mở cổng. Với mốc INITIAL, thiếu phê duyệt ngăn bước khởi chạy tác tử. Quyết định APPROVE vì vậy có hiệu lực đối với điểm kiểm tra đã được kiểm tra trong phạm vi quan sát.
 
@@ -1299,7 +1219,7 @@ Hình~\ref{fig:2-9} cho thấy điểm kiểm tra khởi tạo và các mốc k�
 
 \section{Tổng kết chương}\label{sec:2-8}
 
-Trước khi JaCaMo chạy, người đặc tả chuyển yêu cầu nghiệp vụ thành mô hình CSL và iStar mở rộng. USE nạp các đặc tả và cấu hình ánh xạ để khởi tạo bộ kiểm chứng cho hệ thống đang xét. Trong khi chạy, bộ chiếu đưa dữ liệu JaCaMo vào cấu trúc đó và bảo toàn định danh để mỗi đối tượng có lịch sử riêng. USE kiểm tra bất biến, đánh giá mục tiêu và nhiệm vụ rồi gửi quyết định về đúng điểm kiểm tra đang chờ. Nếu JaCaMo phải tiếp tục tạm dừng, quyết định phân biệt vi phạm đã xác định với trường hợp chưa đủ dữ liệu. Phạm vi kết luận phụ thuộc vào ranh giới quan sát và điều kiện đã đặc tả. Chương~\ref{sec:3} đánh giá các cơ chế này qua ca nghiên cứu Auction.
+JCM2USE dùng CSL để mô tả trạng thái và dùng iStar để đặc tả mục tiêu, nhiệm vụ. Tại mỗi điểm kiểm tra, USE đồng bộ dữ liệu JaCaMo với các đối tượng CSL và phiên theo dõi mục tiêu tương ứng. Công cụ kiểm tra bất biến, cập nhật tiến độ theo lịch sử rồi phản hồi cho JaCaMo, phân biệt trường hợp đã xác định vi phạm với trường hợp chưa đủ dữ liệu. Chương~\ref{sec:3} đánh giá quy trình này qua ca nghiên cứu Auction.
 
 \chapter{THỰC NGHIỆM}\label{sec:3}
 
