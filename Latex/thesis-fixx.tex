@@ -292,11 +292,11 @@ Trước những thách thức này, nhiều phương pháp đã được nghiê
 
 Để giải quyết bài toán đặc tả và kiểm chứng hệ thống đa tác tử khi thực thi, khóa luận đề xuất phương pháp JCM2USE. Ý tưởng cốt lõi của phương pháp là chuyển đổi dữ liệu hoạt động của hệ thống đa tác tử sang một dạng biểu diễn mô hình thống nhất, kết hợp mô hình trạng thái với mô hình mục tiêu~\cite{ref-28}, rồi sử dụng công cụ USE để kiểm chứng trực tiếp trong lúc hệ thống đang vận hành. Cụ thể, tại các điểm kiểm tra trong quá trình chạy, trạng thái thực tế của hệ thống được thu thập và ánh xạ sang mô hình trong USE nhằm kiểm tra đồng thời tính hợp lệ của trạng thái và tiến độ hoàn thành mục tiêu, nhiệm vụ theo lịch sử của từng tiến trình. Dựa trên kết quả đánh giá, cơ chế kiểm chứng phản hồi quyết định cho phép hệ thống tiếp tục hay tạm dừng, đồng thời phân biệt rõ trường hợp phát hiện vi phạm với trường hợp chưa đủ dữ liệu để kết luận. Phương pháp đã được cài đặt, thực nghiệm trên công cụ USE và đánh giá qua 4 kịch bản kiểm thử, bao gồm kịch bản vận hành chuẩn với nhiều tiến trình chạy xen kẽ, kịch bản đánh giá lại vết thực thi đã lưu, cùng các kịch bản biến thể nhằm kiểm tra khả năng phát hiện vi phạm mục tiêu và xử lý tình huống thiếu dữ liệu.
 
-Những đóng góp chính của khóa luận bao gồm:
+Các đóng góp của khóa luận gồm hai phần.
 
 \begin{enumerate}
-\item Đề xuất cơ chế kiểm chứng khi thực thi cho hệ thống đa tác tử, cho phép chuyển đổi trạng thái hoạt động sang dạng biểu diễn mô hình trên công cụ USE để kiểm tra đồng thời tính hợp lệ của trạng thái, theo dõi tiến độ đạt mục tiêu và đưa ra quyết định kiểm chứng tại từng điểm kiểm tra.
-\item Xây dựng công cụ hỗ trợ kiểm chứng trên nền USE và thực hiện đánh giá thực nghiệm qua 4 kịch bản kiểm thử nhằm khẳng định tính khả thi của phương pháp trong việc theo dõi độc lập các tiến trình xen kẽ, phân biệt vi phạm với thiếu dữ liệu và bảo đảm tính nhất quán của kết quả.
+\item Đề xuất cách kiểm tra ràng buộc và theo dõi tiến độ mục tiêu của hệ thống JaCaMo tại các điểm kiểm tra.
+\item Cài đặt phương pháp dưới dạng phần mở rộng của USE và thử nghiệm trên một ca nghiên cứu.
 \end{enumerate}
 
 Khóa luận gồm ba chương và phần Kết luận. Chương~\ref{sec:1} giới thiệu kiến thức nền tảng. Chương~\ref{sec:2} trình bày phương pháp JCM2USE. Chương~\ref{sec:3} mô tả triển khai và đánh giá thực nghiệm. Phần Kết luận tổng kết đóng góp, hạn chế và hướng phát triển.
