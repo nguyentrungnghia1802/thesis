@@ -437,19 +437,13 @@ Cách đọc các phần tử trong bảng dựa trên hướng dẫn iStar 2.0~
 \end{figure}
 \afterfiguretext
 
-Trong siêu mô hình Ecore của Ayala và cộng sự, \texttt{Agent} và \texttt{Role} là hai kiểu chuyên biệt của \texttt{Actor}~\cite{ref-42}. Tham chiếu \texttt{wants} nối tác nhân với các phần tử ý định thuộc lớp \texttt{IntentionalElement}~\cite{ref-42}. Lớp \texttt{Dependency} có ba tham chiếu bắt buộc \texttt{depender}, \texttt{dependee}, \texttt{dependum} và hai tham chiếu tùy chọn \texttt{dependerElmt}, \texttt{dependeeElmt}~\cite{ref-42}.
-
-Trong Hình~\ref{fig:1-12}, hình dạng của phần tử nằm giữa hai đầu phụ thuộc cho biết kết quả cần được cung cấp thuộc kiểu nào~\cite{ref-41}. Chẳng hạn, \texttt{Dependum D} có hình chữ nhật của tài nguyên, còn \texttt{Dependum C} có hình lục giác của nhiệm vụ~\cite{ref-41}. Đường phụ thuộc qua \texttt{Dependum D} nối tới nhiệm vụ \texttt{Task B}, nhưng thứ được trông cậy vẫn là tài nguyên~\cite{ref-41}.
+Trong siêu mô hình Ecore của Ayala và cộng sự, \texttt{Agent} và \texttt{Role} là hai kiểu chuyên biệt của \texttt{Actor}~\cite{ref-42}. Tham chiếu \texttt{wants} nối tác nhân với các phần tử ý định thuộc lớp \texttt{IntentionalElement}~\cite{ref-42}. Lớp \texttt{Dependency} có ba tham chiếu bắt buộc \texttt{depender}, \texttt{dependee}, \texttt{dependum} và hai tham chiếu tùy chọn \texttt{dependerElmt}, \texttt{dependeeElmt}~\cite{ref-42}. Trên sơ đồ ở Hình~\ref{fig:1-12}, hình dạng của phần tử được trông cậy nằm giữa hai đầu phụ thuộc cho biết kết quả cần được cung cấp thuộc kiểu nào~\cite{ref-41}. Chẳng hạn, \texttt{Dependum D} có hình chữ nhật của tài nguyên, còn \texttt{Dependum C} có hình lục giác của nhiệm vụ~\cite{ref-41}. Đường phụ thuộc qua \texttt{Dependum D} nối tới nhiệm vụ \texttt{Task B}, nhưng thứ được trông cậy vẫn là tài nguyên~\cite{ref-41}.
 
 \subsection{Các quan hệ ý định}\label{sec:1-4-2}
 
-Đường nối trên sơ đồ cho biết các bên cần nhau ra sao và các công việc góp phần đạt mục tiêu thế nào. Bảng~\ref{tab:istar-relations} trình bày các ký pháp đường nối của iStar 2.0~\cite{ref-12}.
+Đường nối trên sơ đồ cho biết các bên cần nhau ra sao và các công việc góp phần đạt mục tiêu thế nào. Bảng~\ref{tab:istar-relations} trình bày các ký pháp đường nối của iStar 2.0~\cite{ref-12}. Cột cách đọc trong bảng tuân theo hướng dẫn iStar 2.0~\cite{ref-12}. Ký hiệu tinh chỉnh AND, OR, phụ thuộc và đóng góp dùng chú giải của mô hình mở rộng~\cite{ref-28}, các nét còn lại dùng bộ ký hiệu của piStar~\cite{ref-41}.
 
 Quan hệ chuyên biệt hóa (is-a) nối tác nhân cụ thể hơn với tác nhân tổng quát hơn~\cite{ref-12}. Quan hệ tham gia (participates-in) cho biết một tác nhân tham gia vào tác nhân khác, chẳng hạn khi một tác tử đảm nhiệm một vai trò~\cite{ref-12}. Quan hệ phụ thuộc (Dependency) cho biết bên phụ thuộc (depender) cần bên được trông cậy (dependee) cung cấp kết quả nào, được ghi bằng phần tử được trông cậy (dependum)~\cite{ref-12}. Hai đầu của quan hệ cũng có thể gắn với các phần tử ý định cụ thể qua \texttt{dependerElmt} và \texttt{dependeeElmt}~\cite{ref-42}.
-
-Quan hệ tinh chỉnh (Refinement) nối mục tiêu hoặc nhiệm vụ cha với các phần tử con trong cùng phạm vi tác nhân~\cite{ref-12}. Vạch ngang ở đầu cha biểu thị tinh chỉnh AND, còn mũi tên hướng về cha biểu thị tinh chỉnh OR~\cite{ref-12}. Hai quy tắc được biểu diễn bằng công thức sau~\cite{ref-12}.
-
-Cách đọc các quan hệ tuân theo hướng dẫn iStar 2.0~\cite{ref-12}. Ký hiệu tinh chỉnh AND, OR, phụ thuộc và đóng góp dùng chú giải của mô hình mở rộng~\cite{ref-28}, các nét còn lại dùng bộ ký hiệu của piStar~\cite{ref-41}.
 
 \begin{thesistablefloat}
 \centering
@@ -474,6 +468,8 @@ Cách đọc các quan hệ tuân theo hướng dẫn iStar 2.0~\cite{ref-12}. K
 \bottomrule
 \end{tabular}
 \end{thesistablefloat}
+
+Quan hệ tinh chỉnh (Refinement) nối mục tiêu hoặc nhiệm vụ cha với các phần tử con trong cùng phạm vi tác nhân~\cite{ref-12}. Vạch ngang ở đầu cha biểu thị tinh chỉnh AND, còn mũi tên hướng về cha biểu thị tinh chỉnh OR~\cite{ref-12}. Hai quy tắc được biểu diễn bằng công thức sau~\cite{ref-12}.
 
 \begin{equation}\label{eq:istar-refinement-and}
 \text{AND:}\quad s(p) \Leftrightarrow \bigwedge_{c\in C(p)} s(c)
@@ -528,7 +524,7 @@ Mô hình việc làm ở Hình~\ref{fig:1-14} gồm ba lớp \texttt{Person}, \
 
 Biểu đồ lớp cho biết đối tượng có những thuộc tính và liên kết nào, nhưng nhiều quy tắc nghiệp vụ cần được viết rõ hơn bằng điều kiện. OCL, ngôn ngữ ràng buộc đối tượng (Object Constraint Language), cung cấp các biểu thức để kiểm tra điều kiện và truy vấn trên mô hình UML~\cite{ref-15}. Theo đặc tả OCL, \texttt{context} xác định lớp hoặc thao tác được xét, \texttt{self} chỉ đối tượng ngữ cảnh, còn \texttt{forAll} và \texttt{exists} hỗ trợ kiểm tra tập đối tượng; phép đánh giá chỉ đọc dữ liệu và không thay đổi trạng thái.
 
-Bất biến (invariant) là điều kiện phải đúng với mọi đối tượng thuộc lớp ngữ cảnh trong mỗi trạng thái hợp lệ~\cite{ref-15}. Ví dụ, có thể dùng bất biến để kiểm tra rằng một giá trị thuộc tính là duy nhất trong một phạm vi xác định~\cite{ref-15}.
+Bất biến (invariant) là điều kiện phải đúng với mọi đối tượng thuộc lớp ngữ cảnh trong mỗi trạng thái hợp lệ~\cite{ref-15}. Ví dụ, có thể dùng bất biến để kiểm tra rằng một giá trị thuộc tính là duy nhất trong một phạm vi xác định~\cite{ref-15}. Đoạn mã~\ref{code:unique-names} dưới đây minh họa bất biến \texttt{personNamesAreUnique} trong mô hình việc làm~\cite{ref-16}. Với mỗi cặp \texttt{p1} và \texttt{p2}, nếu tên trùng nhau thì hai biến phải chỉ đến cùng đối tượng, nghĩa là hai người khác nhau không thể có cùng tên~\cite{ref-16}.
 
 \par\noindent\begin{minipage}{\linewidth}
 \thesiscodetitle{code:unique-names}{Bất biến \textit{personNamesAreUnique}~\cite{ref-16}.}
@@ -538,8 +534,6 @@ context p1:Person inv personNamesAreUnique:
     Person.allInstances->forAll(p2|p1.name=p2.name implies p1=p2)
 \end{thesiscode}
 \end{minipage}\par
-
-Đoạn mã~\ref{code:unique-names} minh họa bất biến \texttt{personNamesAreUnique} trong mô hình việc làm~\cite{ref-16}. Với mỗi cặp \texttt{p1} và \texttt{p2}, nếu tên trùng nhau thì hai biến phải chỉ đến cùng đối tượng, nghĩa là hai người khác nhau không thể có cùng tên~\cite{ref-16}.
 
 Tiền điều kiện (precondition) và hậu điều kiện (postcondition) mô tả hợp đồng của một thao tác~\cite{ref-15}. Tiền điều kiện là điều bên gọi phải bảo đảm trước khi gọi thao tác, dựa trên đối tượng nhận và các tham số~\cite{ref-15}. Hậu điều kiện là điều thao tác phải bảo đảm khi một lời gọi hợp lệ kết thúc~\cite{ref-15}. Trong hậu điều kiện, \texttt{@pre} đọc giá trị trước thao tác và \texttt{result} tham chiếu đến giá trị trả về nếu có~\cite{ref-15}.
 
@@ -555,9 +549,7 @@ post isMarried: civstat=#married
 
 Đoạn mã~\ref{code:marry-contract} minh họa hợp đồng của thao tác \texttt{marry}~\cite{ref-4}. Tiền điều kiện \texttt{isUnmarried} kiểm tra người được xét chưa kết hôn trước thao tác; hậu điều kiện \texttt{isMarried} yêu cầu tình trạng sau thao tác là \texttt{married}~\cite{ref-4}. Đặc tả đầy đủ cũng đặt điều kiện cho người phối ngẫu~\cite{ref-4}.
 
-OCL còn có các mệnh đề mô tả cách tính giá trị~\cite{ref-15}. Mệnh đề \texttt{init} quy định giá trị ban đầu, còn \texttt{derive} xác định cách suy ra giá trị từ trạng thái hiện tại~\cite{ref-15}. Mệnh đề \texttt{body} xác định kết quả của thao tác truy vấn và \texttt{def} khai báo thuộc tính hoặc thao tác phụ trợ để dùng lại~\cite{ref-15}. Những biểu thức này trả về giá trị theo kiểu đã khai báo, trong khi \texttt{inv}, \texttt{pre} và \texttt{post} yêu cầu biểu thức đúng hoặc sai~\cite{ref-15}.
-
-Một bất biến được thỏa khi biểu thức cho kết quả \texttt{true}; kết quả \texttt{false} xác nhận điều kiện sai~\cite{ref-15}. Giá trị \texttt{null} biểu thị không có giá trị, còn \texttt{invalid} biểu thị lỗi đánh giá, chẳng hạn một phép tính không xác định~\cite{ref-15}.
+OCL còn có các mệnh đề mô tả cách tính giá trị~\cite{ref-15}. Mệnh đề \texttt{init} quy định giá trị ban đầu, còn \texttt{derive} xác định cách suy ra giá trị từ trạng thái hiện tại~\cite{ref-15}. Mệnh đề \texttt{body} xác định kết quả của thao tác truy vấn và \texttt{def} khai báo thuộc tính hoặc thao tác phụ trợ để dùng lại~\cite{ref-15}. Những biểu thức này trả về giá trị theo kiểu đã khai báo, trong khi \texttt{inv}, \texttt{pre} và \texttt{post} yêu cầu biểu thức đúng hoặc sai~\cite{ref-15}. Một bất biến được thỏa khi biểu thức cho kết quả \texttt{true}, còn kết quả \texttt{false} xác nhận điều kiện sai~\cite{ref-15}. Giá trị \texttt{null} biểu thị không có giá trị, còn \texttt{invalid} biểu thị lỗi đánh giá, chẳng hạn một phép tính không xác định~\cite{ref-15}.
 
 \subsection{Môi trường USE và khả năng mở rộng}\label{sec:1-5-3}
 
@@ -604,13 +596,9 @@ Trong kiến trúc ba chiều vừa giới thiệu, cần biết tác tử chọ
 
 Jason là trình thông dịch cho một phiên bản mở rộng của AgentSpeak~\cite{ref-8}. Theo kiến trúc niềm tin, mong muốn và ý định (Belief--Desire--Intention, BDI), tác tử dùng cơ sở niềm tin (belief base) để lưu các niềm tin (belief), chẳng hạn thông tin tự cảm nhận hoặc do tác tử khác cung cấp~\cite{ref-9}. Khi cần đạt một mục tiêu, tác tử dùng ký hiệu \texttt{!} để yêu cầu tìm một kế hoạch thực hiện~\cite{ref-37}. Khi cần tra cứu thông tin trong cơ sở niềm tin, tác tử dùng mục tiêu truy vấn (test goal) với ký hiệu \texttt{?}~\cite{ref-37}.
 
-Một kế hoạch (plan) gồm sự kiện kích hoạt, điều kiện áp dụng và phần việc cần thực hiện~\cite{ref-37}. Khi một sự kiện xảy ra, Jason tìm kế hoạch có phần kích hoạt phù hợp rồi kiểm tra điều kiện áp dụng dựa trên các niềm tin hiện có~\cite{ref-37}. Phần việc có thể gồm hành động, mục tiêu con hoặc cập nhật niềm tin~\cite{ref-37}. Việc thêm hoặc xóa niềm tin cũng có thể tạo sự kiện mới~\cite{ref-37}.
+Một kế hoạch (plan) gồm sự kiện kích hoạt, điều kiện áp dụng và phần việc cần thực hiện~\cite{ref-37}. Khi một sự kiện xảy ra, Jason tìm kế hoạch có phần kích hoạt phù hợp rồi kiểm tra điều kiện áp dụng dựa trên các niềm tin hiện có~\cite{ref-37}. Phần việc có thể gồm hành động, mục tiêu con hoặc cập nhật niềm tin~\cite{ref-37}. Việc thêm hoặc xóa niềm tin cũng có thể tạo sự kiện mới~\cite{ref-37}. Ý định (intention) biểu diễn hướng hành động mà tác tử đã chọn và có thể hình dung như một chồng các kế hoạch đang thực hiện~\cite{ref-37}. Nếu kế hoạch đang chạy tạo một mục tiêu con, kế hoạch giải quyết mục tiêu đó được đặt lên trên cùng; khi hoàn tất, tác tử trở lại kế hoạch bên dưới~\cite{ref-37}. Sự kiện từ bên ngoài, chẳng hạn một thay đổi mà tác tử vừa cảm nhận, có thể tạo một ý định mới~\cite{ref-37}.
 
-Ý định (intention) biểu diễn hướng hành động mà tác tử đã chọn và có thể hình dung như một chồng các kế hoạch đang thực hiện~\cite{ref-37}. Nếu kế hoạch đang chạy tạo một mục tiêu con, kế hoạch giải quyết mục tiêu đó được đặt lên trên cùng; khi hoàn tất, tác tử trở lại kế hoạch bên dưới~\cite{ref-37}. Sự kiện từ bên ngoài, chẳng hạn một thay đổi mà tác tử vừa cảm nhận, có thể tạo một ý định mới~\cite{ref-37}.
-
-Hình~\ref{fig:1-6} minh họa chu trình diễn giải của AgentSpeak(L)~\cite{ref-37}. Cảm nhận từ môi trường có thể làm thay đổi niềm tin và tạo sự kiện~\cite{ref-37}. Bộ thông dịch chọn một sự kiện (\(S_e\)), tìm các kế hoạch phù hợp rồi chọn một kế hoạch có thể áp dụng (\(S_o\))~\cite{ref-37}. Sau khi tạo hoặc cập nhật ý định, bộ thông dịch chọn ý định (\(S_i\)) để thực hiện bước tiếp theo~\cite{ref-37}.
-
-Chu trình này phân biệt bước nhận ra sự kiện vừa xuất hiện với bước chọn hành động mà tác tử sẽ thực hiện để xử lý sự kiện đó. Trong số các kế hoạch phù hợp với sự kiện, một kế hoạch chỉ được chọn để thực hiện nếu các điều kiện đặt ra trong kế hoạch phù hợp với thông tin mà tác tử đang có tại thời điểm lựa chọn~\cite{ref-37}.
+Hình~\ref{fig:1-6} minh họa chu trình diễn giải của AgentSpeak(L)~\cite{ref-37}. Cảm nhận từ môi trường có thể làm thay đổi niềm tin và tạo sự kiện~\cite{ref-37}. Bộ thông dịch chọn một sự kiện (\(S_e\)), tìm các kế hoạch phù hợp rồi kiểm tra điều kiện dựa trên các niềm tin hiện có để chọn một kế hoạch có thể áp dụng (\(S_o\))~\cite{ref-37}. Sau khi tạo hoặc cập nhật ý định, bộ thông dịch chọn ý định (\(S_i\)) để thực hiện bước tiếp theo~\cite{ref-37}. Chu trình này phân biệt bước nhận ra sự kiện vừa xuất hiện với bước chọn hành động mà tác tử sẽ thực hiện để xử lý sự kiện đó~\cite{ref-37}.
 
 \begin{figure}
 \centering
