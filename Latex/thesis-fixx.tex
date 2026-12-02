@@ -69,8 +69,8 @@
 \renewcommand{\floatpagefraction}{.72}
 \setlength{\textfloatsep}{15pt plus 2pt minus 3pt}
 \setlength{\intextsep}{10pt plus 1pt minus 2pt}
-% Align a caption followed by prose with the normal body-text baseline spacing.
-\newcommand{\afterfiguretext}{\vspace{-21.5pt}}
+% Match the spacing after a figure caption to the normal paragraph spacing.
+\newcommand{\afterfiguretext}{\vspace{\glueexpr\parskip-21.5pt\relax}}
 \captionsetup{font=normalsize,labelfont={bf,small},labelsep=space,justification=centering}
 \captionsetup[table]{position=top,skip=6pt}
 % Tighten the space around numbered tables without changing figure spacing.
