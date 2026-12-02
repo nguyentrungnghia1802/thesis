@@ -367,6 +367,8 @@ Hình~\ref{fig:1-3} minh họa cách UML mô tả liên kết trong siêu mô h�
 
 Ngữ nghĩa tĩnh quy định những điều kiện có thể kiểm tra ngay trên đặc tả, như sự hợp lệ của tên tham chiếu hoặc kiểu của biểu thức~\cite{ref-15}. Ngữ nghĩa động giải thích các khai báo được hiểu như thế nào trên trạng thái hoặc qua những lần chuyển trạng thái. Với Association trong UML, yêu cầu về số đầu thuộc cấu trúc của mô hình. Khi xét một trạng thái cụ thể, liên kết được biểu diễn bằng một bộ các thể hiện phù hợp với kiểu của từng đầu~\cite{ref-14}. Trên trạng thái đó, OCL cho phép đánh giá thêm những bất biến do người đặc tả khai báo~\cite{ref-15}.
 
+Có thể thấy sự khác biệt này trong một mô hình có liên kết giữa sinh viên và học phần. Mô hình lớp quy định kiểu đối tượng ở từng đầu liên kết, còn trạng thái tại một thời điểm cho biết sinh viên nào đang đăng ký học phần nào. Khi một lượt đăng ký thay đổi, công cụ có thể dùng cùng một bất biến OCL để kiểm tra lại dữ liệu vừa cập nhật.
+
 \begin{figure}
 \centering
 \includegraphics[width=5.9843in,height=.75\textheight]{figures/fig-1-3.png}
@@ -380,6 +382,8 @@ Khi đã có ngữ pháp, cần một công cụ tự động đọc văn bản 
 Trong ngữ pháp Ex ở Hình~\ref{fig:1-4}, quy tắc \texttt{ID} nhận diện định danh và \texttt{WS} bỏ qua khoảng trắng~\cite{ref-30}. Với đầu vào \texttt{a=b+c;}, bộ phân tích từ vựng nhận ra các định danh \texttt{a}, \texttt{b}, \texttt{c}~\cite{ref-30}. Bộ phân tích cú pháp dựa vào \texttt{stat} để nhận diện phép gán, rồi dùng \texttt{expr} để đọc hai vế~\cite{ref-30}.
 
 Khi duyệt cây phân tích, chương trình có thể dùng bộ lắng nghe (listener) để nhận thông báo khi đi vào và ra khỏi mỗi nút~\cite{ref-31}. Bộ duyệt (visitor) phù hợp khi cần chủ động chọn nút con cần đọc hoặc lấy kết quả từ nút đó~\cite{ref-31}. Từ cây, chương trình có thể xây dựng mô hình và kiểm tra ngữ nghĩa, chẳng hạn một tên đã được khai báo hay kiểu toán hạng có phù hợp với phép cộng hay không~\cite{ref-27}.
+
+Với phép gán trong ví dụ, cây phân tích phân biệt tên nhận giá trị ở vế trái với biểu thức cần tính ở vế phải. Cây cũng cho biết những tên nào xuất hiện trong biểu thức, nhưng việc xác định mỗi tên trỏ tới khai báo nào thuộc về bước kiểm tra ngữ nghĩa. Nhờ phân biệt hai bước này, người xây dựng DSL có thể báo một lỗi thiếu khai báo tại đúng tên gây ra lỗi.
 
 \begin{figure}
 \centering
@@ -395,7 +399,7 @@ Khi nhiều bên tham gia một hệ thống, cần biết mỗi bên muốn đ�
 
 Để đọc mô hình iStar, cần phân biệt các bên tham gia và những phần tử diễn tả ý định trong phạm vi của mỗi bên. Theo hướng dẫn iStar 2.0~\cite{ref-12}, tác nhân (Actor) biểu diễn một bên liên quan có mục tiêu riêng và có thể hành động để đạt mục tiêu đó. Trong hai dạng cụ thể hơn, tác tử (Agent) chỉ một cá nhân hoặc hệ thống, còn vai trò (Role) mô tả trách nhiệm hoặc hành vi trong một ngữ cảnh, chẳng hạn vai trò người phê duyệt.
 
-Trong đường bao của tác nhân, mục tiêu (Goal) mô tả kết quả muốn đạt, còn nhiệm vụ (Task) mô tả công việc có thể thực hiện để đạt kết quả đó~\cite{ref-12}. Tài nguyên (Resource) là vật thể hoặc thông tin cần dùng~\cite{ref-12}. Chất lượng (Quality) mô tả một đặc tính mong muốn của quá trình, kết quả hoặc tài nguyên~\cite{ref-12}. Bảng~\ref{tab:1-1} trình bày ký pháp của từng phần tử.
+Trong đường bao của tác nhân, mục tiêu (Goal) mô tả kết quả muốn đạt, còn nhiệm vụ (Task) mô tả công việc có thể thực hiện để đạt kết quả đó~\cite{ref-12}. Tài nguyên (Resource) là vật thể hoặc thông tin cần dùng~\cite{ref-12}. Chất lượng (Quality) mô tả một đặc tính mong muốn của quá trình, kết quả hoặc tài nguyên~\cite{ref-12}. Bảng~\ref{tab:1-1} trình bày ký pháp của từng phần tử. Khi xem sơ đồ, có thể đọc mục tiêu để biết kết quả cần đạt, rồi xem các nhiệm vụ để tìm những cách thực hiện kết quả đó.
 
 Cách đọc các phần tử trong bảng dựa trên hướng dẫn iStar 2.0~\cite{ref-12}. Ký pháp minh họa sử dụng bộ ký hiệu trong chú giải của mô hình mở rộng~\cite{ref-28}, riêng ký hiệu tài nguyên dùng bộ ký hiệu của piStar~\cite{ref-41}.
 
@@ -490,7 +494,7 @@ Khi sơ đồ có nhiều phần tử và đường nối, có thể bắt đầ
 
 Trong ví dụ \emph{University Travel Reimbursement} ở Hình~\ref{fig:1-13}, nghiên cứu sinh Mike White chuẩn bị đi công tác và cần làm thủ tục hoàn chi phí~\cite{ref-12}. Chuyến đi chỉ được xem là đã chuẩn bị (\texttt{Travel organized}) khi Mike vừa có phê duyệt vừa đặt xong chuyến đi, tương ứng với hai nhánh AND~\cite{ref-12}. Riêng việc đặt chuyến đi có hai phương án OR, đặt từng phần hoặc đặt theo gói~\cite{ref-12}.
 
-Nếu tự đặt vé, Mike cần thẻ tín dụng để thanh toán, được biểu diễn bằng quan hệ cần tài nguyên~\cite{ref-12}. Khi nộp biểu mẫu trực tuyến, anh cần hệ thống quản lý chuyến đi của trường xử lý biểu mẫu, một quan hệ phụ thuộc~\cite{ref-12}. Hai cách điền đều góp phần chuẩn bị yêu cầu, nhưng bản trực tuyến hỗ trợ tránh lỗi (\texttt{help}), còn bản giấy có thể làm việc đó khó hơn (\texttt{hurt})~\cite{ref-41}.
+Nếu tự đặt vé, Mike cần thẻ tín dụng để thanh toán, được biểu diễn bằng quan hệ cần tài nguyên~\cite{ref-12}. Khi nộp biểu mẫu trực tuyến, anh cần hệ thống quản lý chuyến đi của trường xử lý biểu mẫu, một quan hệ phụ thuộc~\cite{ref-12}. Hai cách điền đều góp phần chuẩn bị yêu cầu, nhưng bản trực tuyến hỗ trợ tránh lỗi (\texttt{help}), còn bản giấy có thể làm việc đó khó hơn (\texttt{hurt})~\cite{ref-41}. Trong ví dụ này, lựa chọn hình thức nộp hồ sơ vừa ảnh hưởng đến chất lượng của yêu cầu, vừa quyết định Mike có cần đến hệ thống xử lý biểu mẫu trực tuyến hay không.
 
 \begin{figure}
 \centering
@@ -606,6 +610,8 @@ Một kế hoạch (plan) gồm sự kiện kích hoạt, điều kiện áp d�
 Hình~\ref{fig:1-6} minh họa chu trình diễn giải của AgentSpeak(L)~\cite{ref-37}. Cảm nhận từ môi trường có thể làm thay đổi niềm tin và tạo sự kiện~\cite{ref-37}. Bộ thông dịch chọn một sự kiện (\(S_e\)), tìm các kế hoạch phù hợp rồi chọn một kế hoạch có thể áp dụng (\(S_o\))~\cite{ref-37}. Sau khi tạo hoặc cập nhật ý định, bộ thông dịch chọn ý định (\(S_i\)) để thực hiện bước tiếp theo~\cite{ref-37}.
 
 Chu trình này cho thấy việc nhận ra một sự kiện và việc chọn hành động là hai bước khác nhau. Một kế hoạch có thể phù hợp với sự kiện nhưng chỉ được chọn nếu các điều kiện của nó phù hợp với những gì tác tử đang biết~\cite{ref-37}.
+
+Ví dụ robot thăm dò ở phần sau minh họa cách cùng một mục tiêu di chuyển có thể dẫn đến hai kế hoạch khác nhau~\cite{ref-29}. Cả hai kế hoạch cùng xử lý yêu cầu đi tới một tọa độ, nhưng điều kiện về đường đi quyết định kế hoạch nào có thể được áp dụng. Khi đọc sơ đồ chu trình, có thể lần theo ví dụ này từ lúc xuất hiện mục tiêu, qua bước kiểm tra thông tin đã biết, đến lúc tác tử thực hiện hành động.
 
 \begin{figure}
 \centering
@@ -735,6 +741,8 @@ Từ các hướng trên, khóa luận đặt ra bài toán đưa dữ liệu Ja
 
 Ngôn ngữ hướng miền cung cấp cách viết đặc tả, còn UML/OCL và USE cung cấp cách mô tả và kiểm tra trạng thái đối tượng. iStar giúp xác định mục tiêu và những phần việc cần theo dõi. JaCaMo cho biết dữ liệu của một lần chạy được hình thành từ tác tử, môi trường và tổ chức như thế nào. Khi kiểm chứng, kết luận phụ thuộc vào dữ liệu bộ giám sát thu được tại các mốc quan sát~\cite{ref-23}. Chương~\ref{sec:2} sử dụng những kiến thức này để đặc tả, ánh xạ và kiểm chứng hệ đa tác tử khi thực thi.
 
+Khi áp dụng vào một lần chạy, một câu hỏi là dữ liệu quan sát có phù hợp với cấu trúc và ràng buộc đã khai báo hay không. Câu hỏi tiếp theo là các mốc đã ghi nhận cung cấp bằng chứng gì về tiến độ của mục tiêu và nhiệm vụ. Hai câu hỏi này dẫn tới cách tổ chức phương pháp ở chương sau, từ chuẩn bị đặc tả đến kiểm tra dữ liệu và phản hồi tại từng điểm quan sát.
+
 \addtocontents{toc}{\protect\newpage}
 \chapter{JCM2USE: PHƯƠNG PHÁP ĐẶC TẢ VÀ KIỂM CHỨNG HỆ THỐNG ĐA TÁC TỬ}\label{sec:2}
 
@@ -770,11 +778,11 @@ Sau một quyết định cho tiếp tục, nếu lần chạy chưa kết thúc
 \caption[Siêu mô hình CSL.]{Siêu mô hình CSL~\cite{ref-28}.}\label{fig:2-1}
 \end{figure}
 
-\begin{quote}
 Trong siêu mô hình CSL ở Hình~\ref{fig:2-1}, \texttt{CslModel} tập hợp các khai báo \texttt{Object} và \texttt{DataType}~\cite{ref-28}. \texttt{Object} là lớp trừu tượng có tên và danh sách thuộc tính, với bốn kiểu chuyên biệt \texttt{Entity}, \texttt{Role}, \texttt{OrgCtx} và \texttt{Association}~\cite{ref-28}. Khai báo quy định cấu trúc, còn các đối tượng cụ thể xuất hiện trong từng trạng thái~\cite{ref-28}. Thực thể nghiệp vụ thụ động được mô tả bằng \texttt{Entity}, với tối đa một kiểu tổng quát trực tiếp theo bội số của \texttt{generalization}~\cite{ref-28}. Phần tử \texttt{OrgCtx} xác định phạm vi tổ chức và có thể chứa các \texttt{Entity}, \texttt{Role} hoặc \texttt{OrgCtx} con~\cite{ref-28}. Khi thực thi, một tác tử hoặc một thể hiện \texttt{OrgCtx} có thể đảm nhiệm \texttt{Role} trong một ngữ cảnh cụ thể~\cite{ref-28}. Thể hiện vai trò có thể mang dữ liệu trạng thái riêng~\cite{ref-28}. Quan hệ \texttt{roleGeneralization} cho phép tối đa một vai trò cha, còn \texttt{compatibility} xác định những vai trò một chủ thể có thể đồng thời đảm nhiệm~\cite{ref-28}.
 
 Mỗi \texttt{Association} có ít nhất hai \texttt{AssociationEnd}, mỗi đầu chỉ tới đúng một kiểu \texttt{Object} và có thể có tên điều hướng \texttt{role}~\cite{ref-28}. Cận dưới \texttt{lower} và cận trên \texttt{upper} đều mặc định bằng 1~\cite{ref-28}. Tên điều hướng chỉ đầu liên kết; vị trí trong tổ chức được biểu diễn bằng kiểu \texttt{Role}~\cite{ref-28}. Mỗi \texttt{Attribute} có tên và đúng một kiểu \texttt{DataType}~\cite{ref-28}. Hai cờ \texttt{optional} và \texttt{mutable} cho phép lần lượt việc thiếu giá trị và thay đổi giá trị; cả hai mặc định bằng \texttt{false}~\cite{ref-28}. Trường \texttt{defaultValue} lưu biểu diễn của giá trị mặc định nếu có~\cite{ref-28}.
-\end{quote}
+
+Nhìn từ một trạng thái cụ thể, đối tượng giữ các giá trị của thuộc tính, còn liên kết ghi nhận quan hệ giữa các đối tượng đang tồn tại. Các khai báo trong CSL quy định những kiểu và quan hệ có thể xuất hiện trong trạng thái đó. Sự phân biệt này là cơ sở để đọc định nghĩa mô hình CSL ở phần tiếp theo.
 
 \begin{samepage}
 
@@ -828,6 +836,8 @@ Sau khi xác định cấu trúc trạng thái, bước thứ hai cần làm rõ
 
 Để đánh giá tiến độ trong khi thực thi, Nguyen và cộng sự gắn điều kiện đọc trạng thái vào mục tiêu và nhiệm vụ, đồng thời xác định cách đọc kết quả của mục tiêu qua thời gian~\cite{ref-28}. Hình~\ref{fig:2-3} trình bày lớp \texttt{Condition}, các liên kết \texttt{condition}, \texttt{precondition} và \texttt{postcondition}, cùng thuộc tính \texttt{goalType}~\cite{ref-28}. Lớp \texttt{Condition} biểu diễn điều kiện qua hai trường \texttt{condExpr} và \texttt{condLang}~\cite{ref-28}.
 
+Khi đọc siêu mô hình, có thể bắt đầu từ một nhiệm vụ và lần theo hai liên kết tiền điều kiện và hậu điều kiện. Liên kết thứ nhất cho biết cần quan sát điều gì trước khi theo dõi nhiệm vụ, còn liên kết thứ hai cho biết bằng chứng nào được dùng để ghi nhận kết quả. Với mục tiêu, kiểu thời gian cho biết cách dùng kết quả quan sát qua các bước, chẳng hạn ghi nhận lần đầu đạt hoặc theo dõi việc duy trì điều kiện~\cite{ref-28}.
+
 \begin{figure}
 \centering
 \includegraphics[width=5.1181in,height=.75\textheight]{figures/fig-2-3.png}
@@ -866,7 +876,7 @@ Khi đánh giá trên trạng thái CSL, mô hình của Nguyen và cộng sự 
 
 Trong đặc tả iStar, dạng \mbox{\texttt{goal <Name> : <GoalType>}} khai báo mục tiêu có kiểu thời gian. Dạng \mbox{\texttt{task <Name> > <Parent>}} khai báo nhiệm vụ tham gia tinh chỉnh AND của phần tử cha. Tiền điều kiện và hậu điều kiện lần lượt dùng dạng \mbox{\texttt{pre \{[ <OCL> ]\}}} và \mbox{\texttt{post \{[ <OCL> ]\}}}.
 
-Để đọc mô hình đấu giá, có thể bắt đầu từ mục tiêu hoàn thành phiên của cả nhóm rồi lần theo các quan hệ phụ thuộc đến từng vai trò. Cách đọc này làm rõ ai phụ trách từng phần việc và cho thấy vì sao mở phiên hoặc ghi nhận một lượt trả giá mới chỉ đáp ứng một phần mục tiêu chung.
+Để đọc mô hình đấu giá, có thể bắt đầu từ mục tiêu hoàn thành phiên của cả nhóm rồi lần theo các quan hệ phụ thuộc đến từng vai trò. Cách đọc này làm rõ ai phụ trách từng phần việc và cho thấy vì sao mở phiên hoặc ghi nhận một lượt trả giá mới chỉ đáp ứng một phần mục tiêu chung. Có thể đọc tiếp theo chiều ngược lại, từ kết quả của từng phần việc lên mục tiêu của phiên. Nhờ đó, khi phiên chưa hoàn thành, người đọc có thể xác định phần việc nào còn thiếu bằng chứng.
 
 \begin{figure}
 \centering
