@@ -19,7 +19,7 @@
 \setmathfont{Latin Modern Math}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,fit}
+\usetikzlibrary{arrows.meta,fit,shapes.geometric}
 \usepackage{float}
 \usepackage{caption}
 \usepackage{array,longtable,booktabs}
@@ -745,19 +745,76 @@ Hình~\ref{fig:method-overview} trình bày cách JCM2USE đưa yêu cầu nghi�
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{figures/tong-quan-phuong-phap.png}
+\begin{tikzpicture}[
+  x=1mm,y=1.22mm,font=\small,
+  block/.style={draw=black!75,line width=.55pt,align=center,
+                minimum width=25mm,minimum height=13mm,inner sep=1.4mm},
+  data/.style={block,fill=white},
+  activity/.style={block,rounded corners=1.4mm,fill=violet!10,minimum width=26mm},
+  io/.style={block,trapezium,trapezium left angle=68,trapezium right angle=112,
+             trapezium stretches=true,text width=19mm,fill=blue!9},
+  result/.style={io,fill=green!12},
+  decision/.style={block,diamond,aspect=2.2,fill=red!10,inner sep=.25mm},
+  step badge/.style={circle,draw=black!65,fill=white,inner sep=0pt,
+               minimum size=4.2mm,font=\footnotesize},
+  flow/.style={-{Latex[length=1.8mm,width=1.25mm]},draw=black!80,line width=.6pt},
+  answer/.style={font=\footnotesize,inner sep=.65mm},
+  legend text/.style={anchor=west,font=\scriptsize,inner sep=.4mm}
+]
+\node[io] (requirements) at (16,0) {Yêu cầu\\nghiệp vụ};
+\node[activity] (specification) at (48,0) {Đặc tả\\yêu cầu};
+\node[data] (models) at (80,0) {Mô hình\\CSL \& iStar};
+\node[activity] (setup) at (112,0) {Sinh bộ\\kiểm chứng};
+\node[data] (checker) at (144,0) {Bộ\\kiểm chứng};
+
+\node[io] (jacamo) at (48,-25) {Hệ thống\\JaCaMo};
+\node[activity] (runtime) at (80,-25) {Chạy runtime};
+\node[data] (state) at (112,-25) {Trạng thái\\hệ thống};
+\node[activity] (evaluate) at (144,-25) {Đánh giá\\trạng thái};
+
+\node[result,text width=22mm,trapezium left angle=78,trapezium right angle=102] (report) at (47.5,-52) {Kết quả\\kiểm chứng};
+\node[decision] (finished) at (80,-52) {Kết thúc?};
+\node[decision] (valid) at (112,-52) {Hợp lệ?};
+\node[result] (stop) at (144,-52) {Báo dừng};
+
+\node[step badge] at (specification.north east) {1};
+\node[step badge] at (setup.north east) {2};
+\node[step badge] at (runtime.north east) {3};
+\node[step badge] at (evaluate.north east) {4};
+
+\draw[flow] (requirements.east) -- (specification.west);
+\draw[flow] (specification.east) -- (models.west);
+\draw[flow] (models.east) -- (setup.west);
+\draw[flow] (setup.east) -- (checker.west);
+\draw[flow] (checker.south) -- (evaluate.north);
+\draw[flow] (jacamo.east) -- (runtime.west);
+\draw[flow] (runtime.east) -- (state.west);
+\draw[flow] (state.east) -- (evaluate.west);
+\draw[flow] (evaluate.south) -- (144,-39) -| (valid.north);
+\draw[flow] (valid.east) -- node[answer,above=2.2mm,xshift=-2mm] {Không} (stop.west);
+\draw[flow] (valid.west) -- node[answer,above=1.5mm] {Có} (finished.east);
+\draw[flow] (finished.west) -- node[answer,above=2.2mm,xshift=1.2mm] {Có} (report.east);
+\draw[flow] (finished.north) -- node[answer,right] {Chưa} (runtime.south);
+
+\draw[black!60,dashed,rounded corners=.6mm] (1,-35) rectangle (31.5,-60);
+\node[legend text,font=\scriptsize\bfseries] at (3,-38) {Chú giải};
+\draw[black!75,fill=blue!9] (3,-44) -- (7.4,-44) -- (8.4,-41.5) -- (4,-41.5) -- cycle;
+\draw[black!75,fill=violet!10,rounded corners=.55mm] (3,-48.5) rectangle (8.4,-46);
+\draw[black!75,fill=red!10] (3,-52) -- (5.7,-50.1) -- (8.4,-52) -- (5.7,-53.9) -- cycle;
+\draw[black!75,fill=white] (3,-57.9) rectangle (8.4,-55.4);
+\node[legend text] at (9,-42.75) {Đầu vào / Đầu ra};
+\node[legend text] at (9,-47.25) {Hoạt động};
+\node[legend text] at (9,-52) {Quyết định};
+\node[legend text] at (9,-56.65) {Dữ liệu};
+\end{tikzpicture}
 \caption{Tổng quan phương pháp JCM2USE.}\label{fig:method-overview}
 \end{figure}
 
-\textbf{(1) Đặc tả yêu cầu.} Từ yêu cầu nghiệp vụ, người đặc tả xác định những đối tượng, thuộc tính, vai trò và quan hệ cần theo dõi. Mô hình CSL mô tả các thành phần này và dùng bất biến OCL để quy định những điều phải thỏa mãn trên trạng thái (Mục~\ref{sec:2-4}). Mô hình iStar mở rộng xác định mục tiêu, nhiệm vụ và các điều kiện dùng để đánh giá chúng trên trạng thái CSL (Mục~\ref{sec:2-5}).
+Trước khi JaCaMo chạy, người đặc tả chuyển yêu cầu nghiệp vụ thành hai mô hình. Ở bước (1), CSL mô tả các đối tượng, thuộc tính, vai trò và quan hệ cần theo dõi, cùng những bất biến OCL phải được thỏa mãn trên trạng thái (Mục~\ref{sec:2-4}). Mô hình iStar mở rộng xác định mục tiêu, nhiệm vụ và các điều kiện để đánh giá chúng trên trạng thái CSL (Mục~\ref{sec:2-5}). Sang bước (2), phần mở rộng của USE nạp và kiểm tra hai mô hình cùng cấu hình ánh xạ XML. USE biên dịch các khai báo CSL thành mô hình đối tượng (Mục~\ref{sec:2-4}) và chuẩn bị bộ đánh giá mục tiêu, nhiệm vụ từ mô hình iStar. Cấu hình XML xác định dữ liệu JaCaMo tương ứng với các thành phần CSL (Mục~\ref{sec:2-6-1}). Các mô hình và cấu hình này được dùng để khởi tạo bộ kiểm chứng cho hệ thống đang xét.
 
-\textbf{(2) Sinh bộ kiểm chứng.} Phần mở rộng của USE nạp và kiểm tra đặc tả CSL, mô hình iStar mở rộng và cấu hình ánh xạ XML. USE biên dịch các khai báo CSL thành mô hình đối tượng (Mục~\ref{sec:2-4}) và chuẩn bị bộ đánh giá mục tiêu, nhiệm vụ từ mô hình iStar đã nạp. Cấu hình XML chỉ ra dữ liệu JaCaMo tương ứng với các thành phần CSL (Mục~\ref{sec:2-6-1}). Đầu ra của bước này là bộ kiểm chứng được khởi tạo trong USE với các mô hình và cấu hình của hệ thống đang xét.
+Khi JaCaMo chạy ở bước (3), hệ thống tạm dừng tại các điểm kiểm tra để thu dữ liệu thực thi trong phạm vi theo dõi. USE dùng cấu hình ánh xạ để dựng trạng thái CSL, giữ định danh để theo dõi lịch sử riêng của từng đối tượng và giữ trạng thái trước, sau cập nhật cho các điều kiện cần so sánh hai thời điểm (Mục~\ref{sec:2-6}). Ở bước (4), bộ kiểm chứng kiểm tra các bất biến OCL, cập nhật tiến độ mục tiêu và nhiệm vụ theo lịch sử rồi tổng hợp phản hồi cho điểm kiểm tra (Mục~\ref{sec:2-7}).
 
-\textbf{(3) Chạy runtime.} Hệ thống JaCaMo chạy và tạm dừng tại các điểm kiểm tra để bộ thu ghi lại dữ liệu thực thi trong phạm vi theo dõi. USE dùng cấu hình ánh xạ để dựng trạng thái CSL, gồm các đối tượng, thuộc tính và liên kết tương ứng. Định danh được giữ qua các lần cập nhật để mỗi đối tượng có lịch sử riêng. Trạng thái trước và sau cập nhật cũng được giữ cho những điều kiện cần so sánh hai thời điểm. Mục~\ref{sec:2-6} trình bày cấu hình ánh xạ, cách thu dữ liệu và cách dựng trạng thái CSL.
-
-\textbf{(4) Đánh giá trạng thái.} USE kiểm tra các bất biến OCL trên trạng thái CSL, cập nhật tiến độ của mục tiêu và nhiệm vụ theo lịch sử quan sát, rồi tổng hợp phản hồi cho điểm kiểm tra (Mục~\ref{sec:2-7}). Ô \emph{Hợp lệ?} xét JaCaMo có được phép chạy tiếp tại mốc này hay không. Nhánh \emph{Có} tương ứng với \texttt{APPROVE} và vẫn có thể được chọn khi một nhiệm vụ đang chờ (\texttt{PENDING}). Nhánh \emph{Không} dẫn đến \emph{Báo dừng}, tức duy trì trạng thái tạm dừng. Công cụ ghi rõ lý do giữ dừng là đã phát hiện vi phạm (\texttt{HOLD\_FAILURE}) hay chưa đủ căn cứ kiểm chứng (\texttt{HOLD\_UNVERIFIED}).
-
-Sau khi có quyết định cho tiếp tục, ô \emph{Kết thúc?} xét lần chạy JaCaMo đã hoàn tất hay chưa. Nếu \emph{Chưa}, quy trình quay lại bước (3) để JaCaMo chạy tới điểm kiểm tra tiếp theo. Nếu \emph{Có}, quy trình kết thúc và lưu kết quả kiểm chứng cùng vết thực thi và tiến độ mục tiêu, nhiệm vụ để có thể xem lại.
+Ô \emph{Hợp lệ?} cho biết JaCaMo có được phép chạy tiếp tại điểm kiểm tra đang xét hay không. Nếu đã phát hiện vi phạm (\texttt{HOLD\_FAILURE}) hoặc chưa đủ căn cứ kiểm chứng (\texttt{HOLD\_UNVERIFIED}), bộ kiểm chứng báo dừng và JaCaMo tiếp tục tạm dừng. Nếu nhận \texttt{APPROVE}, hệ thống được chạy tiếp ngay cả khi một nhiệm vụ vẫn đang chờ (\texttt{PENDING}). Ô \emph{Kết thúc?} xét lần chạy JaCaMo đã hoàn tất hay chưa. Nếu chưa, quy trình quay lại bước (3) để chạy tới điểm kiểm tra tiếp theo. Khi lần chạy hoàn tất, kết quả kiểm chứng được lưu cùng vết thực thi và tiến độ mục tiêu, nhiệm vụ.
 
 \section{Đặc tả CSL trong USE}\label{sec:2-4}
 
@@ -833,11 +890,9 @@ G = \langle A,N,R,\tau,\kappa_{G}\rangle,\quad\tau:N \rightharpoonup T.
 
 \end{samepage}
 
-\begin{quote}
 Trong công thức, \(G\) là mô hình iStar mở rộng, \(A\) là tập tác nhân, \(N\) là tập phần tử ý định có kiểu và \(R\) là tập quan hệ~\cite{ref-28}. Thành phần \(\kappa_G\) gắn đặc tả phụ thuộc trạng thái vào phần tử lá~\cite{ref-28}. Hàm bộ phận \(\tau\) gán kiểu cho mục tiêu từ tập \(T\) gồm \texttt{Achieve}, \texttt{Maintain}, \texttt{Sustain} và \texttt{None}, với \texttt{None} là mặc định ở cấp siêu mô hình~\cite{ref-28}.
 
 Kiểu \texttt{Achieve} ghi nhận mục tiêu ngay khi điều kiện đúng lần đầu và giữ kết quả này về sau~\cite{ref-28}. Kiểu \texttt{Maintain} yêu cầu điều kiện phải luôn đúng và ghi nhớ lần vi phạm~\cite{ref-28}. Kiểu \texttt{Sustain} cho phép chờ đến lần đầu điều kiện đúng, sau đó coi việc mất điều kiện là vi phạm~\cite{ref-28}. Kiểu \texttt{None} dùng kết quả tức thời hoặc kết quả lan truyền tại bước hiện tại~\cite{ref-28}.
-\end{quote}
 
 Tại mỗi bước, giá trị của phần tử lá đến từ điều kiện của nó; giá trị của phần tử được suy ra đến từ các nhánh tinh chỉnh hoặc quan hệ phụ thuộc~\cite{ref-28}. Sau khi áp dụng quy tắc thời gian, hàm đánh dấu được biểu diễn như sau~\cite{ref-28}.
 
