@@ -40,7 +40,7 @@
 \renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}
 \renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
 \newcommand{\listalgorithmname}{DANH MỤC THUẬT TOÁN}
-\newcommand{\listnotationname}{DANH MỤC KÝ HIỆU VÀ CHỮ VIẾT TẮT}
+\newcommand{\listnotationname}{DANH MỤC CHỮ VIẾT TẮT}
 \renewcommand{\figurename}{Hình}
 \renewcommand{\tablename}{Bảng}
 \renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
@@ -162,15 +162,16 @@
 \newlength{\thesissignaturewidth}
 \newcommand*{\thesissignature}{%
   \par\begingroup
-  \settowidth{\thesissignaturewidth}{\emph{Hà Nội, ngày ..... tháng 12 năm 2026}}%
+  \settowidth{\thesissignaturewidth}{Hà Nội, ngày ..... tháng 12 năm 2026}%
+  \noindent\hfill
   \begin{minipage}[t]{\thesissignaturewidth}
     \centering
     \setlength{\parskip}{6pt}%
-    \emph{Hà Nội, ngày ..... tháng 12 năm 2026}\par
+    Hà Nội, ngày ..... tháng 12 năm 2026\par
     \textbf{Sinh viên}\par
-    \vspace{3\baselineskip}
+    \vspace{4.1\baselineskip}
     \textbf{NGUYỄN TRUNG NGHĨA}\par
-  \end{minipage}%
+  \end{minipage}\hspace*{1cm}%
   \par\endgroup
 }
 
@@ -230,56 +231,27 @@ Cuối cùng, em xin dành lời tri ân sâu sắc đến gia đình đã luôn
 \fontsize{11.5}{14.5}\selectfont
 \setlength{\parskip}{4pt}
 \renewcommand{\arraystretch}{1.05}
-\noindent\textbf{Chữ viết tắt}\par\nopagebreak[4]
 \noindent
-\begin{tabular}{@{}p{.14\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}@{}}
-\toprule
-\textbf{Viết tắt} & \textbf{Tên đầy đủ} & \textbf{Nghĩa tiếng Việt} \\
-\midrule
-AI & Artificial Intelligence & Trí tuệ nhân tạo \\
-ANTLR & ANother Tool for Language Recognition & Công cụ sinh bộ phân tích ngôn ngữ \\
-AST & Abstract Syntax Tree & Cây cú pháp trừu tượng \\
-BDI & Belief--Desire--Intention & Kiến trúc niềm tin, mong muốn và ý định \\
-BPMN & Business Process Model and Notation & Mô hình và ký pháp quy trình nghiệp vụ \\
-CSL & Composite State Language & Ngôn ngữ trạng thái hợp thành \\
-DAI & Distributed Artificial Intelligence & Trí tuệ nhân tạo phân tán \\
-DSL & Domain-Specific Language & Ngôn ngữ hướng miền \\
-EBNF & Extended Backus--Naur Form & Dạng Backus--Naur mở rộng \\
-FIPA & Foundation for Intelligent Physical Agents & Tổ chức xây dựng tiêu chuẩn cho tác tử thông minh \\
-JDK & Java Development Kit & Bộ công cụ phát triển Java \\
-MAS & Multi-Agent System & Hệ thống đa tác tử \\
-OCL & Object Constraint Language & Ngôn ngữ ràng buộc đối tượng \\
-UML & Unified Modeling Language & Ngôn ngữ mô hình hóa thống nhất \\
-USE & UML-based Specification Environment & Môi trường đặc tả dựa trên UML \\
-XML & Extensible Markup Language & Ngôn ngữ đánh dấu mở rộng \\
-\bottomrule
+\begin{tabular}{|p{.14\linewidth}|>{\raggedright\arraybackslash}p{.40\linewidth}|>{\raggedright\arraybackslash}p{.36\linewidth}|}
+\hline
+\textbf{Từ viết tắt} & \textbf{Nguyên nghĩa} & \textbf{Nghĩa tiếng Việt} \\ \hline
+AI & Artificial Intelligence & Trí tuệ nhân tạo \\ \hline
+ANTLR & ANother Tool for Language Recognition & Công cụ sinh bộ phân tích ngôn ngữ \\ \hline
+AST & Abstract Syntax Tree & Cây cú pháp trừu tượng \\ \hline
+BDI & Belief--Desire--Intention & Kiến trúc niềm tin, mong muốn và ý định \\ \hline
+CSL & Composite State Language & Ngôn ngữ trạng thái hợp thành \\ \hline
+DAI & Distributed Artificial Intelligence & Trí tuệ nhân tạo phân tán \\ \hline
+DSL & Domain-Specific Language & Ngôn ngữ hướng miền \\ \hline
+EBNF & Extended Backus--Naur Form & Dạng Backus--Naur mở rộng \\ \hline
+FIPA & Foundation for Intelligent Physical Agents & Tổ chức xây dựng tiêu chuẩn cho tác tử thông minh \\ \hline
+JDK & Java Development Kit & Bộ công cụ phát triển Java \\ \hline
+MAS & Multi-Agent System & Hệ thống đa tác tử \\ \hline
+OCL & Object Constraint Language & Ngôn ngữ ràng buộc đối tượng \\ \hline
+UML & Unified Modeling Language & Ngôn ngữ mô hình hóa thống nhất \\ \hline
+USE & UML-based Specification Environment & Môi trường đặc tả dựa trên UML \\ \hline
+XML & Extensible Markup Language & Ngôn ngữ đánh dấu mở rộng \\ \hline
 \end{tabular}
 
-\newpage
-\noindent\textbf{Ký hiệu}\par\nopagebreak[4]
-\noindent
-\begin{tabular}{@{}p{.20\linewidth}>{\raggedright\arraybackslash}p{.77\linewidth}@{}}
-\toprule
-\textbf{Ký hiệu} & \textbf{Ý nghĩa} \\
-\midrule
-\(k\) & Chỉ số checkpoint \\
-\(\sigma_{k-1}\) & Trạng thái CSL ngay trước lần cập nhật tại checkpoint \(k\) \\
-\(\sigma_k\) & Trạng thái CSL sau lần cập nhật tại checkpoint \(k\) \\
-\(\sigma \models \varphi\) & Trạng thái \(\sigma\) thỏa mãn ràng buộc \(\varphi\) \\
-\(\mu_i(x)\) & Giá trị đánh dấu của phần tử ý định \(x\) tại bước \(i\) \\
-\(\perp\) & Trạng thái vi phạm \\
-\(?\) & Trạng thái chưa xác định \\
-\(\top\) & Trạng thái đạt \\
-\texttt{@pre} & Toán tử tham chiếu giá trị ở trạng thái trước trong OCL \\
-\(p_k\) & Giá trị tiền điều kiện của Task tại checkpoint \(k\) \\
-\(r_k\) & Giá trị hậu điều kiện của Task tại checkpoint \(k\) \\
-\(Q_k\) & Cờ ghi nhận tiền điều kiện của Task đã thỏa mãn tính đến mốc \(k\) \\
-\(R_k\) & Cờ ghi nhận hậu điều kiện của Task đã thỏa mãn tại hoặc sau mốc thỏa tiền điều kiện \\
-\(F_k\) & Cờ báo có vi phạm được xác định tại checkpoint \(k\) \\
-\(U_k\) & Cờ báo có phép kiểm tra chưa xác định tại checkpoint \(k\) \\
-\(D_k\) & Quyết định kiểm chứng tại checkpoint \(k\) \\
-\bottomrule
-\end{tabular}
 \par
 \endgroup
 
@@ -297,6 +269,9 @@ XML & Extensible Markup Language & Ngôn ngữ đánh dấu mở rộng \\
 \listoftables
 \tocfile{\listalgorithmname}{loa}
 
+\clearpage
+\pagenumbering{arabic}
+
 \chapter*{MỞ ĐẦU}\label{mo-dau}
 \addcontentsline{toc}{chapter}{MỞ ĐẦU}
 
@@ -311,9 +286,6 @@ Trước những thách thức này, nhiều phương pháp đã được nghiê
 Đóng góp của khóa luận là phương pháp JCM2USE và một phần mở rộng của USE để áp dụng phương pháp này. Phần mở rộng hỗ trợ kiểm tra trạng thái và theo dõi tiến độ mục tiêu của hệ thống JaCaMo khi chạy. Khóa luận thử nghiệm cách tiếp cận này trên bài toán đấu giá.
 
 Khóa luận gồm ba chương và phần Kết luận. Chương~\ref{sec:1} giới thiệu kiến thức nền tảng. Chương~\ref{sec:2} trình bày phương pháp JCM2USE. Chương~\ref{sec:3} mô tả triển khai và đánh giá thực nghiệm. Phần Kết luận tổng kết đóng góp, hạn chế và hướng phát triển.
-
-\clearpage
-\pagenumbering{arabic}
 
 \chapter{KIẾN THỨC NỀN TẢNG}\label{sec:1}
 
@@ -1696,7 +1668,7 @@ Q. Wu et al., ``AutoGen: Enabling next-gen LLM applications via multi-agent conv
 \end{thebibliography}
 
 \chapter*{PHỤ LỤC. MÃ NGUỒN THỰC THI THUẬT TOÁN}
-\addcontentsline{toc}{chapter}{PHỤ LỤC. MÃ NGUỒN THỰC THI THUẬT TOÁN}
+\addcontentsline{toc}{chapter}{PHỤ LỤC}
 
 \section*{A.1 Chọn ranh giới điểm kiểm tra}
 \label{app:checkpoint-source}
