@@ -737,27 +737,27 @@ Ngôn ngữ hướng miền cung cấp cách viết đặc tả cho bài toán �
 \addtocontents{toc}{\protect\newpage}
 \chapter{JCM2USE: PHƯƠNG PHÁP ĐẶC TẢ VÀ KIỂM CHỨNG HỆ THỐNG ĐA TÁC TỬ}\label{sec:2}
 
-Từ các kiến thức nền tảng ở Chương~\ref{sec:1}, chương này trình bày phương pháp JCM2USE để kết nối dữ liệu của hệ JaCaMo đang chạy với việc kiểm tra trạng thái và theo dõi tiến độ mục tiêu trong USE. Trước hết, phương pháp được giới thiệu qua bốn hoạt động chính, bắt đầu từ việc chuẩn bị đặc tả CSL để mô tả trạng thái và iStar mở rộng để xác định các mục tiêu, nhiệm vụ cùng điều kiện đánh giá. Tiếp theo, dữ liệu JaCaMo được thu tại các điểm kiểm tra và ánh xạ vào mô hình CSL, bảo toàn định danh để theo dõi lịch sử riêng của từng đối tượng. Trên trạng thái đã dựng, USE kiểm tra bất biến OCL, đánh giá mục tiêu và nhiệm vụ theo lịch sử, rồi tổng hợp kết quả để phản hồi quyết định cho hệ thống tiếp tục hoặc duy trì trạng thái tạm dừng.
+Từ các kiến thức nền tảng ở Chương~\ref{sec:1}, chương này trình bày phương pháp JCM2USE để kết nối dữ liệu của hệ JaCaMo đang chạy với việc kiểm tra trạng thái và theo dõi tiến độ mục tiêu trong USE. Trước khi chạy, người đặc tả dùng CSL để mô tả trạng thái và iStar mở rộng để xác định các mục tiêu, nhiệm vụ cùng điều kiện đánh giá, sau đó USE dùng các đặc tả này để chuẩn bị bộ kiểm chứng. Khi JaCaMo chạy, dữ liệu tại các điểm kiểm tra được ánh xạ sang trạng thái CSL và định danh được bảo toàn để theo dõi lịch sử riêng của từng đối tượng. Trên trạng thái đã dựng, USE kiểm tra bất biến OCL, đánh giá mục tiêu và nhiệm vụ theo lịch sử, rồi tổng hợp kết quả để phản hồi quyết định cho hệ thống tiếp tục hoặc duy trì trạng thái tạm dừng.
 
 \section{Tổng quan phương pháp}\label{sec:2-3}
 
-JCM2USE giúp kiểm tra dữ liệu của hệ JaCaMo đang chạy và theo dõi các công việc đã tiến triển đến đâu. Hình~\ref{fig:method-overview} trình bày luồng thực hiện, từ việc xác định yêu cầu và chuẩn bị đặc tả đến thu thập dữ liệu, kiểm chứng và xử lý kết quả.
+Hình~\ref{fig:method-overview} trình bày cách JCM2USE đưa yêu cầu nghiệp vụ vào kiểm chứng khi JaCaMo chạy. Hai hoạt động đầu xây dựng đặc tả và chuẩn bị bộ kiểm chứng trong USE. Hai hoạt động sau thu dữ liệu thực thi và dùng bộ kiểm chứng để quyết định hệ thống có được chạy tiếp tại từng điểm kiểm tra.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{figures/jcm2use-method-overview.png}
+\includegraphics[width=\linewidth]{figures/tong-quan-phuong-phap.png}
 \caption{Tổng quan phương pháp JCM2USE.}\label{fig:method-overview}
 \end{figure}
 
-Quá trình bắt đầu từ yêu cầu nghiệp vụ và cách tổ chức của hệ thống. Người đặc tả chọn những đối tượng, thuộc tính, vai trò và quan hệ cần theo dõi, rồi mô tả chúng bằng CSL cùng các bất biến OCL. USE đọc và biên dịch đặc tả để tạo mô hình CSL, làm cơ sở đưa dữ liệu thực thi vào đúng cấu trúc đã khai báo. Cách xây dựng mô hình này được trình bày ở Mục~\ref{sec:2-4}.
+\textbf{(1) Đặc tả yêu cầu.} Từ yêu cầu nghiệp vụ, người đặc tả xác định những đối tượng, thuộc tính, vai trò và quan hệ cần theo dõi. Mô hình CSL mô tả các thành phần này và dùng bất biến OCL để quy định những điều phải thỏa mãn trên trạng thái (Mục~\ref{sec:2-4}). Mô hình iStar mở rộng xác định mục tiêu, nhiệm vụ và các điều kiện dùng để đánh giá chúng trên trạng thái CSL (Mục~\ref{sec:2-5}).
 
-Từ các kiểu đã có trong mô hình CSL, người đặc tả xây dựng mô hình iStar mở rộng để xác định mục tiêu, nhiệm vụ và những điều kiện dùng để đánh giá chúng. Chẳng hạn, một nhiệm vụ cần có điều kiện cho biết khi nào có thể bắt đầu theo dõi và điều kiện cung cấp bằng chứng đã hoàn thành. Các quan hệ trong mô hình xác định những công việc nào góp phần đạt mục tiêu chung. Nhờ dùng cùng mô hình CSL, các điều kiện có thể được đánh giá riêng cho từng đối tượng của hệ thống (Mục~\ref{sec:2-5}).
+\textbf{(2) Sinh bộ kiểm chứng.} Phần mở rộng của USE nạp và kiểm tra đặc tả CSL, mô hình iStar mở rộng và cấu hình ánh xạ XML. USE biên dịch các khai báo CSL thành mô hình đối tượng (Mục~\ref{sec:2-4}) và chuẩn bị bộ đánh giá mục tiêu, nhiệm vụ từ mô hình iStar đã nạp. Cấu hình XML chỉ ra dữ liệu JaCaMo tương ứng với các thành phần CSL (Mục~\ref{sec:2-6-1}). Đầu ra của bước này là bộ kiểm chứng được khởi tạo trong USE với các mô hình và cấu hình của hệ thống đang xét.
 
-Khi hệ thống JaCaMo chạy, cấu hình ánh xạ XML chỉ ra dữ liệu nào được đưa vào từng thuộc tính CSL. Tại điểm kiểm tra, hệ thống tạm dừng để bộ thu ghi lại dữ liệu trong phạm vi quan sát, sau đó USE cập nhật các đối tượng, thuộc tính và liên kết tương ứng. Cùng một đối tượng được nhận diện qua các lần cập nhật để giữ lịch sử riêng; trạng thái ngay trước và sau cập nhật cũng được giữ lại cho các điều kiện cần so sánh hai thời điểm. Đây là bước thu ảnh và ánh xạ trạng thái trong hình, được trình bày chi tiết ở Mục~\ref{sec:2-6}.
+\textbf{(3) Chạy runtime.} Hệ thống JaCaMo chạy và tạm dừng tại các điểm kiểm tra để bộ thu ghi lại dữ liệu thực thi trong phạm vi theo dõi. USE dùng cấu hình ánh xạ để dựng trạng thái CSL, gồm các đối tượng, thuộc tính và liên kết tương ứng. Định danh được giữ qua các lần cập nhật để mỗi đối tượng có lịch sử riêng. Trạng thái trước và sau cập nhật cũng được giữ cho những điều kiện cần so sánh hai thời điểm. Mục~\ref{sec:2-6} trình bày cấu hình ánh xạ, cách thu dữ liệu và cách dựng trạng thái CSL.
 
-Trên dữ liệu đã nhận, USE kiểm tra bất biến OCL và đánh giá mục tiêu, nhiệm vụ dựa vào các điều kiện cùng lịch sử quan sát. Nếu đủ căn cứ đánh giá và không có vi phạm cần dừng, công cụ trả \texttt{APPROVE} để JaCaMo tiếp tục. Khi xác định được vi phạm, công cụ trả \texttt{HOLD\_FAILURE}; khi chưa đủ căn cứ kiểm chứng, công cụ trả \texttt{HOLD\_UNVERIFIED}. Hai trường hợp sau duy trì trạng thái tạm dừng và ghi nhận thông tin để xem xét nguyên nhân. Quy tắc đánh giá và tổng hợp quyết định được trình bày ở Mục~\ref{sec:2-7}.
+\textbf{(4) Đánh giá trạng thái.} USE kiểm tra các bất biến OCL trên trạng thái CSL, cập nhật tiến độ của mục tiêu và nhiệm vụ theo lịch sử quan sát, rồi tổng hợp phản hồi cho điểm kiểm tra (Mục~\ref{sec:2-7}). Ô \emph{Hợp lệ?} xét JaCaMo có được phép chạy tiếp tại mốc này hay không. Nhánh \emph{Có} tương ứng với \texttt{APPROVE} và vẫn có thể được chọn khi một nhiệm vụ đang chờ (\texttt{PENDING}). Nhánh \emph{Không} dẫn đến \emph{Báo dừng}, tức duy trì trạng thái tạm dừng. Công cụ ghi rõ lý do giữ dừng là đã phát hiện vi phạm (\texttt{HOLD\_FAILURE}) hay chưa đủ căn cứ kiểm chứng (\texttt{HOLD\_UNVERIFIED}).
 
-Sau một quyết định cho tiếp tục, nếu lần chạy chưa kết thúc, hệ thống thực hiện công việc rồi quay lại bước thu ảnh ở điểm kiểm tra tiếp theo. Khi lần chạy kết thúc, kết quả và vết kiểm chứng được lưu để xem lại hoặc đánh giá lại.
+Sau khi có quyết định cho tiếp tục, ô \emph{Kết thúc?} xét lần chạy JaCaMo đã hoàn tất hay chưa. Nếu \emph{Chưa}, quy trình quay lại bước (3) để JaCaMo chạy tới điểm kiểm tra tiếp theo. Nếu \emph{Có}, quy trình kết thúc và lưu kết quả kiểm chứng cùng vết thực thi và tiến độ mục tiêu, nhiệm vụ để có thể xem lại.
 
 \section{Đặc tả CSL trong USE}\label{sec:2-4}
 
@@ -811,7 +811,7 @@ Hình~\ref{fig:2-2} cho thấy \texttt{AuctionOrg} chứa ngữ cảnh \texttt{a
 
 \section{Đặc tả iStar mở rộng trong USE}\label{sec:2-5}
 
-Sau khi xác định cấu trúc trạng thái, bước thứ hai cần làm rõ dữ liệu nào chứng minh một mục tiêu hoặc nhiệm vụ đã đạt. Trong iStar, tinh chỉnh AND yêu cầu mục tiêu cha đạt mọi nhánh con~\cite{ref-12}; để dùng mô hình này trong lúc chạy, phương pháp kế thừa cách gắn điều kiện đọc trạng thái và quy tắc đánh giá theo thời gian của Nguyen và cộng sự~\cite{ref-28}. Phần dưới trình bày các điều kiện đó, cách duy trì kết quả qua nhiều mốc và cách áp dụng mô hình riêng cho từng đối tượng ngữ cảnh.
+Sau khi dùng CSL để xác định cấu trúc trạng thái, người đặc tả tiếp tục bước (1) bằng mô hình iStar mở rộng, trong đó xác định dữ liệu nào cho biết một mục tiêu hoặc nhiệm vụ đã đạt. Trong iStar, tinh chỉnh AND yêu cầu mục tiêu cha đạt mọi nhánh con~\cite{ref-12}; để dùng mô hình này trong lúc chạy, phương pháp kế thừa cách gắn điều kiện đọc trạng thái và quy tắc đánh giá theo thời gian của Nguyen và cộng sự~\cite{ref-28}. Phần dưới trình bày các điều kiện đó, cách duy trì kết quả qua nhiều mốc và cách áp dụng mô hình riêng cho từng đối tượng ngữ cảnh.
 
 Để đánh giá tiến độ trong khi hệ thống thực thi, Nguyen và cộng sự gắn vào mục tiêu và nhiệm vụ các điều kiện được đánh giá trên trạng thái, đồng thời xác định cách diễn giải kết quả của mục tiêu khi xét các trạng thái theo thời gian~\cite{ref-28}. Hình~\ref{fig:2-3} trình bày lớp \texttt{Condition} cùng các liên kết dùng để gắn điều kiện vào mô hình, gồm \texttt{condition}, \texttt{precondition} và \texttt{postcondition}, đồng thời thể hiện thuộc tính \texttt{goalType} dùng để khai báo kiểu thời gian của mục tiêu~\cite{ref-28}. Trong lớp \texttt{Condition}, hai trường \texttt{condExpr} và \texttt{condLang} lần lượt lưu biểu thức điều kiện và ngôn ngữ dùng để viết biểu thức đó~\cite{ref-28}.
 
@@ -1244,7 +1244,7 @@ Hình~\ref{fig:2-9} cho thấy điểm kiểm tra khởi tạo và các mốc k�
 
 \section{Tổng kết chương}\label{sec:2-8}
 
-Bốn hoạt động của JCM2USE kết nối đặc tả với dữ liệu thực thi tại điểm kiểm tra. Trước khi chạy, CSL xác định cấu trúc trạng thái để đánh giá các mục tiêu, nhiệm vụ và điều kiện đã khai báo trong iStar mở rộng. Trong khi chạy, bộ chiếu đưa dữ liệu JaCaMo vào cấu trúc đó và bảo toàn định danh để mỗi đối tượng có lịch sử riêng. USE kiểm tra bất biến, đánh giá mục tiêu và nhiệm vụ rồi gửi quyết định về đúng điểm kiểm tra đang chờ. Nếu JaCaMo phải tiếp tục tạm dừng, quyết định phân biệt vi phạm đã xác định với trường hợp chưa đủ dữ liệu. Phạm vi kết luận phụ thuộc vào ranh giới quan sát và điều kiện đã đặc tả. Chương~\ref{sec:3} đánh giá các cơ chế này qua ca nghiên cứu Auction.
+Trước khi JaCaMo chạy, người đặc tả chuyển yêu cầu nghiệp vụ thành mô hình CSL và iStar mở rộng. USE nạp các đặc tả và cấu hình ánh xạ để khởi tạo bộ kiểm chứng cho hệ thống đang xét. Trong khi chạy, bộ chiếu đưa dữ liệu JaCaMo vào cấu trúc đó và bảo toàn định danh để mỗi đối tượng có lịch sử riêng. USE kiểm tra bất biến, đánh giá mục tiêu và nhiệm vụ rồi gửi quyết định về đúng điểm kiểm tra đang chờ. Nếu JaCaMo phải tiếp tục tạm dừng, quyết định phân biệt vi phạm đã xác định với trường hợp chưa đủ dữ liệu. Phạm vi kết luận phụ thuộc vào ranh giới quan sát và điều kiện đã đặc tả. Chương~\ref{sec:3} đánh giá các cơ chế này qua ca nghiên cứu Auction.
 
 \chapter{THỰC NGHIỆM}\label{sec:3}
 
