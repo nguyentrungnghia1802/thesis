@@ -1186,7 +1186,7 @@ Hình~\ref{fig:2-5} ghi hai giá tốt nhất khác nhau do các hiện vật \t
 
 Hình~\ref{fig:2-6} tách các liên kết của cùng một trạng thái thành ba khung để thấy rõ đầu nối. Khung (a) cho thấy \texttt{a1} và \texttt{a2} là hai đối tượng riêng trong nhóm \texttt{agrp} và giá tốt nhất của mỗi đối tượng khớp với dữ liệu nguồn ở Hình~\ref{fig:2-5}. Khung (b) đặt mỗi thể hiện vai trò cạnh tác tử đảm nhiệm vai trò đó. Khung (c) đặt các tác tử giữa hai đối tượng đấu giá để lần theo các liên kết quan sát. Khung (b) rút gọn tên vai trò, trong khi khung (a) trình bày tập trung các thuộc tính của hai đối tượng đấu giá.
 
-Ba góc nhìn trên Hình~\ref{fig:2-6} tương ứng trực tiếp với các bước dựng liên kết trong Thuật toán~\ref{alg:state-projection}, lần lượt là dựng liên kết phạm vi (\texttt{addScopeLinks}) ở khung~(a), dựng liên kết thành viên cùng thể hiện vai trò (\texttt{addMembershipLinks} và \texttt{addEnactments}) ở khung~(b) và dựng liên kết quan sát (\texttt{addFocusLinks}) ở khung~(c). Dù được tách riêng để dễ theo dõi trên biểu đồ, toàn bộ ba nhóm liên kết này đều cùng tồn tại trong một trạng thái CSL duy nhất tại thời điểm kiểm tra. Nhờ sự hợp nhất đó, ở bước đánh giá tiếp theo, một biểu thức OCL có thể đồng thời duyệt từ đối tượng \texttt{a1} hoặc \texttt{a2} sang ngữ cảnh nhóm chứa nó, tập tác tử đang quan sát và vai trò mà từng tác tử đảm nhiệm mà không cần ghép nối lại từ dữ liệu nguồn. Phép chiếu cũng giữ việc đảm nhiệm vai trò trong nhóm.
+Ba góc nhìn trên Hình~\ref{fig:2-6} tương ứng trực tiếp với các bước dựng liên kết trong Thuật toán~\ref{alg:state-projection}, lần lượt là dựng liên kết phạm vi (\texttt{addScopeLinks}) ở khung~(a), dựng liên kết thành viên cùng thể hiện vai trò (\texttt{addMembershipLinks} và \texttt{addEnactments}) ở khung~(b) và dựng liên kết quan sát (\texttt{addFocusLinks}) ở khung~(c). Dù được tách riêng để dễ theo dõi trên biểu đồ, toàn bộ ba nhóm liên kết này đều cùng tồn tại trong một trạng thái CSL duy nhất tại thời điểm kiểm tra. Nhờ sự hợp nhất đó, ở bước đánh giá tiếp theo, một biểu thức OCL có thể đồng thời duyệt từ đối tượng \texttt{a1} hoặc \texttt{a2} sang ngữ cảnh nhóm chứa nó, tập tác tử đang quan sát và vai trò mà từng tác tử đảm nhiệm mà không cần ghép nối lại từ dữ liệu nguồn.
 
 \begin{figure}[htbp]
 \centering
@@ -1202,7 +1202,7 @@ Ba góc nhìn trên Hình~\ref{fig:2-6} tương ứng trực tiếp với các b
 
 \FloatBarrier
 
-Hai ảnh dưới đây lấy trong cùng phiên Auction 26400acd, khi JaCaMo đang tạm dừng tại điểm kiểm tra 22.
+Phép chiếu cũng giữ việc đảm nhiệm vai trò trong nhóm. Hai ảnh dưới đây lấy trong cùng phiên Auction 26400acd, khi JaCaMo đang tạm dừng tại điểm kiểm tra 22.
 
 \begin{figure}[htbp]
 \centering
@@ -1452,7 +1452,7 @@ python3 use-plugin/tools/install-runtime.py
 mvn -B package -Dmaven.test.skip=true
 \end{thesiscode}
 
-Khi Maven báo \texttt{BUILD SUCCESS}, bản chạy hoàn chỉnh nằm tại thư mục \path{use-assembly/target/new}, đã tích hợp sẵn lõi USE, giao diện, plugin cùng các gói ví dụ mẫu. Người dùng khởi động USE bằng lệnh \path{bash use-assembly/target/new/bin/use} trên Linux hoặc \path{use-assembly\target\new\bin\start_use.bat} từ Command Prompt trên Windows. Sau khi USE mở, người dùng vào trình đơn \texttt{Plugins}, chọn \texttt{JaCaMo} rồi chọn \texttt{Run experiment}, tìm tới gói mẫu \path{auction/auction.mrv} và nhấn \texttt{Run} như minh họa ở Hình~\ref{fig:3-launch}. Công cụ sẽ tự động biên dịch mã hiện vật Java và khởi chạy tiến trình JaCaMo; trong quá trình chạy, người dùng có thể dùng nút \texttt{Stop} để dừng phiên hoặc \texttt{Restart} để chạy lại từ đầu.
+Khi Maven báo \texttt{BUILD SUCCESS}, bản chạy hoàn chỉnh nằm tại thư mục \path{use-assembly/target/new}, đã tích hợp sẵn lõi USE, giao diện, plugin cùng các gói ví dụ mẫu. Người dùng khởi động USE bằng lệnh \texttt{bash}~\path{use-assembly/target/new/bin/use} trên Linux hoặc \path{use-assembly\target\new\bin\start_use.bat} từ Command Prompt trên Windows. Sau khi USE mở, người dùng vào trình đơn \texttt{Plugins}, chọn \texttt{JaCaMo} rồi chọn \texttt{Run experiment}, tìm tới gói mẫu \path{auction/auction.mrv} và nhấn \texttt{Run} như minh họa ở Hình~\ref{fig:3-launch}. Công cụ sẽ tự động biên dịch mã hiện vật Java và khởi chạy tiến trình JaCaMo; trong quá trình chạy, người dùng có thể dùng nút \texttt{Stop} để dừng phiên hoặc \texttt{Restart} để chạy lại từ đầu.
 
 \begin{figure}[htbp]
 \centering
