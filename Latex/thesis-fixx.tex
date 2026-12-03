@@ -21,6 +21,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,fit,shapes.geometric}
 \usepackage{float}
+\newfloat{codefloat}{htbp}{loc}
 \usepackage{placeins}
 \usepackage{caption}
 \usepackage{array,longtable,booktabs}
@@ -81,7 +82,8 @@
 \newenvironment{thesistablefloat}
   {\begin{table}[htbp]}
   {\end{table}}
-\newfloat{thesisalgorithm}{H}{loa}
+\newfloat{thesisalgorithm}{htbp}{loa}
+\restylefloat*{thesisalgorithm}
 \floatname{thesisalgorithm}{Thuật toán}
 \captionsetup[thesisalgorithm]{position=top,labelsep=colon,justification=raggedright,singlelinecheck=false,skip=4pt}
 \makeatletter
@@ -587,7 +589,7 @@ Hình~\ref{fig:1-6} minh họa chu trình diễn giải của AgentSpeak(L)~\cit
 
 Đoạn mã~\ref{code:mars-agent} minh họa cách robot thăm dò Sao Hỏa chọn kế hoạch dựa vào thông tin hiện có~\cite{ref-29}. Khi phát hiện một mẫu đá và chưa có thông tin rằng pin yếu, kế hoạch đầu tiên truy vấn tọa độ, yêu cầu di chuyển đến vị trí đó rồi kiểm tra mẫu~\cite{ref-29}. Khi xử lý mục tiêu di chuyển, robot dùng các kế hoạch khác nhau tùy đường đi an toàn hay không; dấu ba chấm giữ chỗ cho phần xử lý không được trình bày trong ví dụ gốc~\cite{ref-29}.
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{codefloat}[htbp]
 \thesiscodetitle{code:mars-agent}{Kế hoạch AgentSpeak cho robot thăm dò Sao Hỏa~\cite{ref-29}.}
 \begin{thesiscode}
 +green_patch(Rock)
@@ -602,7 +604,7 @@ Hình~\ref{fig:1-6} minh họa chu trình diễn giải của AgentSpeak(L)~\cit
    : not safe_path(Coords)
    <- ...
 \end{thesiscode}
-\end{minipage}\par
+\end{codefloat}
 
 CArtAgO cung cấp mô hình lập trình môi trường của JaCaMo~\cite{ref-2}. Qua một hiện vật, tác tử có thể đọc thông tin, sử dụng tài nguyên hoặc phối hợp với các tác tử cùng dùng hiện vật đó~\cite{ref-10}. Một không gian làm việc tập hợp các hiện vật và tác tử tham gia~\cite{ref-38}. Tác tử có thể tham gia nhiều không gian làm việc và dùng các thao tác của chúng để tìm, tạo hoặc loại bỏ hiện vật~\cite{ref-38}. Kiểu hiện vật quy định các thao tác dùng chung; định danh cho biết tác tử muốn sử dụng hoặc quan sát thể hiện cụ thể nào~\cite{ref-38}.
 
@@ -619,7 +621,7 @@ Hình~\ref{fig:1-8} minh họa hiện vật đấu giá trong ví dụ xây nhà
 
 Ví dụ đấu giá cho thấy một hiện vật vừa công bố dữ liệu để tác tử quan sát, vừa cung cấp thao tác để tác tử tác động lên môi trường~\cite{ref-39}. Ví dụ \texttt{Counter} minh họa hai vai trò đó qua một bộ đếm, trong đó tác tử có thể đọc giá trị hiện tại hoặc gọi thao tác tăng đếm. Khi giá trị thay đổi do thao tác này, hiện vật còn phát tín hiệu để tác tử đang theo dõi biết có sự kiện mới~\cite{ref-38}.
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{codefloat}[htbp]
 \thesiscodetitle{code:cartago-counter}{Định nghĩa hiện vật \texttt{Counter} trong Java~\cite{ref-38}.}
 \begin{thesiscode}
 package c4jexamples;
@@ -638,7 +640,7 @@ public class Counter extends Artifact {
     }
 }
 \end{thesiscode}
-\end{minipage}\par
+\end{codefloat}
 
 Tác tử dùng thao tác \texttt{focus} và định danh của hiện vật để bắt đầu theo dõi~\cite{ref-38}. Khi CArtAgO được dùng với Jason, thuộc tính quan sát được trở thành niềm tin của tác tử và được cập nhật khi giá trị thay đổi~\cite{ref-38}. Tín hiệu có thể tạo sự kiện để tác tử chọn kế hoạch, nhưng không tự động được lưu thành niềm tin~\cite{ref-38}.
 
@@ -884,11 +886,14 @@ csl v4.0 AuctionState {
 \end{thesiscode}
 \end{minipage}\par
 
+Trong Đoạn mã~\ref{code:csl-auction-sample}, cấu trúc phân cấp của tổ chức được khai báo lồng nhau trực tiếp bằng các khối \texttt{orgContext}, từ tổ chức gốc \texttt{AuctionOrg} xuống nhóm \texttt{auctionGroup} và ngữ cảnh năng lực tác tử \texttt{auction\_capabilities}. Bên trong nhóm \texttt{auctionGroup}, hai vai trò \texttt{auctioneer}, \texttt{participant} cùng thực thể \texttt{Auction} được định nghĩa tường minh với các thuộc tính bắt buộc (\texttt{required}) và cho phép cập nhật trạng thái trong lúc chạy (\texttt{mutable}). Khi nạp đặc tả văn bản này vào công cụ, USE tự động phân tích và hiển thị mô hình đồ họa tương ứng như minh họa ở Hình~\ref{fig:2-2}.
+
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=6.09in,height=.75\textheight]{figures/fig-2-2.png}
+\includegraphics[width=.90\linewidth]{figures/fig-2-2.png}
 \caption{Mô hình CSL của Auction.}\label{fig:2-2}
 \end{figure}
+\FloatBarrier
 \afterfiguretext
 
 Hình~\ref{fig:2-2} thể hiện mô hình CSL tương ứng trên giao diện USE. Ở đây, \texttt{AuctionOrg} chứa ngữ cảnh \texttt{auctionGroup}, nơi khai báo hai vai trò \texttt{auctioneer}, \texttt{participant} và thực thể \texttt{Auction}. Các thuộc tính \texttt{running}, \texttt{best\_bid} và \texttt{winner} lưu thông tin diễn biến và kết quả của từng phiên đấu giá.
@@ -1040,13 +1045,12 @@ Việc đồng bộ bắt đầu ở ranh giới thực thi do bộ theo dõi Ja
 
 Tại mốc đã chọn, bộ điều phối tạm ngừng tiếp nhận hoạt động mới trong phạm vi theo dõi và đợi các hoạt động đã được cấp phép cùng các công việc đang chờ đạt trạng thái ổn định. Trong cùng khoảng tạm dừng, bộ thu đọc các không gian làm việc cục bộ, thuộc tính của hiện vật được khai báo, quan hệ quan sát của tác tử và thông tin tổ chức. Dữ liệu về thành viên và việc đảm nhiệm vai trò được lấy từ trạng thái thực thi để bộ chiếu có thể xác định các đầu liên kết trong cùng một ảnh. Mỗi ảnh gửi tới USE kèm theo định danh lần chạy, thứ tự, dấu hiệu độ đầy đủ và mã phản hồi cho điểm kiểm tra. Dấu hiệu độ đầy đủ phản ánh phạm vi bộ thu quản lý. Nếu nguồn cần quan sát bị gián đoạn, ảnh được đánh dấu thiếu. Ranh giới theo nhóm kế hoạch xác định độ phân giải của vết. Chẳng hạn, ảnh cuối nhóm có thể không ghi nhận một giá trị trung gian đã bị thay thế trước khi nhóm kết thúc, như đối chứng ở Mục~\ref{sec:3-4-2}.
 
-\noindent\begin{minipage}{\linewidth}
+\begin{thesisalgorithm}[htbp]
 \small
 \setstretch{.88}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \hrule
-\captionsetup{type=thesisalgorithm}
 \caption{Chọn ranh giới điểm kiểm tra và gom nhóm kế hoạch}\label{alg:checkpoint-selection}
 \textit{\underline{selectCheckpoint}}(\textit{event})\par
 \textbf{Đầu vào}\quad Sự kiện \textit{event} và trạng thái theo dõi các nhóm kế hoạch.\par
@@ -1104,7 +1108,7 @@ Tại mốc đã chọn, bộ điều phối tạm ngừng tiếp nhận hoạt 
 \end{thesissteps}
 \textbf{end}\par
 \smallskip\hrule
-\end{minipage}
+\end{thesisalgorithm}
 
 
 \paragraph{Chiếu ảnh chụp sang trạng thái CSL.}
@@ -1116,13 +1120,12 @@ Khóa này cho phép hai nguồn cùng kiểu tạo hai đối tượng riêng, 
 
 Thuật toán~\ref{alg:state-projection} tách việc chuẩn bị phép chiếu khỏi bước cập nhật trạng thái trong USE. Trong giả mã, \(R\) là tập bản ghi đối tượng và \(L\) là tập liên kết đã chuẩn bị. Lỗi khi ánh xạ, dựng liên kết hoặc kiểm tra chu trình kết thúc phép chuẩn bị trước khi sửa trạng thái. Việc tách hai bước giúp USE kiểm tra các đối tượng và đầu nối từ ảnh chụp trước khi áp dụng thay đổi. Chẳng hạn, nếu quan hệ quan sát chưa xác định được hiện vật tương ứng, USE báo lỗi ngay ở bước chuẩn bị và giữ lại trạng thái đã có.
 
-\noindent\begin{minipage}{\linewidth}
+\begin{thesisalgorithm}[htbp]
 \small
 \setstretch{.88}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \hrule
-\captionsetup{type=thesisalgorithm}
 \caption{Chiếu ảnh chụp nguồn sang trạng thái CSL}\label{alg:state-projection}
 \textit{\underline{projectSnapshot}}(\textit{snapshot, mapping, state})\par
 \textbf{Đầu vào}\quad Ảnh đã xác nhận đúng phiên, đúng thứ tự và đầy đủ, ánh xạ XML và trạng thái USE.\par
@@ -1164,7 +1167,7 @@ Thuật toán~\ref{alg:state-projection} tách việc chuẩn bị phép chiếu
 \end{thesissteps}
 \textbf{end}\par
 \smallskip\hrule
-\end{minipage}
+\end{thesisalgorithm}
 
 \smallskip
 Sau khi chuẩn bị thành công, USE lưu trạng thái trước cập nhật để đánh giá các điều kiện cần đối chiếu hai mốc ở Mục~\ref{sec:2-7-1}. Nếu lỗi xảy ra trong lúc áp dụng phép chiếu, trạng thái có thể đã thay đổi một phần và bộ kiểm chứng duy trì trạng thái tạm dừng để chẩn đoán.
