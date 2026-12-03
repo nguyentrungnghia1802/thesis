@@ -1322,8 +1322,7 @@ Kiến trúc của hệ thống USE-JaCaMo được tổ chức theo mô hình h
   both/.style={{Latex[length=2mm,width=1.35mm]}-{Latex[length=2mm,width=1.35mm]},
                draw=black!80, line width=.6pt}
 ]
-  % Khung viền mảnh bao ngoài
-  \draw[black!30, line width=.5pt, rounded corners=1.2mm] (-1, 29.5) rectangle (155, -35.5);
+  \path[use as bounding box] (-1, 29.5) rectangle (155, -35.5);
 
   % 1. Đầu vào
   \node[inbox, minimum width=26mm, minimum height=9.5mm] (mrv) at (17, 20.5)
