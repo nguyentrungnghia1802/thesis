@@ -1400,7 +1400,7 @@ Luồng tương tác theo thời gian giữa người dùng, plugin, lõi USE v�
   ret/.style={-{Latex[length=1.9mm,width=1.2mm]}, dashed, draw=black!70, line width=.55pt},
   msglbl/.style={font=\scriptsize, fill=white, inner sep=1pt}
 ]
-  \draw[black!55, line width=.55pt, rounded corners=1mm] (-2, 9) rectangle (155, -73);
+  \path[use as bounding box] (-2, 9) rectangle (155, -73);
 
   \node[actor] (u) at (16, 0) {Người dùng};
   \node[pluginactor] (p) at (56, 0) {Plugin\\USE-JaCaMo};
