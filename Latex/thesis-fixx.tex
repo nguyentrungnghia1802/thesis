@@ -245,6 +245,7 @@ DSL & Domain-Specific Language & Ngôn ngữ hướng miền \\ \hline
 EBNF & Extended Backus--Naur Form & Dạng Backus--Naur mở rộng \\ \hline
 FIPA & Foundation for Intelligent Physical Agents & Tổ chức xây dựng tiêu chuẩn cho tác tử thông minh \\ \hline
 GPL & General-Purpose Language & Ngôn ngữ lập trình mục đích chung \\ \hline
+IPC & Inter-Process Communication & Giao tiếp liên tiến trình \\ \hline
 JDK & Java Development Kit & Bộ công cụ phát triển Java \\ \hline
 MAS & Multi-Agent System & Hệ thống đa tác tử \\ \hline
 MDE & Model-Driven Engineering & Kỹ nghệ hướng mô hình \\ \hline
@@ -899,10 +900,10 @@ Hình~\ref{fig:2-2} thể hiện mô hình CSL tương ứng trên giao diện U
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig-csl-state-example.png}
-\caption{Trạng thái tổng hợp CSL tại điểm kiểm tra 47 của một lần chạy Auction trên USE.}\label{fig:csl-state-example}
+\caption{Trạng thái tổng hợp CSL tại điểm kiểm tra 41 của một lần chạy Auction trên USE.}\label{fig:csl-state-example}
 \end{figure}
 
-Hình~\ref{fig:csl-state-example} minh họa một trạng thái CSL cụ thể của bài toán đấu giá được hiển thị trong thẻ \texttt{OAL State} trên USE. Một trạng thái CSL đầy đủ được cấu thành từ bốn loại thông tin cốt lõi. Thứ nhất là tập các đối tượng đang tồn tại thuộc các kiểu đã khai báo, chẳng hạn ngữ cảnh tổ chức \texttt{aorg}, nhóm \texttt{agrp}, các ngữ cảnh tác tử và các đối tượng phiên đấu giá \texttt{a1}, \texttt{a2}. Thứ hai là giá trị thuộc tính tại thời điểm quan sát của từng đối tượng, ví dụ phiên đấu giá đang ở trạng thái mở (\texttt{running = true}) kèm mức giá tốt nhất hiện tại (\texttt{best\_bid}). Thứ ba là tập các liên kết cấu trúc thể hiện quan hệ phạm vi chứa đựng và quan hệ quan sát giữa tác tử với thực thể. Thứ tư là các thể hiện vai trò ghi nhận chính xác tác tử nào đang đảm nhiệm vai trò \texttt{auctioneer} hay \texttt{participant} trong nhóm \texttt{agrp}.
+Hình~\ref{fig:csl-state-example} minh họa trạng thái CSL của bài toán đấu giá khi mở lại ảnh chụp từ vết thực thi bằng \texttt{OAL State} trên USE. Một trạng thái CSL đầy đủ được cấu thành từ bốn loại thông tin cốt lõi. Thứ nhất là tập các đối tượng đang tồn tại thuộc các kiểu đã khai báo, chẳng hạn ngữ cảnh tổ chức \texttt{aorg}, nhóm \texttt{agrp}, các ngữ cảnh tác tử và các đối tượng phiên đấu giá \texttt{a1}, \texttt{a2}. Thứ hai là giá trị thuộc tính tại thời điểm quan sát của từng đối tượng, ví dụ phiên đấu giá đang ở trạng thái mở (\texttt{running = true}) kèm mức giá tốt nhất hiện tại (\texttt{best\_bid}). Thứ ba là tập các liên kết cấu trúc thể hiện quan hệ phạm vi chứa đựng và quan hệ quan sát giữa tác tử với thực thể. Thứ tư là các thể hiện vai trò ghi nhận chính xác tác tử nào đang đảm nhiệm vai trò \texttt{auctioneer} hay \texttt{participant} trong nhóm \texttt{agrp}.
 
 Một trạng thái CSL được xem là \emph{hợp lệ} (admissible state) khi cấu trúc các đối tượng và liên kết tuân thủ đúng siêu mô hình đã khai báo, đồng thời mọi đối tượng trong trạng thái đó đều thỏa mãn toàn bộ các bất biến OCL. Chẳng hạn, trên trạng thái ở Hình~\ref{fig:csl-state-example}, bất biến \texttt{ValidBid} yêu cầu thuộc tính \texttt{best\_bid} của mọi đối tượng \texttt{Auction} phải không âm, còn bất biến \texttt{RunningAuctionIsObserved} đòi hỏi mỗi phiên đang mở phải có ít nhất một tác tử giữ vai trò \texttt{auctioneer} đang theo dõi. Chỉ cần một bất biến sai, trạng thái tại mốc đó lập tức bị coi là không hợp lệ.
 
@@ -972,7 +973,7 @@ Một điểm điều chỉnh quan trọng khi áp dụng mô hình này cho ki�
 \caption{Trạng thái đánh dấu iStar của phiên \texttt{a2} tại điểm kiểm tra 41 trên USE.}\label{fig:istar-state-example}
 \end{figure}
 
-Hình~\ref{fig:istar-state-example} minh họa một trạng thái đánh dấu của mô hình iStar trong thẻ \texttt{iStarSCN} trên giao diện USE. Trên hình, mỗi phần tử ý định đều mang một nhãn trạng thái rõ ràng phản ánh tiến độ thực tế của hệ thống tính đến mốc đang xét. Chẳng hạn, những nhiệm vụ đã thu đủ bằng chứng tiền điều kiện và hậu điều kiện được đánh dấu đạt (\texttt{FULFILLED}) và lan truyền lên mục tiêu cha qua quan hệ tinh chỉnh AND, những mục tiêu duy trì chưa ghi nhận sai lệch giữ trạng thái \texttt{FULFILLED}, trong khi các nhiệm vụ mới bắt đầu hoặc mục tiêu cha còn thiếu nhánh con vẫn ở trạng thái chờ (\texttt{PENDING}) hoặc chưa xác định (\texttt{UNKNOWN}).
+Hình~\ref{fig:istar-state-example} minh họa một trạng thái đánh dấu của mô hình iStar trong thẻ \texttt{iStarSCN} trên giao diện USE. Trên hình, mỗi phần tử ý định đều mang một nhãn trạng thái rõ ràng phản ánh tiến độ thực tế của hệ thống tính đến mốc đang xét. Chẳng hạn, các nhiệm vụ đã thu đủ bằng chứng tiền điều kiện và hậu điều kiện như \texttt{FocusForBid} và \texttt{ObserveBid} được đánh dấu đạt (\texttt{FULFILLED}) rồi lan truyền qua quan hệ tinh chỉnh AND lên mục tiêu \texttt{bid}, các mục tiêu duy trì như \texttt{SafeBid} và \texttt{BidNeverIncreases} tiếp tục giữ trạng thái \texttt{FULFILLED}, trong khi nhiệm vụ đóng phiên \texttt{StopAuction} đang ở trạng thái chờ (\texttt{PENDING}) và mục tiêu gốc \texttt{AuctionCompleted} vẫn chưa xác định (\texttt{UNKNOWN}).
 
 Bên cạnh đó, vì nhiều tiến trình có thể hoạt động song song trên cùng một bản đặc tả, JCM2USE áp dụng cơ chế thể hiện theo đối tượng ngữ cảnh. Khai báo \texttt{@csl-context} chỉ định kiểu đối tượng CSL làm ngữ cảnh đánh giá (ví dụ kiểu \texttt{Auction}). Với mỗi đối tượng thuộc kiểu này đang tồn tại trong trạng thái CSL chia sẻ, bộ kiểm chứng duy trì một phiên đánh dấu iStar độc lập với biến \texttt{self} gắn cố định cho chính đối tượng đó, thể hiện qua hộp chọn \texttt{Execution} ở Hình~\ref{fig:istar-state-example}. Nhờ cơ chế tách phiên này, hai cuộc đấu giá \texttt{a1} và \texttt{a2} cùng đọc dữ liệu trên một trạng thái CSL chung nhưng vẫn có lịch sử tiến độ mục tiêu hoàn toàn riêng biệt.
 
@@ -1308,124 +1309,98 @@ Kiến trúc của hệ thống USE--JaCaMo được tổ chức theo mô hình 
 \centering
 \begin{tikzpicture}[
   x=1mm, y=1mm, font=\footnotesize,
-  % Bảng màu chuẩn Azure
-  azurebox/.style={draw={rgb,255:red,0;green,120;blue,212}, line width=.65pt,
-                   rounded corners=1.2mm, fill={rgb,255:red,239;green,246;blue,252},
-                   align=center, minimum width=31mm, minimum height=10.5mm, inner sep=1.2mm},
-  basebox/.style={draw=black!60, line width=.55pt, rounded corners=1.2mm,
-                  fill=black!4, align=center, minimum width=31mm, minimum height=10.5mm, inner sep=1.2mm},
-  iobox/.style={draw=violet!60!black, line width=.55pt, rounded corners=1.2mm,
-                fill=violet!7, align=center, minimum width=26mm, minimum height=11mm, inner sep=1.2mm},
-  storebox/.style={draw=green!45!black, line width=.55pt, rounded corners=1.2mm,
-                   fill=green!8, align=center, minimum width=33mm, minimum height=11mm, inner sep=1.2mm},
-  jcmbox/.style={draw=orange!65!black, line width=.55pt, rounded corners=1.2mm,
-                 fill=orange!7, align=center, minimum width=22mm, minimum height=8.5mm, inner sep=1mm},
-  zone/.style={draw=black!45, dashed, line width=.55pt, rounded corners=1.5mm},
-  flow/.style={-{Latex[length=1.9mm,width=1.2mm]}, draw=black!80, line width=.6pt},
-  both/.style={{Latex[length=1.9mm,width=1.2mm]}-{Latex[length=1.9mm,width=1.2mm]},
+  box/.style={draw=black!70, line width=.55pt, rounded corners=1.2mm,
+              align=center, inner sep=1.4mm},
+  plugin/.style={box, fill=cyan!8, draw=cyan!55!black, line width=.65pt},
+  platform/.style={box, fill=black!4, draw=black!60},
+  jacamo/.style={box, fill=orange!9, draw=orange!60!black},
+  input/.style={box, fill=violet!9, draw=violet!55!black},
+  output/.style={box, fill=green!10, draw=green!50!black},
+  zone/.style={dashed, line width=.65pt, rounded corners=1.6mm},
+  flow/.style={-{Latex[length=1.9mm,width=1.25mm]}, draw=black!80, line width=.6pt},
+  both/.style={{Latex[length=1.9mm,width=1.25mm]}-{Latex[length=1.9mm,width=1.25mm]},
                draw=black!80, line width=.6pt},
-  replay/.style={-{Latex[length=1.8mm,width=1.1mm]}, dashed, draw=green!45!black, line width=.55pt},
-  badge/.style={circle, fill={rgb,255:red,0;green,120;blue,212}, text=white,
-                font=\tiny\bfseries, inner sep=0.9pt, minimum size=3.6mm},
-  lbl/.style={font=\scriptsize, fill=white, inner sep=1pt}
+  replay/.style={-{Latex[length=1.9mm,width=1.25mm]}, dashed,
+                 draw=green!45!black, line width=.6pt},
+  flowbadge/.style={circle, fill=cyan!60!black, text=white, inner sep=0pt,
+               minimum size=4.1mm, font=\scriptsize\bfseries},
+  ztitle/.style={anchor=north west, font=\scriptsize\bfseries}
 ]
-  % Khung bao ngoài toàn sơ đồ
-  \draw[black!45, line width=.55pt, rounded corners=1.2mm] (0, 22) rectangle (158, -84);
+  % Khung bao ngoài toàn sơ đồ (rộng 158mm, vừa khít lề A4)
+  \draw[black!45, line width=.55pt, rounded corners=1mm] (-1, 30) rectangle (157, -69);
 
-  % === VÙNG 1: ĐẦU VÀO (TRÁI) ===
-  \draw[zone, fill=violet!2] (3, 18) rectangle (33, -43);
-  \node[anchor=north west, font=\scriptsize\bfseries, text=violet!65!black] at (4.5, 17) {Gói \texttt{.mrv}};
-  \node[iobox] (inSpec) at (18, -1) {Đặc tả\\CSL, iStar, XML};
-  \node[iobox] (inJcm) at (18, -32) {Ứng dụng\\JaCaMo};
+  % 1. Vùng Gói thực nghiệm .mrv (trái)
+  \draw[zone, draw=violet!55!black, fill=violet!2] (2, 27.5) rectangle (31, -55);
+  \node[ztitle, text=violet!65!black] at (3.5, 26.7) {Gói \texttt{.mrv}};
+  \node[input, minimum width=25mm, minimum height=11mm] (spec) at (16.5, 3)
+    {Đặc tả\\{\scriptsize CSL, iStar, XML}};
+  \node[input, minimum width=25mm, minimum height=11mm] (jcmApp) at (16.5, -39)
+    {Ứng dụng\\JaCaMo};
 
-  % === VÙNG 2: TIẾN TRÌNH USE (JVM 1 - TRÊN PHẢI) ===
-  \draw[zone, draw={rgb,255:red,0;green,120;blue,212}, fill={rgb,255:red,248;green,251;blue,255}]
-    (38, 18) rectangle (155, -39);
-  \node[anchor=north west, font=\scriptsize\bfseries, text={rgb,255:red,0;green,120;blue,212}]
-    at (40, 17) {Môi trường USE (Tiến trình chủ)};
+  % 2. Vùng Môi trường USE (giữa-phải, trên)
+  \draw[zone, draw=cyan!55!black, fill=cyan!2] (38, 27.5) rectangle (154, -23);
+  \node[ztitle, text=cyan!65!black] at (40, 26.7) {Môi trường USE (Tiến trình chủ)};
 
-  % Tầng use-gui (trên cùng trong USE)
-  \node[basebox, minimum width=106mm, minimum height=9mm] (gui) at (96.5, 4)
-    {Tầng giao diện \texttt{use-gui}\\[-1pt]
-     {\scriptsize Cửa sổ thực nghiệm, \texttt{OAL State}, \texttt{iStarSCN}, \texttt{OCL}, \texttt{Checkpoints}}};
+  % Tầng giao diện use-gui
+  \node[platform, minimum width=111.5mm, minimum height=8.5mm] (gui) at (96.25, 18.5)
+    {{\bfseries Tầng giao diện \texttt{use-gui}}\\{\scriptsize Cửa sổ thực nghiệm, \texttt{OAL State}, \texttt{iStarSCN}, \texttt{OCL}, \texttt{Checkpoints}}};
 
-  % Khối use-plugin (hàng giữa trong USE)
-  \draw[draw={rgb,255:red,0;green,120;blue,212}, dotted, line width=.6pt, rounded corners=1.2mm]
-    (41, -3.5) rectangle (152, -21);
-  \node[font=\tiny\bfseries, fill=white, inner sep=.7pt,
-        text={rgb,255:red,0;green,120;blue,212}]
-    at (115, -3.5) {Mô-đun mở rộng \texttt{use-plugin}};
+  % Khung mô-đun use-plugin (bên trái-giữa)
+  \draw[dotted, draw=cyan!60!black, line width=.65pt, rounded corners=1.2mm, fill=white]
+    (40.5, 10.5) rectangle (115.5, -20.5);
+  \node[anchor=north east, font=\scriptsize\bfseries, text=cyan!60!black]
+    at (114.8, 10.2) {Mô-đun mở rộng \texttt{use-plugin}};
 
-  \node[azurebox] (comp) at (58, -13) {Biên dịch đặc tả\\CSL / iStar / XML};
-  \node[azurebox] (coord) at (96.5, -13) {Điều phối phiên\\\& Giao tiếp IPC};
-  \node[azurebox] (verif) at (135, -13) {Chiếu CSL \&\\Kiểm chứng iStar};
+  \node[plugin, minimum width=31mm, minimum height=10mm] (compiler) at (57.5, 3)
+    {Biên dịch đặc tả\\{\scriptsize CSL / iStar / XML}};
+  \node[plugin, minimum width=31mm, minimum height=10mm] (coord) at (57.5, -13.5)
+    {Điều phối phiên\\\& Giao tiếp IPC};
+  \node[plugin, minimum width=31mm, minimum height=10mm] (verifier) at (98.5, -13.5)
+    {Chiếu CSL \&\\Kiểm chứng iStar};
 
-  % Tầng use-core (đáy trong USE)
-  \node[basebox, minimum width=89mm, minimum height=9mm] (core) at (96.5, -32)
-    {Tầng lõi \texttt{use-core}\\[-1pt]
-     {\scriptsize Quản lý mô hình lớp, trạng thái đối tượng và đánh giá OCL}};
+  % Tầng lõi use-core (khối dọc bên phải)
+  \node[platform, minimum width=27mm, minimum height=31mm] (core) at (138.5, -5)
+    {{\bfseries Tầng lõi}\\\texttt{use-core}\\[1.5mm]
+     {\scriptsize Quản lý mô hình,}\\{\scriptsize trạng thái đối tượng}\\{\scriptsize \& đánh giá OCL}};
 
-  % === VÙNG 3: TIẾN TRÌNH JACAMO (JVM 2 - DƯỚI TRÁI/GIỮA) ===
-  \draw[zone, draw=orange!65!black, fill=orange!2] (38, -44) rectangle (113, -71);
-  \node[anchor=north west, font=\scriptsize\bfseries, text=orange!70!black]
-    at (40, -45) {Tiến trình JaCaMo (Tách biệt)};
+  % 3. Vùng Tiến trình JaCaMo (dưới-trái)
+  \draw[zone, draw=orange!60!black, fill=orange!2] (38, -30) rectangle (95, -55);
+  \node[ztitle, font=\tiny\bfseries, text=orange!65!black] at (59, -30.8) {Tiến trình JaCaMo (Tách biệt)};
+  \node[platform, minimum width=53mm, minimum height=6.5mm, inner xsep=.6mm, font=\scriptsize] (monitor) at (66.5, -39)
+    {Giám sát điểm kiểm tra \& hàng rào tạm dừng};
+  \node[jacamo, minimum width=16mm, minimum height=7mm] (jason) at (48, -49.5) {Jason};
+  \node[jacamo, minimum width=17mm, minimum height=7mm] (cartago) at (66.5, -49.5) {CArtAgO};
+  \node[jacamo, minimum width=16mm, minimum height=7mm] (moise) at (85, -49.5) {Moise};
 
-  \node[basebox, minimum width=66mm, minimum height=7.5mm] (mon) at (75.5, -54)
-    {\scriptsize Giám sát điểm kiểm tra và hàng rào tạm dừng};
-  \node[jcmbox] (jason) at (52, -64.5) {Jason};
-  \node[jcmbox] (cart) at (75.5, -64.5) {CArtAgO};
-  \node[jcmbox] (moise) at (99, -64.5) {Moise};
+  % 4. Vùng Đầu ra & Lưu trữ (dưới-phải)
+  \draw[zone, draw=green!50!black, fill=green!2] (99, -30) rectangle (154, -55);
+  \node[ztitle, text=green!50!black] at (114, -30.8) {Đầu ra \& Lưu trữ};
+  \node[output, minimum width=50mm, minimum height=15mm] (storage) at (126.5, -44.5)
+    {Vết thực thi,\\ảnh chụp \&\\báo cáo kiểm chứng};
 
-  % === VÙNG 4: ĐẦU RA & LƯU TRỮ (DƯỚI PHẢI) ===
-  \draw[zone, draw=green!45!black, fill=green!2] (117, -44) rectangle (155, -71);
-  \node[anchor=north west, font=\scriptsize\bfseries, text=green!45!black]
-    at (119, -45) {Đầu ra \& Lưu trữ};
-  \node[storebox] (trace) at (136, -59) {Vết thực thi,\\ảnh chụp \&\\báo cáo kiểm chứng};
+  % Các luồng kết nối trực giao (không giao cắt)
+  \draw[both] (78, 14.25) -- (78, 10.5);
+  \draw[both] (138.5, 14.25) -- (138.5, 10.5);
+  \draw[flow] (spec.east) -- node[flowbadge] {1} (compiler.west);
+  \draw[flow] (compiler.east) -- node[flowbadge] {2} (125, 3);
+  \draw[flow] (compiler.south) -- (coord.north);
+  \draw[both] (coord.east) -- node[flowbadge] {4} (verifier.west);
+  \draw[both] (verifier.east) -- node[flowbadge] {5} (125, -13.5);
+  \draw[flow] (jcmApp.east) -- (monitor.west);
+  \draw[both] (57.5, -18.5) -- node[flowbadge, pos=.47] {3} (57.5, -35.75);
+  \draw[both] (jason.north) -- (48, -42.25);
+  \draw[both] (cartago.north) -- (66.5, -42.25);
+  \draw[both] (moise.north) -- (85, -42.25);
+  \draw[flow] (104, -18.5) -- node[flowbadge, pos=.43] {6} (104, -37);
+  \draw[replay] (111.5, -37) -- (111.5, -18.5);
+  \node[anchor=west, font=\scriptsize\itshape, text=green!45!black] at (112.5, -26.5) {Replay};
 
-  % === CÁC LUỒNG DỮ LIỆU ĐÁNH SỐ (1 -> 6) ===
-  % (1) Đầu vào đặc tả -> Biên dịch
-  \draw[flow] (inSpec.east) -- (35.5, -1) |- (comp.west);
-  \node[badge] at (35.5, -7) {1};
-
-  % (2) Biên dịch -> use-core & Điều phối
-  \draw[flow] (comp.south) -- (58, -27.5);
-  \draw[flow] (comp.east) -- (coord.west);
-
-  % (3) Ứng dụng JaCaMo -> Tiến trình JaCaMo & Điều phối <-> Giám sát
-  \draw[flow] (inJcm.east) -- (35.5, -32) |- (mon.west);
-  \draw[both] (coord.south) -- (96.5, -25) -- (63, -25)
-      -- (60, -25.8) -- (57, -25.8) -- (54, -25) -- (43, -25)
-      |- (105, -41.5) -- (105, -50.25);
-  \node[badge] at (58, -22.5) {2};
-  \node[badge] at (105, -41.5) {3};
-
-  % Kết nối nội bộ JaCaMo
-  \draw[{Latex[length=.75mm]}-{Latex[length=.75mm]}] (jason.north) -- (52, -57.75);
-  \draw[{Latex[length=.75mm]}-{Latex[length=.75mm]}] (cart.north) -- (75.5, -57.75);
-  \draw[{Latex[length=.75mm]}-{Latex[length=.75mm]}] (moise.north) -- (99, -57.75);
-
-  % (4) Điều phối <-> Chiếu & Kiểm chứng
-  \draw[both] (coord.east) -- (verif.west);
-  \node[badge] at (115.75, -13) {4};
-
-  % (5) Chiếu & Kiểm chứng <-> use-core & use-gui
-  \draw[both] (verif.south) -- (135, -27.5);
-  \node[badge] at (135, -23.5) {5};
-  \draw[flow] (verif.north) -- (135, -.5);
-  \draw[both] (coord.north) -- (gui.south);
-
-  % (6) Chiếu & Kiểm chứng -> Lưu trữ & Luồng Replay
-  \draw[flow] (146, -18.25) -- ([xshift=10mm]trace.north);
-  \node[badge] at (146, -41.5) {6};
-  \draw[replay] (trace.east) -- (153, -59) |- (verif.east);
-  \node[font=\tiny\itshape, text=green!45!black, fill=white, inner sep=.8pt]
-    at (152, -38.8) {Replay};
-
-  % === CHÚ GIẢI ĐÁY KHUNG ===
-  \draw[black!35, line width=.4pt] (3, -73.5) -- (155, -73.5);
-  \node[anchor=west, font=\scriptsize, align=left] at (4, -78.5)
-    {\textbf{Luồng chính}\quad (1) Nạp đặc tả \quad (2) Biên dịch khung lớp \quad (3) Ảnh chụp và quyết định\\
-     \phantom{\textbf{Luồng chính}}\quad (4) Dữ liệu phiên \quad (5) Đánh giá OCL \quad (6) Lưu vết};
+  % Chú giải các luồng chính ở đáy khung
+  \draw[black!35, line width=.4pt] (2, -57.5) -- (154, -57.5);
+  \node[anchor=west, font=\scriptsize] at (3, -61.5)
+    {\textbf{Luồng chính}\quad (1) Nạp đặc tả\quad (2) Biên dịch khung lớp\quad (3) Ảnh chụp và quyết định};
+  \node[anchor=west, font=\scriptsize] at (23.2, -65.7)
+    {(4) Dữ liệu phiên\quad (5) Đánh giá OCL\quad (6) Lưu vết và đánh giá lại (\textit{Replay})};
 \end{tikzpicture}
 \caption{Kiến trúc tổng thể của hệ thống kiểm chứng USE--JaCaMo.}\label{fig:3-architecture}
 \end{figure}
@@ -1509,7 +1484,7 @@ Hình~\ref{fig:3-use-jacamo} minh họa cửa sổ theo dõi trực tiếp của
 
 \section{Thiết lập thực nghiệm}\label{sec:3-2}
 
-Để đánh giá tính đúng đắn và khả năng áp dụng của phần mở rộng USE--JaCaMo, khóa luận tiến hành thực nghiệm trên bài toán đấu giá nhiều phiên chạy xen kẽ cùng các biến thể có kiểm soát. Mục này lần lượt giới thiệu bài toán nghiên cứu, môi trường thực nghiệm, các câu hỏi nghiên cứu và thiết kế bốn kịch bản kiểm thử.
+Để đánh giá tính đúng đắn và khả năng áp dụng của phần mở rộng USE--JaCaMo, khóa luận tiến hành thực nghiệm trên bài toán đấu giá nhiều phiên chạy xen kẽ cùng các biến thể có kiểm soát. Mục này lần lượt giới thiệu bài toán nghiên cứu, môi trường thực nghiệm, các câu hỏi nghiên cứu, tiêu chí đánh giá và thiết kế bốn kịch bản kiểm thử.
 
 \subsection{Bài toán nghiên cứu và môi trường thực nghiệm}\label{sec:3-2-1}
 
@@ -1614,6 +1589,7 @@ Kết quả phân tách này được thể hiện trực quan qua sơ đồ \te
 \caption{Mục tiêu hoàn thành của hai cuộc đấu giá tại điểm kiểm tra cuối 58 (TN01).}\label{fig:3-auction-end}
 \end{figure}
 
+\FloatBarrier
 \subsection{Phản hồi kiểm chứng khi có vi phạm và thiếu dữ liệu}\label{sec:3-4-2}
 
 Sau khi xác nhận khả năng bảo toàn trạng thái trên kịch bản chuẩn, hai kịch bản TN03 và TN04 được đối chiếu nhằm trả lời RQ2 về khả năng phát hiện vi phạm mục tiêu, phân biệt lỗi hệ thống với trường hợp thiếu dữ liệu và độ kịp thời của phản hồi tạm dừng. Trong cả hai kịch bản này, USE đều yêu cầu JaCaMo duy trì trạng thái tạm dừng nhưng với hai mã quyết định hoàn toàn khác nhau phản ánh đúng bản chất sự cố.
@@ -1675,7 +1651,7 @@ Như thể hiện ở Hình~\ref{fig:3-missing-bid}, thanh trạng thái của U
 \toprule
 \textbf{Kịch bản} & \textbf{Tiêu chí / RQ} & \textbf{Thiết lập kiểm thử} & \textbf{Kết quả quan sát được} \\
 \midrule
-TN01 & TC1, TC2, TC3 / RQ1 & Chạy chuẩn 2 phiên \texttt{a1}, \texttt{a2} xen kẽ trên cùng đặc tả. & Bảo toàn định danh, khớp giá và vai trò; tách biệt tiến độ \texttt{PENDING}/\texttt{FULFILLED} giữa \texttt{a1} và \texttt{a2}; đạt 58/58 mốc \texttt{APPROVE}. \\
+TN01 & TC1, TC2, TC3, TC4 / RQ1 & Chạy chuẩn 2 phiên \texttt{a1}, \texttt{a2} xen kẽ trên cùng đặc tả. & Bảo toàn định danh, khớp giá và vai trò; tách biệt tiến độ \texttt{PENDING}/\texttt{FULFILLED} giữa \texttt{a1} và \texttt{a2}; đạt 58/58 mốc \texttt{APPROVE}. \\
 TN02 & TC6 / RQ3 & Đánh giá lại vết 58 ảnh chụp của TN01 trên cùng đặc tả và XML. & Khớp 100\% quyết định và tập mục tiêu, nhiệm vụ đã đạt theo từng ngữ cảnh tại cả 58 mốc. \\
 TN03 & TC3, TC4, TC5 / RQ2 & Biến thể lỗi ghi đè giá từ 10 lên 20 (đối chứng giữ giá 10). & Mốc chuyển giao phát hiện \texttt{VIOLATED} mục tiêu \texttt{BidNeverIncreases}, trả \texttt{HOLD\_FAILURE} kịp thời; mốc cuối nhóm bỏ sót giá trung gian 10. \\
 TN04 & TC4, TC5 / RQ2 & Bỏ công bố thuộc tính bắt buộc \texttt{best\_bid} ở hiện vật JaCaMo. & Phát hiện thiếu dữ liệu chiếu, trả \texttt{HOLD\_UNVERIFIED}; mốc chuyển giao chặn kịp bước kế tiếp, mốc cuối nhóm chặn muộn hơn. \\
@@ -1703,7 +1679,7 @@ Từ thực tế đó, phương pháp có thể được mở rộng theo hai h�
 
 \section{Tổng kết chương}\label{sec:3-5}
 
-Chương này đã trình bày kiến trúc tích hợp hai tiến trình giữa USE và JaCaMo, các thành phần cài đặt chính trong mô-đun mở rộng \texttt{use-plugin} cùng hướng dẫn triển khai và sử dụng công cụ. Qua bốn kịch bản thực nghiệm trên bài toán đấu giá, hệ thống đã trả lời rõ ràng cả ba câu hỏi nghiên cứu, bao gồm bảo toàn định danh và theo dõi độc lập tiến độ của hai phiên chạy xen kẽ (TN01), tái hiện chính xác toàn bộ kết quả trên 58 mốc khi đánh giá lại vết đã lưu (TN02), đồng thời phân biệt rõ vi phạm mục tiêu với trường hợp thiếu dữ liệu bắt buộc (TN03, TN04). Bên cạnh những kết quả đạt được, phân tích hạn chế cũng chỉ ra hai hướng phát triển thiết thực là chuẩn hóa luật ánh xạ tái sử dụng và hỗ trợ đặt điểm kiểm tra theo sự kiện nghiệp vụ.
+Chương này đã trình bày kiến trúc tích hợp hai tiến trình giữa USE và JaCaMo, luồng tương tác cùng hướng dẫn triển khai và sử dụng công cụ. Qua bốn kịch bản thực nghiệm trên bài toán đấu giá, hệ thống đáp ứng bộ sáu tiêu chí đánh giá (TC1--TC6) và kết quả thực nghiệm trả lời cả ba câu hỏi nghiên cứu, bao gồm bảo toàn định danh và theo dõi độc lập tiến độ của hai phiên chạy xen kẽ (TN01), tái hiện chính xác toàn bộ kết quả trên 58 mốc khi đánh giá lại vết đã lưu (TN02), đồng thời phân biệt rõ vi phạm mục tiêu với trường hợp thiếu dữ liệu bắt buộc (TN03, TN04). Bên cạnh những kết quả đạt được, phân tích hạn chế cũng chỉ ra hai hướng phát triển thiết thực là chuẩn hóa luật ánh xạ tái sử dụng và hỗ trợ đặt điểm kiểm tra theo sự kiện nghiệp vụ.
 
 \chapter*{KẾT LUẬN}\label{ket-luan}
 \addcontentsline{toc}{chapter}{KẾT LUẬN}
