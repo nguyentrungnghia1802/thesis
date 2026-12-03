@@ -168,12 +168,12 @@
 \newlength{\thesissignaturewidth}
 \newcommand*{\thesissignature}{%
   \par\begingroup
-  \settowidth{\thesissignaturewidth}{Hà Nội, ngày ..... tháng 12 năm 2026}%
+  \settowidth{\thesissignaturewidth}{Hà Nội, ngày ... tháng 12 năm 2026}%
   \noindent\hfill
   \begin{minipage}[t]{\thesissignaturewidth}
     \centering
     \setlength{\parskip}{6pt}%
-    Hà Nội, ngày ..... tháng 12 năm 2026\par
+    Hà Nội, ngày ... tháng 12 năm 2026\par
     \textbf{Sinh viên}\par
     \vspace{4.1\baselineskip}
     \textbf{NGUYỄN TRUNG NGHĨA}\par
@@ -384,7 +384,7 @@ Cách đọc và ký pháp minh họa các phần tử trong bảng tuân theo h
 \centering
 \small
 \renewcommand{\arraystretch}{1.03}
-\caption{Ký pháp các chủ thể và phần tử ý định trong iStar 2.0}\label{tab:1-1}
+\caption{Ký pháp các chủ thể và phần tử ý định trong iStar 2.0.}\label{tab:1-1}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1355}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1709}}
@@ -427,7 +427,7 @@ Quan hệ chuyên biệt hóa (is-a) nối tác nhân cụ thể hơn với tác
 \centering
 \small
 \renewcommand{\arraystretch}{1.00}
-\caption{Ký pháp đường nối trong iStar 2.0}\label{tab:istar-relations}
+\caption{Ký pháp đường nối trong iStar 2.0.}\label{tab:istar-relations}
 \begin{tabular}{@{}>{\centering\arraybackslash}m{.19\linewidth}
   >{\raggedright\arraybackslash}m{.22\linewidth}
   >{\raggedright\arraybackslash}m{.53\linewidth}@{}}
@@ -896,7 +896,7 @@ Trong Đoạn mã~\ref{code:csl-auction-sample}, cấu trúc phân cấp của t
 \FloatBarrier
 \afterfiguretext
 
-Hình~\ref{fig:2-2} thể hiện mô hình CSL tương ứng trên giao diện USE. Ở đây, \texttt{AuctionOrg} chứa ngữ cảnh \texttt{auctionGroup}, nơi khai báo hai vai trò \texttt{auctioneer}, \texttt{participant} và thực thể \texttt{Auction}. Các thuộc tính \texttt{running}, \texttt{best\_bid} và \texttt{winner} lưu thông tin diễn biến và kết quả của từng phiên đấu giá.
+Trên giao diện đồ họa của Hình~\ref{fig:2-2}, cây cấu trúc bên trái liệt kê toàn bộ thành phần đã khai báo, còn sơ đồ bên phải biểu diễn trực quan quan hệ chứa đựng giữa các ngữ cảnh cùng các thuộc tính \texttt{running}, \texttt{best\_bid} và \texttt{winner} lưu diễn biến của từng phiên đấu giá.
 
 \subsection{Trạng thái}\label{sec:csl-state}
 
@@ -954,7 +954,7 @@ Tương tự như CSL, mô hình iStar mở rộng ở Hình~\ref{fig:2-4} chỉ
 \centering
 \small
 \renewcommand{\arraystretch}{1.15}
-\caption{Quy tắc đánh giá tức thời các cấu trúc trong mô hình iStar mở rộng}\label{tab:istar-eval-rules}
+\caption{Quy tắc đánh giá tức thời các cấu trúc trong mô hình iStar mở rộng.}\label{tab:istar-eval-rules}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}
   >{\raggedright\arraybackslash}p{.36\linewidth}
   >{\raggedright\arraybackslash}p{.36\linewidth}@{}}
@@ -1001,7 +1001,7 @@ Bảng~\ref{tab:2-1} trình bày các tương ứng dùng trong ca Auction. Ba n
 \centering
 \small
 \setstretch{1.12}
-\caption{Luật ánh xạ thuộc tính của Auction}\label{tab:2-1}
+\caption{Luật ánh xạ thuộc tính của Auction.}\label{tab:2-1}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2472}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2472}}
@@ -1114,12 +1114,6 @@ Tại mốc đã chọn, bộ điều phối tạm ngừng tiếp nhận hoạt 
 \paragraph{Chiếu ảnh chụp sang trạng thái CSL.}
 Ảnh chụp đã nhận cần được chuyển thành các đối tượng, giá trị thuộc tính và liên kết mà USE có thể đánh giá. Phép chiếu phải nhận ra cùng một đối tượng qua nhiều ảnh và nối đúng các thành phần có liên quan, để việc cập nhật trạng thái và lịch sử đánh giá gắn với đúng đối tượng nguồn.
 
-USE kiểm tra lần chạy, thứ tự và độ đầy đủ của ảnh trước khi dựng đối tượng. Một yêu cầu lặp lại đúng nội dung của ảnh vừa xử lý có thể nhận kết quả đã ghi. Với ảnh không đầy đủ, công cụ giữ lại trạng thái đã có và chuyển sang quyết định chưa đủ căn cứ kiểm chứng. Ảnh đầy đủ được lập chỉ mục theo định danh nguồn, sau đó các luật XML được áp dụng cho từng nguồn phù hợp. Giá trị phải có mặt và chuyển được sang kiểu của thuộc tính đích, chẳng hạn giá trị giá phải chuyển được sang Real hữu hạn. Mỗi đối tượng được nhận diện bằng một bộ ba gồm mã lần chạy, định danh nguồn trong JaCaMo và kiểu CSL đích.
-
-Khóa này cho phép hai nguồn cùng kiểu tạo hai đối tượng riêng, đồng thời đưa các giá trị quan sát lại của cùng một nguồn về đúng đối tượng. Một thể hiện vai trò được xác định từ loại vai trò, chủ thể đảm nhiệm và ngữ cảnh tổ chức. Nếu một chủ thể đảm nhiệm vai trò ở hai ngữ cảnh, mỗi lần đảm nhiệm được biểu diễn bằng một thể hiện riêng. Sau khi xác định đối tượng, bộ chiếu dựng quan hệ giữa chúng. Quan hệ phạm vi nối thực thể hoặc ngữ cảnh con với ngữ cảnh sở hữu dựa trên khai báo CSL và thông tin không gian làm việc hoặc ngữ cảnh cha. Từ dữ liệu quan sát, bộ chiếu nối tác tử với hiện vật đang được quan sát. Thông tin về thành viên xác định liên kết giữa chủ thể và nhóm tương ứng. Khi một chủ thể đảm nhiệm vai trò, bộ chiếu tạo thể hiện vai trò rồi nối thể hiện đó với chủ thể và ngữ cảnh tổ chức. Các quy tắc này được dùng chung cho những mô hình có đủ dữ liệu nguồn tương ứng. Nếu một liên kết nghiệp vụ khác cần có trong trạng thái đích, cần thu được dữ liệu nguồn và bổ sung quy tắc dựng liên kết tương ứng. Nếu một đầu liên kết bắt buộc bị thiếu hoặc có nhiều đối tượng phù hợp, phép chiếu báo lỗi.
-
-Thuật toán~\ref{alg:state-projection} tách việc chuẩn bị phép chiếu khỏi bước cập nhật trạng thái trong USE. Trong giả mã, \(R\) là tập bản ghi đối tượng và \(L\) là tập liên kết đã chuẩn bị. Lỗi khi ánh xạ, dựng liên kết hoặc kiểm tra chu trình kết thúc phép chuẩn bị trước khi sửa trạng thái. Việc tách hai bước giúp USE kiểm tra các đối tượng và đầu nối từ ảnh chụp trước khi áp dụng thay đổi. Chẳng hạn, nếu quan hệ quan sát chưa xác định được hiện vật tương ứng, USE báo lỗi ngay ở bước chuẩn bị và giữ lại trạng thái đã có.
-
 \begin{thesisalgorithm}[htbp]
 \small
 \setstretch{.88}
@@ -1169,9 +1163,16 @@ Thuật toán~\ref{alg:state-projection} tách việc chuẩn bị phép chiếu
 \smallskip\hrule
 \end{thesisalgorithm}
 
+USE kiểm tra lần chạy, thứ tự và độ đầy đủ của ảnh trước khi dựng đối tượng. Một yêu cầu lặp lại đúng nội dung của ảnh vừa xử lý có thể nhận kết quả đã ghi. Với ảnh không đầy đủ, công cụ giữ lại trạng thái đã có và chuyển sang quyết định chưa đủ căn cứ kiểm chứng. Ảnh đầy đủ được lập chỉ mục theo định danh nguồn, sau đó các luật XML được áp dụng cho từng nguồn phù hợp. Giá trị phải có mặt và chuyển được sang kiểu của thuộc tính đích, chẳng hạn giá trị giá phải chuyển được sang Real hữu hạn. Mỗi đối tượng được nhận diện bằng một bộ ba gồm mã lần chạy, định danh nguồn trong JaCaMo và kiểu CSL đích.
+
+Khóa này cho phép hai nguồn cùng kiểu tạo hai đối tượng riêng, đồng thời đưa các giá trị quan sát lại của cùng một nguồn về đúng đối tượng. Một thể hiện vai trò được xác định từ loại vai trò, chủ thể đảm nhiệm và ngữ cảnh tổ chức. Nếu một chủ thể đảm nhiệm vai trò ở hai ngữ cảnh, mỗi lần đảm nhiệm được biểu diễn bằng một thể hiện riêng. Sau khi xác định đối tượng, bộ chiếu dựng quan hệ giữa chúng. Quan hệ phạm vi nối thực thể hoặc ngữ cảnh con với ngữ cảnh sở hữu dựa trên khai báo CSL và thông tin không gian làm việc hoặc ngữ cảnh cha. Từ dữ liệu quan sát, bộ chiếu nối tác tử với hiện vật đang được quan sát. Thông tin về thành viên xác định liên kết giữa chủ thể và nhóm tương ứng. Khi một chủ thể đảm nhiệm vai trò, bộ chiếu tạo thể hiện vai trò rồi nối thể hiện đó với chủ thể và ngữ cảnh tổ chức. Các quy tắc này được dùng chung cho những mô hình có đủ dữ liệu nguồn tương ứng. Nếu một liên kết nghiệp vụ khác cần có trong trạng thái đích, cần thu được dữ liệu nguồn và bổ sung quy tắc dựng liên kết tương ứng. Nếu một đầu liên kết bắt buộc bị thiếu hoặc có nhiều đối tượng phù hợp, phép chiếu báo lỗi.
+
+Thuật toán~\ref{alg:state-projection} tách việc chuẩn bị phép chiếu khỏi bước cập nhật trạng thái trong USE. Trong giả mã, \(R\) là tập bản ghi đối tượng và \(L\) là tập liên kết đã chuẩn bị. Lỗi khi ánh xạ, dựng liên kết hoặc kiểm tra chu trình kết thúc phép chuẩn bị trước khi sửa trạng thái. Việc tách hai bước giúp USE kiểm tra các đối tượng và đầu nối từ ảnh chụp trước khi áp dụng thay đổi. Chẳng hạn, nếu quan hệ quan sát chưa xác định được hiện vật tương ứng, USE báo lỗi ngay ở bước chuẩn bị và giữ lại trạng thái đã có.
+
 \smallskip
 Sau khi chuẩn bị thành công, USE lưu trạng thái trước cập nhật để đánh giá các điều kiện cần đối chiếu hai mốc ở Mục~\ref{sec:2-7-1}. Nếu lỗi xảy ra trong lúc áp dụng phép chiếu, trạng thái có thể đã thay đổi một phần và bộ kiểm chứng duy trì trạng thái tạm dừng để chẩn đoán.
 
+\FloatBarrier
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=6.18in,height=.75\textheight]{figures/fig-2-5.png}
@@ -1180,6 +1181,8 @@ Sau khi chuẩn bị thành công, USE lưu trạng thái trước cập nhật 
 \afterfiguretext
 
 Hình~\ref{fig:2-5} ghi hai giá tốt nhất khác nhau do các hiện vật \texttt{a1} và \texttt{a2} công bố tại điểm kiểm tra 47. Có thể đối chiếu từng giá trị nguồn với thuộc tính của đối tượng CSL tương ứng trong phần (a) của Hình~\ref{fig:2-6}, được dựng từ trạng thái đã lưu tại cùng điểm kiểm tra.
+
+Hình~\ref{fig:2-6} tách các liên kết của cùng một trạng thái thành ba khung để thấy rõ đầu nối. Khung (a) cho thấy \texttt{a1} và \texttt{a2} là hai đối tượng riêng trong nhóm \texttt{agrp} và giá tốt nhất của mỗi đối tượng khớp với dữ liệu nguồn ở Hình~\ref{fig:2-5}. Khung (b) đặt mỗi thể hiện vai trò cạnh tác tử đảm nhiệm vai trò đó. Khung (c) đặt các tác tử giữa hai đối tượng đấu giá để lần theo các liên kết quan sát. Khung (b) rút gọn tên vai trò, trong khi khung (a) trình bày tập trung các thuộc tính của hai đối tượng đấu giá. Phép chiếu cũng giữ việc đảm nhiệm vai trò trong nhóm.
 
 \begin{figure}[htbp]
 \centering
@@ -1192,20 +1195,23 @@ Hình~\ref{fig:2-5} ghi hai giá tốt nhất khác nhau do các hiện vật \t
 \includegraphics[width=.84\linewidth]{figures/fig-2-6-c.png}
 \caption{Trạng thái Auction trong OAL State theo nhóm liên kết.}\label{fig:2-6}
 \end{figure}
-\afterfiguretext
 
-Hình~\ref{fig:2-6} tách các liên kết của cùng một trạng thái thành ba khung để thấy rõ đầu nối. Khung (a) cho thấy \texttt{a1} và \texttt{a2} là hai đối tượng riêng trong nhóm \texttt{agrp} và giá tốt nhất của mỗi đối tượng khớp với dữ liệu nguồn ở Hình~\ref{fig:2-5}. Khung (b) đặt mỗi thể hiện vai trò cạnh tác tử đảm nhiệm vai trò đó. Khung (c) đặt các tác tử giữa hai đối tượng đấu giá để lần theo các liên kết quan sát. Khung (b) rút gọn tên vai trò, trong khi khung (a) trình bày tập trung các thuộc tính của hai đối tượng đấu giá. Phép chiếu cũng giữ việc đảm nhiệm vai trò trong nhóm. Hai ảnh dưới đây lấy trong cùng phiên Auction 26400acd, khi JaCaMo đang tạm dừng tại điểm kiểm tra 22.
+\FloatBarrier
+
+Hai ảnh dưới đây lấy trong cùng phiên Auction 26400acd, khi JaCaMo đang tạm dừng tại điểm kiểm tra 22.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=3.5827in,height=.75\textheight]{figures/fig-2-7.png}
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/fig-2-7.png}
 \caption{Vai trò trong nhóm agrp trên Moise.}\label{fig:2-7}
-\end{figure}
-
-\begin{figure}[htbp]
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
 \centering
-\includegraphics[width=3.5433in,height=.75\textheight]{figures/fig-2-8.png}
+\includegraphics[width=\linewidth]{figures/fig-2-8.png}
 \caption{Tác tử, vai trò và nhóm trong OAL State.}\label{fig:2-8}
+\end{minipage}
 \end{figure}
 \afterfiguretext
 
@@ -1855,7 +1861,7 @@ A. L. Dimeas and N. D. Hatziargyriou, ``Operation of a multiagent system for mic
 
 \bibitem{ref-45}
 
-Q. Wu et al., ``AutoGen: Enabling next-gen LLM applications via multi-agent conversations,'' in \emph{Proceedings of the First Conference on Language Modeling (COLM)}, 2024. \href{https://www.microsoft.com/en-us/research/wp-content/uploads/2023/08/LLM_agent.pdf}{Bản công bố}.
+Q. Wu et al., ``AutoGen: Enabling next-gen LLM applications via multi-agent conversations,'' in \emph{Proceedings of the First Conference on Language Modeling (COLM)}, 2024.
 
 \bibitem{ref-hudak}
 P. Hudak, ``Domain-specific languages,'' in \emph{Handbook of Programming Languages}, vol. 3, pp. 39--60, Macmillan Technical Publishing, 1997.
