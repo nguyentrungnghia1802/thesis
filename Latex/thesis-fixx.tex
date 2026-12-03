@@ -1303,113 +1303,80 @@ Chương này trình bày việc triển khai phần mở rộng trên công c�
 
 \subsection{Kiến trúc tổng thể}\label{sec:3-1-1}
 
-Kiến trúc của hệ thống USE--JaCaMo được tổ chức theo mô hình hai tiến trình tách biệt nhằm tận dụng bộ máy quản lý mô hình và đánh giá OCL sẵn có của USE mà không gây xung đột với thư viện thực thi của JaCaMo. Hình~\ref{fig:3-architecture} minh họa kiến trúc tổng thể theo từng vùng chức năng cùng luồng dữ liệu được đánh số từ (1) đến (6) xuyên suốt vòng đời một phiên kiểm chứng.
+Kiến trúc của hệ thống USE--JaCaMo được tổ chức theo mô hình hai tiến trình tách biệt nhằm tận dụng bộ máy quản lý mô hình và đánh giá OCL sẵn có của USE mà không gây xung đột với thư viện thực thi của JaCaMo. Hình~\ref{fig:3-architecture} trình bày tổng quan kiến trúc hệ thống, thể hiện rõ đầu vào, hai tiến trình vận hành cùng các kết quả đầu ra chính của quá trình kiểm chứng.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-  x=1mm, y=1mm, font=\footnotesize,
-  box/.style={draw=black!70, line width=.55pt, rounded corners=1.2mm,
-              align=center, inner sep=1.4mm},
-  plugin/.style={box, fill=cyan!8, draw=cyan!55!black, line width=.65pt},
-  platform/.style={box, fill=black!4, draw=black!60},
-  jacamo/.style={box, fill=orange!9, draw=orange!60!black},
-  input/.style={box, fill=violet!9, draw=violet!55!black},
-  output/.style={box, fill=green!10, draw=green!50!black},
-  zone/.style={dashed, line width=.65pt, rounded corners=1.6mm},
-  flow/.style={-{Latex[length=1.9mm,width=1.25mm]}, draw=black!80, line width=.6pt},
-  both/.style={{Latex[length=1.9mm,width=1.25mm]}-{Latex[length=1.9mm,width=1.25mm]},
-               draw=black!80, line width=.6pt},
-  replay/.style={-{Latex[length=1.9mm,width=1.25mm]}, dashed,
-                 draw=green!45!black, line width=.6pt},
-  flowbadge/.style={circle, fill=cyan!60!black, text=white, inner sep=0pt,
-               minimum size=4.1mm, font=\scriptsize\bfseries},
-  ztitle/.style={anchor=north west, font=\scriptsize\bfseries}
+  x=1mm, y=1mm, font=\small,
+  inputbox/.style={draw=black!75, line width=.6pt, fill=white, align=center,
+             inner sep=1.6mm, font=\footnotesize},
+  plugin/.style={draw=blue!55!black, line width=.65pt, fill=blue!5, align=center,
+                 minimum width=36mm, minimum height=10mm, inner sep=1.4mm, font=\footnotesize\bfseries},
+  proc/.style={draw=black!75, line width=.65pt, rounded corners=2.8mm, fill=black!3,
+               align=center, minimum width=42mm, minimum height=11mm, font=\footnotesize\bfseries},
+  flow/.style={-{Latex[length=2mm,width=1.35mm]}, draw=black!80, line width=.6pt},
+  dflow/.style={-{Latex[length=2mm,width=1.35mm]}, dashed, draw=black!70, line width=.55pt},
+  both/.style={{Latex[length=2mm,width=1.35mm]}-{Latex[length=2mm,width=1.35mm]},
+               draw=black!80, line width=.6pt}
 ]
-  % Khung bao ngoài toàn sơ đồ (rộng 158mm, vừa khít lề A4)
-  \draw[black!45, line width=.55pt, rounded corners=1mm] (-1, 30) rectangle (157, -69);
+  % Khung viền mảnh bao ngoài (rộng 153mm, vừa gọn lề A4)
+  \draw[black!30, line width=.5pt, rounded corners=1.2mm] (-1, 43) rectangle (152, -31.5);
 
-  % 1. Vùng Gói thực nghiệm .mrv (trái)
-  \draw[zone, draw=violet!55!black, fill=violet!2] (2, 27.5) rectangle (31, -55);
-  \node[ztitle, text=violet!65!black] at (3.5, 26.7) {Gói \texttt{.mrv}};
-  \node[input, minimum width=25mm, minimum height=11mm] (spec) at (16.5, 3)
-    {Đặc tả\\{\scriptsize CSL, iStar, XML}};
-  \node[input, minimum width=25mm, minimum height=11mm] (jcmApp) at (16.5, -39)
+  % 1. Đầu vào (trên và trái)
+  \node[inputbox, minimum width=26mm, minimum height=10mm] (mrv) at (17, 34)
+    {Gói \texttt{.mrv}};
+  \node[inputbox, minimum width=38mm, minimum height=11mm] (spec) at (76, 34)
+    {Đặc tả\\CSL, iStar, XML};
+  \node[inputbox, minimum width=28mm, minimum height=11mm] (jcm) at (17, -22)
     {Ứng dụng\\JaCaMo};
 
-  % 2. Vùng Môi trường USE (giữa-phải, trên)
-  \draw[zone, draw=cyan!55!black, fill=cyan!2] (38, 27.5) rectangle (154, -23);
-  \node[ztitle, text=cyan!65!black] at (40, 26.7) {Môi trường USE (Tiến trình chủ)};
+  % 2. Hệ thống USE và phần mở rộng USE-JaCaMo plugin
+  \draw[black!80, line width=.7pt, rounded corners=4.5mm, fill=black!2]
+    (44, 19) rectangle (98, -6);
+  \node[font=\normalsize\bfseries] at (51.5, 1) {USE};
+  \node[plugin] (plugin) at (76, 9) {USE--JaCaMo plugin};
 
-  % Tầng giao diện use-gui
-  \node[platform, minimum width=111.5mm, minimum height=8.5mm] (gui) at (96.25, 18.5)
-    {{\bfseries Tầng giao diện \texttt{use-gui}}\\{\scriptsize Cửa sổ thực nghiệm, \texttt{OAL State}, \texttt{iStarSCN}, \texttt{OCL}, \texttt{Checkpoints}}};
+  % 3. Tiến trình JaCaMo tách biệt
+  \node[proc] (jacamo) at (76, -22) {Tiến trình JaCaMo};
 
-  % Khung mô-đun use-plugin (bên trái-giữa)
-  \draw[dotted, draw=cyan!60!black, line width=.65pt, rounded corners=1.2mm, fill=white]
-    (40.5, 10.5) rectangle (115.5, -20.5);
-  \node[anchor=north east, font=\scriptsize\bfseries, text=cyan!60!black]
-    at (114.8, 10.2) {Mô-đun mở rộng \texttt{use-plugin}};
+  % 4. Ba khối đầu ra kiểu gói UML (bên phải)
+  \draw[black!75, line width=.6pt, fill=white] (114, 33.5) rectangle (124, 36.3);
+  \draw[black!75, line width=.6pt, fill=white] (114, 22.5) rectangle (148, 33.5);
+  \node[font=\footnotesize\bfseries] at (131, 28) {OAL State \& OCL};
 
-  \node[plugin, minimum width=31mm, minimum height=10mm] (compiler) at (57.5, 3)
-    {Biên dịch đặc tả\\{\scriptsize CSL / iStar / XML}};
-  \node[plugin, minimum width=31mm, minimum height=10mm] (coord) at (57.5, -13.5)
-    {Điều phối phiên\\\& Giao tiếp IPC};
-  \node[plugin, minimum width=31mm, minimum height=10mm] (verifier) at (98.5, -13.5)
-    {Chiếu CSL \&\\Kiểm chứng iStar};
+  \draw[black!75, line width=.6pt, fill=white] (114, 14.5) rectangle (124, 17.3);
+  \draw[black!75, line width=.6pt, fill=white] (114, 3.5) rectangle (148, 14.5);
+  \node[font=\footnotesize\bfseries] at (131, 9) {Sơ đồ iStarSCN};
 
-  % Tầng lõi use-core (khối dọc bên phải)
-  \node[platform, minimum width=27mm, minimum height=31mm] (core) at (138.5, -5)
-    {{\bfseries Tầng lõi}\\\texttt{use-core}\\[1.5mm]
-     {\scriptsize Quản lý mô hình,}\\{\scriptsize trạng thái đối tượng}\\{\scriptsize \& đánh giá OCL}};
+  \draw[black!75, line width=.6pt, fill=white] (114, -16.5) rectangle (124, -13.7);
+  \draw[black!75, line width=.6pt, fill=white] (114, -27.5) rectangle (148, -16.5);
+  \node[font=\footnotesize\bfseries] at (131, -22) {Vết kiểm chứng};
 
-  % 3. Vùng Tiến trình JaCaMo (dưới-trái)
-  \draw[zone, draw=orange!60!black, fill=orange!2] (38, -30) rectangle (95, -55);
-  \node[ztitle, font=\tiny\bfseries, text=orange!65!black] at (59, -30.8) {Tiến trình JaCaMo (Tách biệt)};
-  \node[platform, minimum width=53mm, minimum height=6.5mm, inner xsep=.6mm, font=\scriptsize] (monitor) at (66.5, -39)
-    {Giám sát điểm kiểm tra \& hàng rào tạm dừng};
-  \node[jacamo, minimum width=16mm, minimum height=7mm] (jason) at (48, -49.5) {Jason};
-  \node[jacamo, minimum width=17mm, minimum height=7mm] (cartago) at (66.5, -49.5) {CArtAgO};
-  \node[jacamo, minimum width=16mm, minimum height=7mm] (moise) at (85, -49.5) {Moise};
+  % 5. Luồng kết nối trực giao (không cắt chéo)
+  \draw[dflow] (mrv.east) -- (spec.west);
+  \draw[dflow] (mrv.south) -- (jcm.north);
+  \draw[flow] (spec.south) -- (plugin.north);
+  \draw[flow] (jcm.east) -- (jacamo.west);
+  \draw[both] (plugin.south) -- (jacamo.north);
+  \node[anchor=east, font=\scriptsize] at (74.5, -11.2) {Ảnh chụp / Quyết định};
 
-  % 4. Vùng Đầu ra & Lưu trữ (dưới-phải)
-  \draw[zone, draw=green!50!black, fill=green!2] (99, -30) rectangle (154, -55);
-  \node[ztitle, text=green!50!black] at (114, -30.8) {Đầu ra \& Lưu trữ};
-  \node[output, minimum width=50mm, minimum height=15mm] (storage) at (126.5, -44.5)
-    {Vết thực thi,\\ảnh chụp \&\\báo cáo kiểm chứng};
-
-  % Các luồng kết nối trực giao (không giao cắt)
-  \draw[both] (78, 14.25) -- (78, 10.5);
-  \draw[both] (138.5, 14.25) -- (138.5, 10.5);
-  \draw[flow] (spec.east) -- node[flowbadge] {1} (compiler.west);
-  \draw[flow] (compiler.east) -- node[flowbadge] {2} (125, 3);
-  \draw[flow] (compiler.south) -- (coord.north);
-  \draw[both] (coord.east) -- node[flowbadge] {4} (verifier.west);
-  \draw[both] (verifier.east) -- node[flowbadge] {5} (125, -13.5);
-  \draw[flow] (jcmApp.east) -- (monitor.west);
-  \draw[both] (57.5, -18.5) -- node[flowbadge, pos=.47] {3} (57.5, -35.75);
-  \draw[both] (jason.north) -- (48, -42.25);
-  \draw[both] (cartago.north) -- (66.5, -42.25);
-  \draw[both] (moise.north) -- (85, -42.25);
-  \draw[flow] (104, -18.5) -- node[flowbadge, pos=.43] {6} (104, -37);
-  \draw[replay] (111.5, -37) -- (111.5, -18.5);
-  \node[anchor=west, font=\scriptsize\itshape, text=green!45!black] at (112.5, -26.5) {Replay};
-
-  % Chú giải các luồng chính ở đáy khung
-  \draw[black!35, line width=.4pt] (2, -57.5) -- (154, -57.5);
-  \node[anchor=west, font=\scriptsize] at (3, -61.5)
-    {\textbf{Luồng chính}\quad (1) Nạp đặc tả\quad (2) Biên dịch khung lớp\quad (3) Ảnh chụp và quyết định};
-  \node[anchor=west, font=\scriptsize] at (23.2, -65.7)
-    {(4) Dữ liệu phiên\quad (5) Đánh giá OCL\quad (6) Lưu vết và đánh giá lại (\textit{Replay})};
+  \draw[flow] (94, 11.5) -- (104, 11.5) |- (114, 28);
+  \draw[flow] (94, 9) -- (114, 9);
+  \draw[flow] (94, 6.5) -- (104, 6.5) |- (114, -22);
 \end{tikzpicture}
-\caption{Kiến trúc tổng thể của hệ thống kiểm chứng USE--JaCaMo.}\label{fig:3-architecture}
+\caption{Tổng quan kiến trúc hệ thống kiểm chứng USE--JaCaMo.}\label{fig:3-architecture}
 \end{figure}
 
-Trong kiến trúc trên, hệ thống được phân tách thành bốn vùng chức năng rõ rệt. Ở phía đầu vào, gói thực nghiệm \texttt{.mrv} đóng gói đồng bộ hai nhóm tài nguyên là bộ đặc tả kiểm chứng (gồm các tệp CSL, iStar và ánh xạ XML) cùng mã nguồn ứng dụng đa tác tử JaCaMo. Vùng trung tâm là tiến trình chủ chạy môi trường USE, được tổ chức thành ba tầng phối hợp chặt chẽ. Tầng trên cùng là giao diện đồ họa \texttt{use-gui} cung cấp cơ chế nạp plugin và các góc nhìn trực quan như \texttt{OAL State}, \texttt{iStarSCN}, \texttt{OCL} và \texttt{Checkpoints}~\cite{ref-17}. Tầng đáy là lõi \texttt{use-core} đảm nhiệm quản lý mô hình lớp, trạng thái đối tượng và thực thi bộ đánh giá biểu thức OCL. Nằm giữa hai tầng này là mô-đun mở rộng \texttt{use-plugin} chứa ba khối xử lý chuyên trách của phương pháp JCM2USE là biên dịch đặc tả, điều phối phiên kèm giao tiếp liên tiến trình (IPC), và chiếu trạng thái kết hợp kiểm chứng mục tiêu.
+Ở phía đầu vào, mỗi gói thực nghiệm \texttt{.mrv} tập hợp hai nhóm tài nguyên chính là bộ đặc tả kiểm chứng (gồm đặc tả CSL, mô hình mục tiêu iStar mở rộng và tệp cấu hình ánh xạ XML) cùng mã nguồn của ứng dụng đa tác tử JaCaMo. Khi người dùng mở gói thực nghiệm, bộ đặc tả được nạp trực tiếp vào phần mở rộng \texttt{USE--JaCaMo plugin} bên trong môi trường USE, còn mã nguồn ứng dụng được chuyển tới tiến trình JaCaMo để chuẩn bị thực thi.
 
-Ở vùng thực thi bên dưới, hệ thống JaCaMo gồm ba chiều tác tử Jason, môi trường CArtAgO và tổ chức Moise được khởi chạy trong một tiến trình Java tách biệt do khối điều phối phiên quản lý. Việc tách tiến trình giúp cô lập hoàn toàn các thư viện vận hành của JaCaMo khỏi môi trường nạp plugin của USE, đồng thời đặt một lớp giám sát điểm kiểm tra và hàng rào tạm dừng ở ranh giới tiến trình để bảo đảm ảnh chụp thu được luôn nhất quán. Vòng đời kiểm chứng vận hành theo sáu luồng đánh số trên Hình~\ref{fig:3-architecture}. Trước hết, gói đặc tả được nạp vào khối biên dịch (luồng 1) để kiểm tra tính hợp lệ và dựng khung lớp tương ứng trong lõi \texttt{use-core} (luồng 2). Khi JaCaMo chạy, lớp giám sát tạm dừng hệ thống tại từng điểm kiểm tra, gửi ảnh chụp sang khối điều phối phiên và chờ nhận lại quyết định (luồng 3). Khối điều phối chuyển dữ liệu phiên sang khối chiếu và kiểm chứng (luồng 4) để cập nhật trạng thái CSL, gọi lõi \texttt{use-core} tính các bất biến cùng điều kiện OCL (luồng 5), cập nhật tiến độ iStar rồi hiển thị lên giao diện \texttt{use-gui}. Cuối cùng, toàn bộ ảnh chụp, kết quả đánh giá và phản hồi được ghi xuống vùng lưu trữ vết (luồng 6). Nhờ tách biệt khâu thu ảnh khỏi khâu đánh giá, công cụ còn hỗ trợ nhánh chạy lại (\emph{Replay}) đọc trực tiếp vết ảnh chụp đã lưu đưa về khối kiểm chứng để tái hiện kết quả mà không cần khởi chạy lại tiến trình JaCaMo.
+Bên trong tiến trình chủ, môi trường USE gốc đóng vai trò nền tảng cung cấp tầng giao diện kèm cơ chế nạp plugin (\texttt{use-gui}) và tầng lõi quản lý mô hình lớp, trạng thái đối tượng cùng bộ đánh giá biểu thức OCL (\texttt{use-core})~\cite{ref-17}. Toàn bộ logic đặc thù của phương pháp JCM2USE được tích hợp vào mô-đun \texttt{USE--JaCaMo plugin} với ba nhiệm vụ nối tiếp nhau. Trước khi chạy, plugin biên dịch và kiểm tra tính hợp lệ của bộ đặc tả, chuyển khai báo CSL thành khung lớp trong lõi USE và khởi tạo bộ kiểm chứng. Trong lúc hệ thống vận hành, plugin điều phối vòng đời phiên làm việc, tiếp nhận ảnh chụp trạng thái qua giao tiếp liên tiến trình (IPC), chiếu dữ liệu sang trạng thái CSL rồi gọi lõi USE tính các bất biến và điều kiện OCL để cập nhật tiến độ mục tiêu iStar.
 
-Luồng tương tác theo thời gian giữa người dùng, plugin, lõi USE và tiến trình JaCaMo trong một phiên kiểm chứng được tóm tắt trực quan hơn trên Hình~\ref{fig:3-sequence}.
+Ở phía thực thi, ứng dụng JaCaMo (gồm các tác tử Jason, môi trường CArtAgO và tổ chức Moise) chạy trong một tiến trình Java tách biệt do plugin khởi tạo và quản lý. Việc tách tiến trình giúp cô lập hoàn toàn thư viện vận hành của JaCaMo khỏi môi trường nạp plugin của USE. Tại ranh giới tiến trình, lớp giám sát điểm kiểm tra cùng hàng rào tạm dừng sẽ giữ trạng thái ổn định ở mỗi mốc, gửi ảnh chụp lên plugin và chờ nhận quyết định phê duyệt (\texttt{APPROVE}) hoặc tạm dừng (\texttt{HOLD\_FAILURE}, \texttt{HOLD\_UNVERIFIED}) trước khi cho hệ thống chạy tiếp.
+
+Kết quả của từng điểm kiểm tra được phần mở rộng xuất ra dưới ba dạng chính phục vụ trực quan hóa và đối chiếu. Trạng thái đối tượng CSL cùng kết quả đánh giá bất biến OCL được hiển thị tại góc nhìn \texttt{OAL State} và thẻ \texttt{OCL}, tiến độ mục tiêu và nhiệm vụ theo từng ngữ cảnh được thể hiện trên sơ đồ \texttt{iStarSCN}, còn toàn bộ ảnh chụp nguồn, kết quả kiểm tra và phản hồi được lưu thành vết kiểm chứng. Nhờ tách bạch khâu thu ảnh khỏi khâu đánh giá, plugin còn hỗ trợ chế độ đánh giá lại (\emph{Replay}), cho phép nạp trực tiếp vết kiểm chứng đã lưu vào bộ kiểm chứng trên USE để tái hiện kết quả mà không cần khởi chạy lại tiến trình JaCaMo.
+
+Luồng tương tác theo thời gian giữa người dùng, plugin, lõi USE và tiến trình JaCaMo trong một phiên kiểm chứng được tóm tắt trên Hình~\ref{fig:3-sequence}.
 
 \begin{figure}[htbp]
 \centering
