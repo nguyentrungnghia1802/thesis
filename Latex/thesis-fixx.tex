@@ -876,7 +876,7 @@ Phương pháp JCM2USE tập trung cung cấp một cơ chế đặc tả và ki
 
 % Vòng lặp tiếp tục thực thi
 \draw[arrow] (decEnd.north) -- (0, -4.55) -| (act2.south);
-\node[fill=white, inner sep=3pt, font=\footnotesize] at (0, -7.15) {Chưa (Tiếp tục)};
+\node[fill=white, inner sep=3pt, font=\footnotesize] at (0, -7.15) {Chưa};
 
 % ================= CHÚ GIẢI (LEGEND) =================
 \draw[black!35, line width=0.55pt] (-2.6, -13.75) -- (17.05, -13.75);
@@ -1300,15 +1300,17 @@ Hình~\ref{fig:2-6} tách các liên kết của cùng một trạng thái thàn
 \centering
 \small
 (a) Phạm vi của tổ chức, nhóm và hai đối tượng đấu giá\par\vspace{2pt}
-\includegraphics[width=.74\linewidth,height=.190\textheight,keepaspectratio]{figures/fig-2-6-a.png}\par\vspace{3pt}
+\includegraphics[width=.90\linewidth,height=.25\textheight,keepaspectratio]{figures/fig-2-6-a.png}\par\vspace{4pt}
 (b) Thành viên và việc đảm nhiệm vai trò\par\vspace{2pt}
-\includegraphics[width=.74\linewidth,height=.160\textheight,keepaspectratio]{figures/fig-2-6-b.png}\par\vspace{3pt}
+\includegraphics[width=.90\linewidth,height=.23\textheight,keepaspectratio]{figures/fig-2-6-b.png}\par\vspace{4pt}
 (c) Tác tử quan sát\par\vspace{2pt}
-\includegraphics[width=.74\linewidth,height=.160\textheight,keepaspectratio]{figures/fig-2-6-c.png}
+\includegraphics[width=.90\linewidth,height=.21\textheight,keepaspectratio]{figures/fig-2-6-c.png}
 \caption{Trạng thái Auction trong OAL State theo nhóm liên kết.}\label{fig:2-6}
 \end{figure}
 
-Ba góc nhìn trên Hình~\ref{fig:2-6} tương ứng trực tiếp với các bước dựng liên kết trong Thuật toán~\ref{alg:state-projection}, lần lượt là dựng liên kết phạm vi (\texttt{addScopeLinks}) ở khung~(a), dựng liên kết thành viên cùng thể hiện vai trò (\texttt{addMembershipLinks} và \texttt{addEnactments}) ở khung~(b) và dựng liên kết quan sát (\texttt{addFocusLinks}) ở khung~(c). Dù được tách riêng để dễ theo dõi trên biểu đồ, toàn bộ ba nhóm liên kết này đều cùng tồn tại trong một trạng thái CSL duy nhất tại thời điểm kiểm tra. Nhờ sự hợp nhất đó, ở bước đánh giá tiếp theo, một biểu thức OCL có thể đồng thời duyệt từ đối tượng \texttt{a1} hoặc \texttt{a2} sang ngữ cảnh nhóm chứa nó, tập tác tử đang quan sát và vai trò mà từng tác tử đảm nhiệm mà không cần ghép nối lại từ dữ liệu nguồn.
+\begin{samepage}
+Ba góc nhìn trên Hình~\ref{fig:2-6} tương ứng trực tiếp với các bước dựng liên kết trong Thuật toán~\ref{alg:state-projection}, lần lượt là dựng liên kết phạm vi (\texttt{addScopeLinks}) ở khung~(a), dựng liên kết thành viên cùng thể hiện vai trò (\texttt{addMembershipLinks} và \texttt{addEnactments}) ở khung~(b) và dựng liên kết quan sát (\texttt{addFocusLinks}) ở khung~(c). Dù được tách riêng để dễ theo dõi trên biểu đồ, toàn bộ ba nhóm liên kết này đều cùng tồn tại trong một trạng thái CSL duy nhất tại thời điểm kiểm tra. Nhờ sự hợp nhất đó, ở bước đánh giá tiếp theo, một biểu thức OCL có thể đồng thời duyệt từ đối tượng \texttt{a1} hoặc \texttt{a2} sang ngữ cảnh nhóm chứa nó, tập tác tử đang quan sát và vai trò mà từng tác tử đảm nhiệm mà không cần ghép nối lại từ dữ liệu nguồn.\par
+\end{samepage}
 
 Phép chiếu cũng giữ việc đảm nhiệm vai trò trong nhóm. Hai ảnh dưới đây lấy trong cùng phiên Auction 26400acd, khi JaCaMo đang tạm dừng tại điểm kiểm tra 22.
 
