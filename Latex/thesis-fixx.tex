@@ -1308,11 +1308,13 @@ Hình~\ref{fig:2-6} tách các liên kết của cùng một trạng thái thàn
 \caption{Trạng thái Auction trong OAL State theo nhóm liên kết.}\label{fig:2-6}
 \end{figure}
 
+\begingroup
+\setlength{\baselineskip}{17pt}
 \begin{samepage}
-Ba góc nhìn trên Hình~\ref{fig:2-6} tương ứng trực tiếp với các bước dựng liên kết trong Thuật toán~\ref{alg:state-projection}, lần lượt là dựng liên kết phạm vi (\texttt{addScopeLinks}) ở khung~(a), dựng liên kết thành viên cùng thể hiện vai trò (\texttt{addMembershipLinks} và \texttt{addEnactments}) ở khung~(b) và dựng liên kết quan sát (\texttt{addFocusLinks}) ở khung~(c). Dù được tách riêng để dễ theo dõi trên biểu đồ, toàn bộ ba nhóm liên kết này đều cùng tồn tại trong một trạng thái CSL duy nhất tại thời điểm kiểm tra. Nhờ sự hợp nhất đó, ở bước đánh giá tiếp theo, một biểu thức OCL có thể đồng thời duyệt từ đối tượng \texttt{a1} hoặc \texttt{a2} sang ngữ cảnh nhóm chứa nó, tập tác tử đang quan sát và vai trò mà từng tác tử đảm nhiệm mà không cần ghép nối lại từ dữ liệu nguồn.\par
+Ba góc nhìn ở Hình~\ref{fig:2-6} tương ứng trực tiếp với các bước dựng liên kết trong Thuật toán~\ref{alg:state-projection}: dựng liên kết phạm vi (\texttt{addScopeLinks}) ở khung~(a), dựng liên kết thành viên cùng thể hiện vai trò (\texttt{addMembershipLinks} và \texttt{addEnactments}) ở khung~(b), và dựng liên kết quan sát (\texttt{addFocusLinks}) ở khung~(c). Dù được tách ra ba khung để dễ theo dõi trên hình, toàn bộ các liên kết này đều nằm trong cùng một trạng thái CSL duy nhất tại thời điểm kiểm tra. Nhờ vậy, ở bước đánh giá kế tiếp, một biểu thức OCL có thể đi thẳng từ đối tượng \texttt{a1} hoặc \texttt{a2} sang nhóm chứa nó, tập tác tử đang quan sát và vai trò từng tác tử đảm nhiệm mà không cần ghép nối lại từ dữ liệu nguồn.\par
 \end{samepage}
 
-Phép chiếu cũng giữ việc đảm nhiệm vai trò trong nhóm. Hai ảnh dưới đây lấy trong cùng phiên Auction 26400acd, khi JaCaMo đang tạm dừng tại điểm kiểm tra 22.
+Phép chiếu cũng bảo toàn chính xác quan hệ đảm nhiệm vai trò trong từng nhóm. Hai ảnh dưới đây được chụp trong cùng phiên Auction \texttt{26400acd}, khi JaCaMo tạm dừng tại điểm kiểm tra~22.
 
 \begin{figure}[!htbp]
 \centering
@@ -1329,26 +1331,27 @@ Phép chiếu cũng giữ việc đảm nhiệm vai trò trong nhóm. Hai ảnh 
 \end{figure}
 \afterfiguretext
 
-Trong Hình~\ref{fig:2-7}, mục \texttt{Players} ghi \texttt{bob} (1) đảm nhiệm vai trò \texttt{auctioneer} (2) ở nhóm \texttt{agrp} (3). Trên sơ đồ Hình~\ref{fig:2-8}, tác tử \texttt{bob} được biểu diễn bằng đối tượng CSL kiểu \texttt{auction\_capabilities}. Thể hiện vai trò \texttt{auctioneer} có khung bo tròn và hai đường nối tới đối tượng \texttt{bob} và ngữ cảnh \texttt{agrp}. Các ký hiệu (1), (2) và (3) nối cùng ba thành phần giữa ảnh nguồn và ảnh đích.
+Trong Hình~\ref{fig:2-7}, mục \texttt{Players} ghi nhận \texttt{bob}~(1) đảm nhiệm vai trò \texttt{auctioneer}~(2) trong nhóm \texttt{agrp}~(3). Khi chiếu sang sơ đồ ở Hình~\ref{fig:2-8}, tác tử \texttt{bob} tương ứng với đối tượng CSL kiểu \texttt{auction\_capabilities}, còn thể hiện vai trò \texttt{auctioneer} (khung bo tròn) nối trực tiếp với cả \texttt{bob} lẫn ngữ cảnh \texttt{agrp}. Các ký hiệu~(1), (2) và~(3) cho thấy ba thành phần tương ứng giữa ảnh nguồn và ảnh đích.
 
 \subsection{Đồng bộ mục tiêu}\label{sec:sync-goals}
 
-Song song với việc cập nhật trạng thái CSL, USE cần đồng bộ chặt chẽ vòng đời của các phiên theo dõi mục tiêu iStar theo sự xuất hiện và biến mất của từng đối tượng ngữ cảnh trong hệ thống. Ngay khi phép chiếu CSL tạo ra một đối tượng ngữ cảnh mới, chẳng hạn như khi hiện vật đấu giá \texttt{a1} vừa được khởi tạo, USE tự động mở một phiên đánh giá mục tiêu riêng gắn với định danh của đối tượng đó và gán biến ngữ cảnh \texttt{self} bằng \texttt{a1}. Cơ chế này bảo đảm mọi điều kiện OCL trong mô hình iStar đều được đối chiếu đúng vào dữ liệu của đối tượng tương ứng.
+Cùng với việc cập nhật trạng thái CSL, USE đồng bộ vòng đời của các phiên theo dõi mục tiêu iStar theo sự xuất hiện và biến mất của từng đối tượng ngữ cảnh. Ngay khi phép chiếu CSL tạo ra một đối tượng ngữ cảnh mới (chẳng hạn hiện vật đấu giá \texttt{a1}), USE tự động mở một phiên đánh giá mục tiêu riêng gắn với định danh đối tượng đó và gán biến \texttt{self} bằng \texttt{a1}, bảo đảm mọi điều kiện OCL đều đối chiếu đúng dữ liệu của từng phiên.\par
+\endgroup
 
-Tại mỗi điểm kiểm tra tiếp theo, sau khi trạng thái CSL mới được dựng hoàn chỉnh, USE chuyển đồng thời cả trạng thái ngay trước cập nhật và trạng thái hiện tại cho từng phiên đang hoạt động. Vì định danh đối tượng được bảo toàn xuyên suốt lần chạy, các thay đổi phát sinh ở phiên \texttt{a1} chỉ cập nhật lịch sử mục tiêu của riêng \texttt{a1} mà không làm ảnh hưởng tới phiên \texttt{a2}, ngay cả khi hành động của hai phiên diễn ra xen kẽ nhau. Khi một đối tượng ngữ cảnh biến mất khỏi ảnh chụp mới và bị xóa khỏi trạng thái CSL, phiên mục tiêu tương ứng cũng tự động đóng lại để bám sát thực tế vận hành.
+Ở mỗi điểm kiểm tra tiếp theo, sau khi dựng xong trạng thái CSL mới, USE chuyển đồng thời cả trạng thái trước cập nhật lẫn trạng thái hiện tại cho từng phiên đang hoạt động. Vì định danh đối tượng được giữ xuyên suốt lần chạy, thay đổi phát sinh ở \texttt{a1} chỉ cập nhật lịch sử mục tiêu của riêng \texttt{a1} mà không ảnh hưởng đến \texttt{a2}, ngay cả khi hai phiên hoạt động xen kẽ nhau. Khi một đối tượng ngữ cảnh không còn xuất hiện trong ảnh chụp mới và bị xóa khỏi trạng thái CSL, phiên theo dõi mục tiêu tương ứng cũng tự động đóng lại để bám sát thực tế vận hành.
 
 \section{Kiểm chứng}\label{sec:2-7}
 
-Sau khi đồng bộ, USE kiểm tra trạng thái CSL và đánh giá tiến độ mục tiêu, nhiệm vụ trong từng ngữ cảnh. Kết quả tại mốc đang xét quyết định JaCaMo được chạy tiếp hay phải duy trì trạng thái tạm dừng.
+Sau bước đồng bộ, USE kiểm tra tính hợp lệ của trạng thái CSL và cập nhật tiến độ mục tiêu, nhiệm vụ trong từng ngữ cảnh. Kết quả tổng hợp tại mốc đang xét sẽ quyết định JaCaMo được phép chạy tiếp hay phải giữ nguyên trạng thái tạm dừng.
 
 \subsection{Đánh giá trạng thái}\label{sec:2-7-1}
 
-Tại mỗi điểm kiểm tra, USE giữ cố định cặp trạng thái ngay trước và sau cập nhật trong suốt quá trình đánh giá. Biểu thức OCL đọc giá trị hiện tại của đối tượng đang xét. Trong điều kiện cho phép dùng \texttt{@pre}, bộ đánh giá lấy giá trị tương ứng từ trạng thái trước. Một bất biến được thỏa mãn khi biểu thức đúng với mọi đối tượng thuộc lớp ngữ cảnh hoặc lớp con của lớp đó.
+Trong suốt quá trình đánh giá tại một điểm kiểm tra, USE giữ cố định cặp trạng thái ngay trước và ngay sau cập nhật. Các biểu thức OCL đọc dữ liệu trên trạng thái hiện tại; với những điều kiện cho phép dùng \texttt{@pre}, bộ đánh giá lấy giá trị tương ứng từ trạng thái trước đó. Một bất biến được xem là thỏa mãn khi biểu thức đúng với mọi đối tượng thuộc lớp ngữ cảnh hoặc lớp con của lớp đó.
 
-Bộ đánh giá trả PASS hoặc FAIL tùy biểu thức đúng hay sai. Ba mã UNDEFINED, ERROR và SKIPPED lần lượt chỉ giá trị không xác định, lỗi đánh giá và phép kiểm tra bị bỏ qua. Với điều kiện mục tiêu hoặc nhiệm vụ nhận FAIL, quy tắc đánh giá tương ứng chỉ dùng kết quả này như một giá trị sai. Khi phép kiểm tra của một ngữ cảnh cho kết quả ngoài PASS và FAIL, USE bỏ qua cập nhật lịch sử của ngữ cảnh đó.
+Tùy biểu thức đúng hay sai, bộ đánh giá trả về \texttt{PASS} hoặc \texttt{FAIL}. Ba mã còn lại là \texttt{UNDEFINED}, \texttt{ERROR} và \texttt{SKIPPED} lần lượt cho biết giá trị không xác định, lỗi đánh giá và phép kiểm tra bị bỏ qua. Với điều kiện của mục tiêu hoặc nhiệm vụ, mã \texttt{FAIL} được hiểu như một kết quả sai; nếu phép kiểm tra của một ngữ cảnh cho kết quả ngoài \texttt{PASS} và \texttt{FAIL}, USE tạm bỏ qua bước cập nhật lịch sử của ngữ cảnh đó.
 
+\par\vspace{4pt}
 \noindent\begin{minipage}{\linewidth}
-
 \thesiscodetitle{code:auction-invariants}{Bất biến của Auction.}
 
 \begin{thesiscode}
@@ -1359,17 +1362,17 @@ context Auction inv RunningAuctionIsObserved:
         self.cslEntityScope.oclAsType(auctionGroup).auctioneer
             ->exists(r | r.player = a));
 \end{thesiscode}
-
 \end{minipage}
+\par\vspace{4pt}
 
-ValidBid kiểm tra giá tốt nhất của đối tượng đang xét. Nếu xác định được giá, bất biến nhận \texttt{PASS} khi giá không âm hoặc \texttt{FAIL} khi giá âm. RunningAuctionIsObserved yêu cầu khi đấu giá đang mở phải có ít nhất một tác tử quan sát hiện vật và đảm nhiệm vai trò auctioneer trong nhóm tương ứng.
+Trong Đoạn mã~\ref{code:auction-invariants}, bất biến \texttt{ValidBid} kiểm tra mức giá tốt nhất hiện tại, trả về \texttt{PASS} khi giá không âm và \texttt{FAIL} khi giá âm. Trong khi đó, \texttt{RunningAuctionIsObserved} yêu cầu mọi phiên đấu giá đang mở phải có ít nhất một tác tử vừa quan sát hiện vật vừa đảm nhiệm vai trò \texttt{auctioneer} trong nhóm tương ứng.
 
 \subsection{Đánh giá mục tiêu}\label{sec:2-7-2}\label{sec:2-7-3}\label{sec:2-7-4}
 
-Đối với mỗi nhiệm vụ, USE dùng hai cờ để ghi nhớ các điều kiện đã quan sát. Cờ thứ nhất ghi nhận tiền điều kiện đã đúng ít nhất một lần. Từ mốc đó, nếu hậu điều kiện đúng ngay tại mốc hiện tại hoặc ở một mốc sau, cờ thứ hai ghi nhận nhiệm vụ đã hoàn thành. Khi chưa thấy tiền điều kiện đúng, nhiệm vụ ở trạng thái \texttt{UNKNOWN}. Nếu chỉ cờ thứ nhất được bật, nhiệm vụ ở trạng thái \texttt{PENDING}. Khi cờ thứ hai được bật, nhiệm vụ chuyển sang \texttt{FULFILLED}.
+Để theo dõi các nhiệm vụ kéo dài qua nhiều điểm kiểm tra, USE dùng hai cờ ghi nhớ cho mỗi nhiệm vụ. Cờ thứ nhất được bật ngay khi tiền điều kiện đúng lần đầu tiên; từ mốc đó trở đi, nếu hậu điều kiện đúng tại mốc hiện tại hoặc một mốc sau, cờ thứ hai sẽ bật để xác nhận nhiệm vụ đã hoàn thành. Dựa trên hai cờ này, nhiệm vụ ở trạng thái \texttt{UNKNOWN} khi chưa ghi nhận tiền điều kiện, chuyển sang \texttt{PENDING} khi mới bật cờ thứ nhất và đạt \texttt{FULFILLED} khi bật cờ thứ hai.
 
-\begin{samepage}
-
+\par\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
 \thesiscodetitle{code:stop-auction}{Điều kiện của \textit{StopAuction}.}
 
 \begin{thesiscode}
@@ -1377,17 +1380,18 @@ task StopAuction > decide
     pre {[ self.running ]}
     post {[ not self.running ]}
 \end{thesiscode}
+\end{minipage}
+\par\vspace{4pt}
 
-\end{samepage}
+Trên thực tế, trạng thái \texttt{running = false} có thể thuộc về một phiên chưa từng mở hoặc một phiên đã đóng. Nhờ cơ chế hai cờ, USE chỉ ghi nhận \texttt{StopAuction} hoàn thành khi đã quan sát thấy phiên mở trước đó rồi sau đấy thấy chính phiên ấy đóng; trong thời gian phiên đang mở và chờ đóng, nhiệm vụ giữ trạng thái \texttt{PENDING}.
 
-Trạng thái \textit{running} = false có thể chỉ một phiên chưa mở hoặc một phiên đã đóng. USE ghi nhận \textit{StopAuction} hoàn thành khi đã quan sát phiên mở và sau đó thấy chính phiên ấy đóng. Nếu đã ghi nhận phiên mở và vẫn chờ bằng chứng phiên đóng, nhiệm vụ ở trạng thái \texttt{PENDING}.
+Đối với mục tiêu lá, USE diễn giải kết quả biểu thức OCL theo kiểu ngữ nghĩa thời gian đã khai báo. Mục tiêu kiểu \texttt{Achieve} chuyển sang đạt ngay lần đầu điều kiện đúng và giữ nguyên trạng thái đó về sau. Ngược lại, kiểu \texttt{Maintain} yêu cầu điều kiện đúng ngay từ đầu; chỉ cần một lần sai là đủ để kết luận vi phạm. Kiểu \texttt{Sustain} cho phép chờ đến lần đầu đạt, nhưng nếu điều kiện sai sau mốc đó thì mục tiêu bị vi phạm. Riêng kiểu \texttt{None} chỉ lấy kết quả tức thời ngay tại mốc đang xét.
 
-Với mục tiêu lá, USE đọc kết quả điều kiện OCL theo kiểu thời gian của mục tiêu. Mục tiêu \texttt{Achieve} được ghi nhận ngay lần đầu điều kiện đúng. Với \texttt{Maintain}, điều kiện phải đúng từ đầu và một lần sai đủ để ghi nhận vi phạm. Với \texttt{Sustain}, mục tiêu có thể chờ đến lần đầu đạt, nhưng nếu điều kiện sai sau mốc đó thì mục tiêu bị vi phạm. Kiểu \texttt{None} dùng kết quả tại mốc đang xét.
+Với các mục tiêu không phải lá, USE tổng hợp kết quả từ lịch sử của các phần tử con thông qua quan hệ tinh chỉnh (\texttt{AND}, \texttt{OR}) và lan truyền qua quan hệ phụ thuộc để cập nhật mục tiêu cha. Một nhánh \texttt{AND} bị vi phạm ngay khi có ít nhất một nhánh con vi phạm và chỉ đạt khi mọi nhánh con đều đạt. Một nhánh \texttt{OR} chỉ cần một nhánh con đạt, hoặc giữ trạng thái chờ nếu vẫn còn nhánh con ở trạng thái \texttt{PENDING}. So với quy tắc tức thời ở Bảng~\ref{tab:istar-eval-rules}, trong JCM2USE nhánh \texttt{OR} chuyển sang \texttt{VIOLATED} khi chỉ còn các nhánh vi phạm hoặc chưa xác định (trong đó có ít nhất một nhánh vi phạm), còn quan hệ phụ thuộc tập trung lan truyền trạng thái \texttt{FULFILLED} từ phần tử được trông cậy sang phần tử phụ thuộc.
 
-Với các mục tiêu không phải lá, USE tổng hợp kết quả từ lịch sử bằng cách tính các quan hệ tinh chỉnh (AND, OR), lan truyền qua quan hệ phụ thuộc rồi cập nhật lại mục tiêu cha. Nhánh AND vi phạm nếu có ít nhất một nhánh con vi phạm và chỉ đạt khi mọi nhánh đều đạt. Nhánh OR chỉ cần một nhánh đạt, hoặc giữ trạng thái chờ nếu còn nhánh \texttt{PENDING}. So với Bảng~\ref{tab:istar-eval-rules}, trong JCM2USE nhánh OR chuyển sang \texttt{VIOLATED} khi chỉ còn nhánh vi phạm hoặc chưa xác định (có ít nhất một nhánh vi phạm), còn quan hệ phụ thuộc tập trung lan truyền trạng thái \texttt{FULFILLED} từ phần tử được trông cậy sang phần tử phụ thuộc.
-
-\begin{samepage}
-
+\pagebreak
+\par\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
 \thesiscodetitle{code:bid-never-increases}{Điều kiện của \textit{BidNeverIncreases}.}
 
 \begin{thesiscode}
@@ -1396,18 +1400,18 @@ goal BidNeverIncreases : Maintain condition {[
     or self.best_bid <= self.best_bid@pre
 ]}
 \end{thesiscode}
+\end{minipage}
+\par\vspace{4pt}
 
-\end{samepage}
+Biểu thức ở Đoạn mã~\ref{code:bid-never-increases} quy định rằng nếu đối tượng đấu giá đã tồn tại từ mốc trước thì giá tốt nhất hiện tại phải nhỏ hơn hoặc bằng giá trước đó. Khi USE phát hiện giá tăng lên, điều kiện OCL trả về \texttt{FAIL} và kiểu \texttt{Maintain} lập tức đánh dấu mục tiêu này là \texttt{VIOLATED}.
 
-Nếu đối tượng đã tồn tại, giá tốt nhất hiện tại phải nhỏ hơn hoặc bằng giá tại mốc trước. Khi USE quan sát thấy giá tăng, kiểu Maintain ghi nhận mục tiêu bị vi phạm. Tại mốc đó, điều kiện OCL nhận \texttt{FAIL} và mục tiêu được đánh dấu \texttt{VIOLATED}.
+Sau khi hoàn tất kiểm tra bất biến và đánh giá mục tiêu, USE tổng hợp quyết định phản hồi cho JaCaMo theo thứ tự ưu tiên chặt chẽ. Nếu xuất hiện bất kỳ bất biến OCL nào sai (\texttt{FAIL}) hoặc mục tiêu, nhiệm vụ nào bị vi phạm (\texttt{VIOLATED}), USE ưu tiên trả về \texttt{HOLD\_FAILURE} để báo dừng do lỗi, kèm theo phản ví dụ (counterexample). Nếu chưa có vi phạm nhưng còn phép kiểm tra chưa xác định, ảnh chụp thiếu dữ liệu hoặc phát sinh lỗi xử lý ảnh, công cụ trả về \texttt{HOLD\_UNVERIFIED} do chưa đủ căn cứ kết luận. Ngược lại, khi dữ liệu đầy đủ và không có vi phạm, USE trả về \texttt{APPROVE} để JaCaMo tiếp tục chạy, kể cả khi một số nhiệm vụ vẫn đang ở trạng thái chờ (\texttt{PENDING}).
 
-Sau khi hoàn tất kiểm tra bất biến và đánh giá mục tiêu, USE tổng hợp phản hồi cho JaCaMo theo thứ tự ưu tiên. Nếu có bất biến OCL sai (\texttt{FAIL}) hoặc mục tiêu, nhiệm vụ vi phạm (\texttt{VIOLATED}), USE ưu tiên trả \texttt{HOLD\_FAILURE} để báo dừng do lỗi, kèm phản ví dụ (counterexample). Nếu chưa có vi phạm nhưng còn phép kiểm tra chưa xác định, ảnh chụp thiếu dữ liệu hoặc phát sinh lỗi xử lý ảnh, công cụ trả \texttt{HOLD\_UNVERIFIED} do chưa đủ căn cứ kiểm chứng. Ngược lại, khi đủ dữ liệu và không có vi phạm, USE trả \texttt{APPROVE} cho phép JaCaMo chạy tiếp, kể cả khi còn nhiệm vụ đang chờ (\texttt{PENDING}).
+Khi nhận phản hồi từ USE, phía JaCaMo đối chiếu đúng định danh phiên chạy, mã điểm kiểm tra và phạm vi tạm dừng để xác thực. Luồng thực thi chỉ được mở lại khi toàn bộ yêu cầu trong đợt tạm dừng đều nhận quyết định \texttt{APPROVE}. Nếu nhận lệnh tạm dừng (\texttt{HOLD\_FAILURE} hoặc \texttt{HOLD\_UNVERIFIED}), hết thời gian chờ hoặc gặp sự cố truyền tin, JaCaMo tiếp tục giữ nguyên trạng thái tạm dừng nhằm bảo đảm an toàn.
 
-Khi nhận quyết định từ USE, phía JaCaMo xác thực phản hồi bằng cách đối chiếu đúng phiên chạy, mã điểm kiểm tra và phạm vi tạm dừng. Hệ thống chỉ mở lại luồng thực thi khi mọi yêu cầu trong đợt tạm dừng đều được phê duyệt (\texttt{APPROVE}). Nếu nhận lệnh tạm dừng (\texttt{HOLD\_FAILURE} hoặc \texttt{HOLD\_UNVERIFIED}), hết thời gian chờ hoặc gặp lỗi truyền tin, JaCaMo tiếp tục giữ nguyên trạng thái tạm dừng để bảo đảm an toàn.
+Hình~\ref{fig:2-9} minh họa điểm kiểm tra khởi tạo cùng các mốc kết thúc nhóm kế hoạch ở đầu lần chạy Auction \texttt{804fdea5}, trong đó cột \texttt{Decision} đều ghi nhận \texttt{APPROVE}. Tương tự, ở thực nghiệm tại Mục~\ref{sec:3-4-1}, JaCaMo vẫn được phép tiếp tục dù phiên \texttt{a1} đang chờ một lượt trả giá tốt hơn, bởi trạng thái \texttt{PENDING} chỉ phản ánh tiến độ bình thường của nhiệm vụ. Ngược lại, hễ USE xác định có mục tiêu bị vi phạm thì công cụ lập tức trả về \texttt{HOLD\_FAILURE} ngay cả khi mọi bất biến trạng thái đều đạt. Toàn bộ ảnh chụp, kết quả đánh giá và phản hồi tại từng mốc đều được lưu lại làm cơ sở đối chiếu khi đánh giá lại cùng vết thực thi với cùng bộ đặc tả (Mục~\ref{sec:3-4-3}).
 
-Hình~\ref{fig:2-9} cho thấy điểm kiểm tra khởi tạo và các mốc kết thúc nhóm kế hoạch ở đầu lần chạy Auction 804fdea5. Cột \texttt{Decision} ghi \texttt{APPROVE} ở các mốc được hiển thị. Trong ca ở Mục~\ref{sec:3-4-1}, JaCaMo cũng được phép tiếp tục dù \texttt{a1} còn chờ một lượt trả giá tốt hơn. Trạng thái \texttt{PENDING} khi đó phản ánh tiến độ của nhiệm vụ. Nếu USE xác định một mục tiêu đã bị vi phạm, công cụ trả \texttt{HOLD\_FAILURE} ngay cả khi các bất biến đều đạt. Ảnh chụp, kết quả đánh giá và phản hồi được lưu tại từng điểm kiểm tra, làm cơ sở đối chiếu kết quả khi đánh giá lại cùng vết với cùng đặc tả (Mục~\ref{sec:3-4-3}).
-
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=6.18in,height=.75\textheight]{figures/fig-2-9.png}
 \caption{Các mốc kiểm chứng đầu của Auction.}\label{fig:2-9}
@@ -1415,7 +1419,7 @@ Hình~\ref{fig:2-9} cho thấy điểm kiểm tra khởi tạo và các mốc k�
 
 \section{Tổng kết chương}\label{sec:2-8}
 
-JCM2USE dùng CSL để mô tả đối tượng, liên kết và bất biến, đồng thời dùng iStar mở rộng để xác định mục tiêu và nhiệm vụ cần theo dõi. Trước khi chạy, USE biên dịch các đặc tả này sang mô hình USE/OCL và iStar ở dạng cú pháp trừu tượng. Tại mỗi điểm kiểm tra, USE đồng bộ dữ liệu JaCaMo với trạng thái CSL và bảo toàn định danh để lịch sử đánh giá gắn với đúng đối tượng. Trên trạng thái đã đồng bộ, USE kiểm tra bất biến OCL và cập nhật tiến độ mục tiêu, nhiệm vụ theo lịch sử. Kết quả được tổng hợp thành một trong ba phản hồi cho JaCaMo, gồm cho phép tiếp tục (\texttt{APPROVE}), tạm dừng vì phát hiện vi phạm kèm phản ví dụ (\texttt{HOLD\_FAILURE}), hoặc tạm dừng vì chưa đủ căn cứ kiểm chứng (\texttt{HOLD\_UNVERIFIED}). Chương~\ref{sec:3} trình bày việc triển khai quy trình này và thực nghiệm trên các kịch bản đấu giá.
+Chương này đã trình bày phương pháp JCM2USE cho bài toán đặc tả và kiểm chứng hệ thống đa tác tử JaCaMo khi thực thi. Ở khâu đặc tả, phương pháp kết hợp ngôn ngữ CSL để mô tả thống nhất dữ liệu nghiệp vụ, cấu trúc tổ chức cùng các bất biến OCL với mô hình iStar mở rộng để theo dõi mục tiêu và nhiệm vụ theo ngữ nghĩa thời gian. Trước khi vận hành, USE biên dịch các đặc tả này sang mô hình USE/OCL và iStar ở dạng cú pháp trừu tượng. Trong quá trình chạy, tại mỗi điểm kiểm tra, dữ liệu từ JaCaMo được chiếu sang trạng thái CSL kèm cơ chế bảo toàn định danh để duy trì lịch sử riêng cho từng đối tượng ngữ cảnh. Trên cơ sở đó, USE kiểm tra đồng thời các bất biến trạng thái và tiến độ mục tiêu, rồi phản hồi một trong ba quyết định: cho phép tiếp tục (\texttt{APPROVE}), tạm dừng vì phát hiện vi phạm kèm phản ví dụ (\texttt{HOLD\_FAILURE}), hoặc tạm dừng do chưa đủ căn cứ kiểm chứng (\texttt{HOLD\_UNVERIFIED}). Chương~\ref{sec:3} sẽ trình bày việc hiện thực hóa quy trình này thành phần mở rộng trên USE và đánh giá thực nghiệm trên các kịch bản đấu giá.
 
 \chapter{TRIỂN KHAI VÀ THỰC NGHIỆM}\label{sec:3}
 
