@@ -620,7 +620,7 @@ Hình~\ref{fig:1-8} minh họa hiện vật đấu giá trong ví dụ xây nhà
 \end{figure}
 \afterfiguretext
 
-Ví dụ đấu giá cho thấy một hiện vật vừa công bố dữ liệu để tác tử quan sát, vừa cung cấp thao tác để tác tử tác động lên môi trường~\cite{ref-39}. Ví dụ \texttt{Counter} minh họa hai vai trò đó qua một bộ đếm, trong đó tác tử có thể đọc giá trị hiện tại hoặc gọi thao tác tăng đếm. Khi giá trị thay đổi do thao tác này, hiện vật còn phát tín hiệu để tác tử đang theo dõi biết có sự kiện mới~\cite{ref-38}.
+Ví dụ đấu giá cho thấy một hiện vật vừa công bố dữ liệu để tác tử quan sát, vừa cung cấp thao tác để tác tử tác động lên môi trường~\cite{ref-39}. Đoạn mã~\ref{code:cartago-counter} minh họa sự khác nhau giữa thuộc tính và tín hiệu~\cite{ref-38}. Khi khởi tạo, hiện vật \texttt{Counter} công bố thuộc tính \texttt{count} với giá trị 0~\cite{ref-38}. Mỗi lần gọi \texttt{inc}, bộ đếm tăng một đơn vị và hiện vật phát tín hiệu \texttt{tick}~\cite{ref-38}. Tác tử có thể đọc \texttt{count} để biết giá trị hiện tại hoặc phản ứng với \texttt{tick} khi xảy ra một lần tăng~\cite{ref-38}.
 
 \begin{codefloat}[htbp]
 \thesiscodetitle{code:cartago-counter}{Định nghĩa hiện vật \texttt{Counter} trong Java~\cite{ref-38}.}
@@ -644,8 +644,6 @@ public class Counter extends Artifact {
 \end{codefloat}
 
 Tác tử gọi thao tác \texttt{focus} kèm định danh hiện vật để theo dõi~\cite{ref-38}. Khi tích hợp CArtAgO với Jason, thuộc tính quan sát được tự động chuyển thành niềm tin và cập nhật theo thay đổi~\cite{ref-38}; ngược lại, tín hiệu chỉ tạo sự kiện kích hoạt kế hoạch chứ không tự lưu thành niềm tin~\cite{ref-38}.
-
-Đoạn mã~\ref{code:cartago-counter} minh họa sự khác nhau giữa thuộc tính và tín hiệu~\cite{ref-38}. Khi khởi tạo, hiện vật \texttt{Counter} công bố thuộc tính \texttt{count} với giá trị 0~\cite{ref-38}. Mỗi lần gọi \texttt{inc}, bộ đếm tăng một đơn vị và hiện vật phát tín hiệu \texttt{tick}~\cite{ref-38}. Tác tử có thể đọc \texttt{count} để biết giá trị hiện tại hoặc phản ứng với \texttt{tick} khi xảy ra một lần tăng~\cite{ref-38}.
 
 \subsection{Mô hình tổ chức Moise}\label{sec:1-3-4}
 
@@ -780,7 +778,7 @@ Phương pháp JCM2USE tập trung cung cấp một cơ chế đặc tả và ki
 };
 \node[badge] at (act1.north east) {1};
 
-\node[data] (models) at (12.6, 0) {%
+\node[data] (models) at (13.2, 0) {%
     \textbf{Mô hình USE/OCL \& iStar}\\[1pt]
     {\footnotesize\color{black!70} Cú pháp trừu tượng}%
 };
@@ -791,18 +789,18 @@ Phương pháp JCM2USE tập trung cung cấp một cơ chế đặc tả và ki
     {\footnotesize\color{black!70} Hệ đa tác tử JaCaMo}%
 };
 
-\node[io_in] (in3) at (0, -3.55) {%
+\node[io_in] (in3) at (0, -3.40) {%
     \textbf{Bộ dữ liệu thực thi}\\[1pt]
     {\footnotesize\color{black!70} Cấu hình .jcm \& kịch bản}%
 };
 
 \node[activity] (act2) at (6.2, -2.65) {%
     \textbf{Thực thi \& Chọn mốc}\\[1pt]
-    {\footnotesize\color{black!70} Thuật toán 1 -- JaCaMo}%
+    {\footnotesize\color{black!70} Thuật toán 1}%
 };
 \node[badge] at (act2.north east) {2};
 
-\node[data] (snapshot) at (12.6, -2.65) {%
+\node[data] (snapshot) at (13.2, -2.65) {%
     \textbf{Ảnh chụp trạng thái}\\[1pt]
     {\footnotesize\color{black!70} Tác tử, hiện vật, tổ chức}%
 };
@@ -813,9 +811,9 @@ Phương pháp JCM2USE tập trung cung cấp một cơ chế đặc tả và ki
     {\footnotesize\color{black!70} Trạng thái trước / sau}%
 };
 
-\node[activity] (act3) at (12.6, -5.75) {%
+\node[activity] (act3) at (13.2, -5.75) {%
     \textbf{Chiếu CSL \& Đồng bộ iStar}\\[1pt]
-    {\footnotesize\color{black!70} Thuật toán 2, XML -- USE}%
+    {\footnotesize\color{black!70} Thuật toán 2}%
 };
 \node[badge] at (act3.north east) {3};
 
@@ -830,29 +828,29 @@ Phương pháp JCM2USE tập trung cung cấp một cơ chế đặc tả và ki
 \node[decision] (decEnd) at (0, -10.35) {\textbf{Kết thúc?}};
 \node[decision] (decValid) at (6.2, -10.35) {\textbf{Hợp lệ?}};
 
-\node[io_out] (outStop) at (12.6, -10.35) {%
+\node[io_out] (outStop) at (13.2, -10.35) {%
     \textbf{Dừng kiểm chứng}\\[1pt]
-    {\footnotesize\color{black!70} Phản ví dụ / Thiếu dữ liệu \& Vết}%
+    {\footnotesize\color{black!70} Phản ví dụ / Thiếu dữ liệu}%
 };
 
 % ================= HÀNG 6: KẾT QUẢ HỢP LỆ =================
 \node[io_out] (outOk) at (0, -12.65) {%
     \textbf{Kết quả hợp lệ}\\[1pt]
-    {\footnotesize\color{black!70} Nhất quán, iStarSCN \& Vết}%
+    {\footnotesize\color{black!70} Nhất quán \& Tiến độ iStarSCN}%
 };
 
 % ================= CÁC MŨI TÊN LUỒNG =================
 \draw[arrow] (in1.east) -- (act1.west);
 \draw[arrow] (act1.east) -- (models.west);
 
-% Nhánh cấp Mô hình trừu tượng cho bước 3 và bước 4 (tách xa huy hiệu 3)
-\draw[arrow] (models.east) -- (16.45, 0) |- (act4.east);
-\draw[arrow] (16.45, -5.75) -- (act3.east);
-\fill[black!75] (16.45, -5.75) circle (1.4pt);
+% Nhánh cấp Mô hình trừu tượng cho bước 3 và bước 4
+\draw[arrow] (models.east) -- (17.05, 0) |- (act4.east);
+\draw[arrow] (17.05, -5.75) -- (act3.east);
+\fill[black!75] (17.05, -5.75) circle (1.4pt);
 
-% Pha thực thi & thu ảnh chụp (tách thoáng 2 nhánh đầu vào)
+% Pha thực thi & thu ảnh chụp
 \draw[arrow] (in2.east) -- (3.1, -1.90) |- ([yshift=8pt]act2.west);
-\draw[arrow] (in3.east) -- (3.1, -3.55) |- ([yshift=-8pt]act2.west);
+\draw[arrow] (in3.east) -- (3.1, -3.40) |- ([yshift=-8pt]act2.west);
 \draw[arrow] (act2.east) -- (snapshot.west);
 
 % Chiếu, đồng bộ & đánh giá
@@ -876,31 +874,31 @@ Phương pháp JCM2USE tập trung cung cấp một cơ chế đặc tả và ki
     -- node[right=4pt, font=\footnotesize\bfseries] {Có}
     (outOk.north);
 
-% Vòng lặp tiếp tục thực thi (rãnh ngang nằm giữa y=-4.55)
+% Vòng lặp tiếp tục thực thi
 \draw[arrow] (decEnd.north) -- (0, -4.55) -| (act2.south);
 \node[fill=white, inner sep=3pt, font=\footnotesize] at (0, -7.15) {Chưa (Tiếp tục)};
 
 % ================= CHÚ GIẢI (LEGEND) =================
-\draw[black!35, line width=0.55pt] (-2.6, -13.75) -- (16.45, -13.75);
+\draw[black!35, line width=0.55pt] (-2.6, -13.75) -- (17.05, -13.75);
 
 \draw[draw=blue!65!black, fill=blue!7, line width=0.75pt]
-    (-1.6, -14.50) -- (-0.85, -14.50) -- (-0.75, -14.12) -- (-1.50, -14.12) -- cycle;
-\node[anchor=west, font=\small] at (-0.60, -14.31) {Đầu vào};
+    (-1.4, -14.50) -- (-0.65, -14.50) -- (-0.55, -14.12) -- (-1.30, -14.12) -- cycle;
+\node[anchor=west, font=\small] at (-0.40, -14.31) {Đầu vào};
 
 \draw[draw=green!55!black, fill=green!9, line width=0.75pt]
-    (1.85, -14.50) -- (2.60, -14.50) -- (2.70, -14.12) -- (1.95, -14.12) -- cycle;
-\node[anchor=west, font=\small] at (2.85, -14.31) {Đầu ra};
+    (2.15, -14.50) -- (2.90, -14.50) -- (3.00, -14.12) -- (2.25, -14.12) -- cycle;
+\node[anchor=west, font=\small] at (3.15, -14.31) {Đầu ra};
 
 \node[activity, minimum width=0.80cm, minimum height=0.38cm, rounded corners=3pt, inner sep=0pt]
-    (l3) at (5.75, -14.31) {};
+    (l3) at (6.15, -14.31) {};
 \node[right=4pt of l3, font=\small] {Hoạt động};
 
 \node[decision, minimum width=0.76cm, minimum height=0.44cm, inner sep=0pt]
-    (l4) at (9.40, -14.31) {};
+    (l4) at (9.85, -14.31) {};
 \node[right=4pt of l4, font=\small] {Quyết định};
 
 \node[data, minimum width=0.80cm, minimum height=0.38cm, inner sep=0pt]
-    (l5) at (13.10, -14.31) {};
+    (l5) at (13.60, -14.31) {};
 \node[right=4pt of l5, font=\small] {Dữ liệu};
 
 \end{tikzpicture}%
@@ -913,9 +911,9 @@ Về đầu vào, phương pháp tiếp nhận đồng thời ba thành phần. 
 
 Ở bước~(1) (\textit{Nạp \& Biên dịch đặc tả}), phần mở rộng trên môi trường USE nạp, kiểm tra tính hợp lệ và biên dịch các tệp đặc tả văn bản sang biểu diễn trong bộ nhớ, tạo ra \textit{mô hình USE/OCL và iStar ở dạng cú pháp trừu tượng}. Cụ thể, đặc tả CSL được biên dịch thành khung mô hình lớp UML kèm các liên kết điều hướng và tập bất biến OCL trong lõi USE (Mục~\ref{sec:csl-state}), mô hình iStar mở rộng được phân tích cùng các điều kiện OCL và ngữ nghĩa thời gian, đồng thời tệp ánh xạ XML được đối chiếu kiểu với mô hình vừa biên dịch. Các mô hình dạng trừu tượng này được cung cấp trực tiếp cho bước~(3) và bước~(4) trong suốt phiên kiểm chứng.
 
-Sang bước~(2) (\textit{Thực thi \& Chọn điểm kiểm tra}), hệ thống JaCaMo được khởi chạy trên bộ dữ liệu thực thi đã chuẩn bị. Trong quá trình vận hành, cơ chế giám sát phía JaCaMo áp dụng Thuật toán~\ref{alg:checkpoint-selection} để xác định ranh giới điểm kiểm tra, gom nhóm kế hoạch, tạm dừng thực thi trong phạm vi theo dõi và thu \textit{ảnh chụp trạng thái} gồm dữ liệu tác tử, hiện vật và tổ chức tại mốc đang xét (Mục~\ref{sec:2-6-1}).
+Sang bước~(2) (\textit{Thực thi \& Chọn mốc}), hệ thống JaCaMo chạy trên bộ dữ liệu thực thi đã chuẩn bị và áp dụng Thuật toán~\ref{alg:checkpoint-selection} để xác định điểm kiểm tra, tạm dừng thực thi và thu \textit{ảnh chụp trạng thái} nguồn (Mục~\ref{sec:2-6}).
 
-Tại bước~(3) (\textit{Chiếu CSL \& Đồng bộ iStar}), ảnh chụp trạng thái được chuyển sang môi trường USE để Thuật toán~\ref{alg:state-projection} thực hiện phép chiếu dựa trên mô hình đã biên dịch và tệp ánh xạ XML. Phép chiếu dựng lại các đối tượng, giá trị thuộc tính cùng liên kết phạm vi, thành viên, vai trò và quan sát trong USE, đồng thời bảo toàn định danh nhằm duy trì cặp \textit{trạng thái CSL (trước/sau)} phục vụ so sánh giữa hai mốc liên tiếp và đồng bộ vòng đời từng \textit{phiên iStar} độc lập theo đối tượng ngữ cảnh (Mục~\ref{sec:2-6}).
+Tại bước~(3) (\textit{Chiếu CSL \& Đồng bộ iStar}), ảnh chụp trạng thái được gửi sang USE để Thuật toán~\ref{alg:state-projection} (dựa trên mô hình đã biên dịch và ánh xạ XML) chiếu sang cặp \textit{trạng thái CSL} trước/sau cập nhật, đồng thời đồng bộ vòng đời từng \textit{phiên iStar} theo đối tượng ngữ cảnh (Mục~\ref{sec:2-6}).
 
 Tiếp đó, ở bước~(4) (\textit{Đánh giá trạng thái \& Mục tiêu}), dựa trên cặp trạng thái CSL, các phiên iStar hiện hành cùng các mô hình đã biên dịch ở bước~(1), USE kiểm tra đồng thời mọi bất biến OCL và cập nhật tiến độ mục tiêu, nhiệm vụ theo lịch sử rồi tổng hợp quyết định phản hồi cho điểm kiểm tra (Mục~\ref{sec:2-7}).
 
@@ -969,9 +967,9 @@ Về mặt hiển thị, CSL hỗ trợ cả cú pháp đồ họa và cú pháp
 \end{tabular}
 \end{thesistablefloat}
 
-Đoạn mã~\ref{code:csl-auction-sample} minh họa một phần đặc tả văn bản CSL cho bài toán đấu giá (\emph{Auction}), trong đó tổ chức \texttt{AuctionOrg} chứa nhóm \texttt{auctionGroup} cùng hai vai trò \texttt{auctioneer}, \texttt{participant} và thực thể \texttt{Auction}.
+Đoạn mã~\ref{code:csl-auction-sample} minh họa một phần đặc tả văn bản CSL cho bài toán đấu giá (\emph{Auction}), trong đó cấu trúc phân cấp của tổ chức được khai báo lồng nhau trực tiếp bằng các khối \texttt{orgContext}, từ tổ chức gốc \texttt{AuctionOrg} xuống nhóm \texttt{auctionGroup} và ngữ cảnh năng lực tác tử \texttt{auction\_capabilities}. Bên trong nhóm \texttt{auctionGroup}, hai vai trò \texttt{auctioneer}, \texttt{participant} cùng thực thể \texttt{Auction} được định nghĩa tường minh với các thuộc tính bắt buộc (\texttt{required}) và cho phép cập nhật trạng thái trong lúc chạy (\texttt{mutable}). Khi nạp đặc tả văn bản này vào công cụ, USE tự động phân tích và hiển thị mô hình đồ họa tương ứng như minh họa ở Hình~\ref{fig:2-2}.
 
-\par\noindent\begin{minipage}{\linewidth}
+\begin{codefloat}[htbp]
 \thesiscodetitle{code:csl-auction-sample}{Trích đoạn đặc tả văn bản CSL của bài toán Auction.}
 \begin{thesiscode}
 csl v4.0 AuctionState {
@@ -996,19 +994,18 @@ csl v4.0 AuctionState {
     ...
 }
 \end{thesiscode}
-\end{minipage}\par
-
-Trong Đoạn mã~\ref{code:csl-auction-sample}, cấu trúc phân cấp của tổ chức được khai báo lồng nhau trực tiếp bằng các khối \texttt{orgContext}, từ tổ chức gốc \texttt{AuctionOrg} xuống nhóm \texttt{auctionGroup} và ngữ cảnh năng lực tác tử \texttt{auction\_capabilities}. Bên trong nhóm \texttt{auctionGroup}, hai vai trò \texttt{auctioneer}, \texttt{participant} cùng thực thể \texttt{Auction} được định nghĩa tường minh với các thuộc tính bắt buộc (\texttt{required}) và cho phép cập nhật trạng thái trong lúc chạy (\texttt{mutable}). Khi nạp đặc tả văn bản này vào công cụ, USE tự động phân tích và hiển thị mô hình đồ họa tương ứng như minh họa ở Hình~\ref{fig:2-2}.
+\end{codefloat}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=.90\linewidth]{figures/fig-2-2.png}
 \caption{Mô hình CSL của Auction.}\label{fig:2-2}
 \end{figure}
-\FloatBarrier
 \afterfiguretext
 
 Trên Hình~\ref{fig:2-2}, cây bên trái liệt kê các thành phần đã khai báo, còn sơ đồ bên phải thể hiện quan hệ chứa đựng giữa các ngữ cảnh cùng thuộc tính \texttt{running}, \texttt{best\_bid} và \texttt{winner} của từng phiên đấu giá.
+
+\FloatBarrier
 
 \subsection{Trạng thái}\label{sec:csl-state}
 
