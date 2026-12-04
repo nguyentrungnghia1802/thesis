@@ -60,8 +60,9 @@
 \setlength{\parindent}{1cm}
 \setlength{\parskip}{6pt plus 1pt}
 \raggedbottom
-\clubpenalty=1500
-\widowpenalty=1500
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \emergencystretch=2em
 
 \floatplacement{figure}{htbp}
@@ -370,7 +371,7 @@ Sau khi có cây phân tích, chương trình ứng dụng có thể duyệt câ
 
 \section{Mô hình mục tiêu iStar}\label{sec:1-4}
 
-Trong kỹ nghệ yêu cầu hướng mục tiêu, khi nhiều bên tham gia một hệ thống, cần làm rõ mỗi bên muốn đạt gì và cần ai hỗ trợ~\cite{ref-13}. iStar 2.0 mô tả các mục tiêu, cách thực hiện và sự phụ thuộc giữa các bên~\cite{ref-12}. Các ví dụ của piStar minh họa cách trình bày thông tin này trên sơ đồ~\cite{ref-41}. Các tiểu mục tiếp theo giới thiệu các bên tham gia và phần tử ý định, giải thích các quan hệ rồi phân tích một ví dụ để thấy cách đọc toàn bộ mô hình.
+Trong kỹ nghệ yêu cầu hướng mục tiêu, khi nhiều bên tham gia một hệ thống, cần làm rõ mỗi bên muốn đạt gì và cần ai hỗ trợ~\cite{ref-13}. iStar 2.0 mô tả các mục tiêu, cách thực hiện và sự phụ thuộc giữa các bên~\cite{ref-12}. Các ví dụ của piStar minh họa cách trình bày thông tin này trên sơ đồ~\cite{ref-41}. Các tiểu mục tiếp theo giới thiệu chủ thể, phần tử ý định, các quan hệ và phân tích một ví dụ để minh họa cách đọc mô hình.
 
 \subsection{Tác nhân và các phần tử ý định}\label{sec:1-4-1}
 
@@ -546,7 +547,7 @@ USE (UML-based Specification Environment) nạp mô hình lớp UML/OCL, xây d�
 
 Sau khi viết các bất biến, có thể dùng chức năng sinh trạng thái của USE để tìm xem chúng có thể đồng thời được thỏa hay không~\cite{ref-16}. Tập bất biến nhất quán nếu tạo được ít nhất một trạng thái đối tượng thỏa mãn tất cả các bất biến~\cite{ref-16}. Để kiểm tra một bất biến có độc lập hay không, có thể tìm trạng thái thỏa mọi bất biến còn lại nhưng vi phạm chính bất biến đang xét; một trạng thái như vậy cho thấy các bất biến khác không đủ để suy ra bất biến đó~\cite{ref-4}.
 
-Khi giới hạn số thể hiện hoặc miền giá trị trong quá trình sinh trạng thái, kết luận rằng không tìm thấy trạng thái làm chứng chỉ áp dụng trong miền đã khảo sát, trừ khi có lập luận bao quát miền còn lại~\cite{ref-16}. USE cũng cung cấp cơ chế plugin để tích hợp các công cụ bổ sung chức năng làm việc với mô hình và trạng thái~\cite{ref-17}.
+Khi giới hạn số thể hiện hoặc miền giá trị lúc sinh trạng thái, kết luận không tìm thấy trạng thái làm chứng chỉ có hiệu lực trong miền đã khảo sát, trừ khi có lập luận bao quát phần còn lại~\cite{ref-16}. Ngoài ra, USE cung cấp cơ chế plugin để tích hợp thêm chức năng xử lý mô hình và trạng thái~\cite{ref-17}.
 
 \section{Hệ thống đa tác tử trên JaCaMo}\label{sec:1-3}
 
@@ -642,7 +643,7 @@ public class Counter extends Artifact {
 \end{thesiscode}
 \end{codefloat}
 
-Tác tử dùng thao tác \texttt{focus} và định danh của hiện vật để bắt đầu theo dõi~\cite{ref-38}. Khi CArtAgO được dùng với Jason, thuộc tính quan sát được trở thành niềm tin của tác tử và được cập nhật khi giá trị thay đổi~\cite{ref-38}. Tín hiệu có thể tạo sự kiện để tác tử chọn kế hoạch, nhưng không tự động được lưu thành niềm tin~\cite{ref-38}.
+Tác tử gọi thao tác \texttt{focus} kèm định danh hiện vật để theo dõi~\cite{ref-38}. Khi tích hợp CArtAgO với Jason, thuộc tính quan sát được tự động chuyển thành niềm tin và cập nhật theo thay đổi~\cite{ref-38}; ngược lại, tín hiệu chỉ tạo sự kiện kích hoạt kế hoạch chứ không tự lưu thành niềm tin~\cite{ref-38}.
 
 Đoạn mã~\ref{code:cartago-counter} minh họa sự khác nhau giữa thuộc tính và tín hiệu~\cite{ref-38}. Khi khởi tạo, hiện vật \texttt{Counter} công bố thuộc tính \texttt{count} với giá trị 0~\cite{ref-38}. Mỗi lần gọi \texttt{inc}, bộ đếm tăng một đơn vị và hiện vật phát tín hiệu \texttt{tick}~\cite{ref-38}. Tác tử có thể đọc \texttt{count} để biết giá trị hiện tại hoặc phản ứng với \texttt{tick} khi xảy ra một lần tăng~\cite{ref-38}.
 
@@ -654,7 +655,7 @@ Ngoài quyết định của từng tác tử và dữ liệu môi trường, c�
 
 Đặc tả chức năng chia mục tiêu chung thành các lược đồ phối hợp (social scheme), mỗi lược đồ có một mục tiêu gốc và các cách chia mục tiêu đó thành những mục tiêu con~\cite{ref-40}. Phép phân rã tuần tự yêu cầu đạt mục tiêu con theo thứ tự, phép lựa chọn chỉ cần đạt một phương án, còn phép song song yêu cầu đạt tất cả nhưng cho phép thực hiện đồng thời~\cite{ref-40}. Một phần việc (mission) gom các mục tiêu liên quan mà tác tử có thể cam kết thực hiện~\cite{ref-40}.
 
-Trong lược đồ ở Hình~\ref{fig:1-10}~\cite{ref-40}, mục tiêu ghi bàn được phân rã thành những bước như giành bóng, đưa bóng tới khu vực tấn công và dứt điểm. Phần việc \texttt{m3} gắn việc có mặt trong khu vực cầu môn đối phương và dứt điểm với mục tiêu chung là ghi bàn. Đặc tả nghĩa vụ bổ sung cho lược đồ bằng cách kết nối vai trò với phần việc. Một quyền (permission) cho phép tác tử giữ vai trò tương ứng cam kết với phần việc, còn nghĩa vụ (obligation) yêu cầu cam kết khi luật áp dụng~\cite{ref-40}. Trong lược đồ tấn công biên, hậu vệ được phép cam kết với m1, còn tiền vệ và tiền đạo lần lượt có nghĩa vụ với m2 và m3. Thứ tự thực hiện vẫn do lược đồ quy định, chẳng hạn tiền vệ theo đuổi mục tiêu có mặt ở giữa sân sau khi mục tiêu giành bóng đã đạt~\cite{ref-40}.
+Trong lược đồ ở Hình~\ref{fig:1-10}~\cite{ref-40}, mục tiêu ghi bàn được phân rã thành những bước như giành bóng, đưa bóng tới khu vực tấn công và dứt điểm. Phần việc \texttt{m3} gắn việc có mặt trong khu vực cầu môn đối phương và dứt điểm với mục tiêu chung là ghi bàn. Đặc tả nghĩa vụ bổ sung cho lược đồ bằng cách kết nối vai trò với phần việc. Một quyền (permission) cho phép tác tử giữ vai trò tương ứng cam kết với phần việc, còn nghĩa vụ (obligation) yêu cầu cam kết khi luật áp dụng~\cite{ref-40}. Trong lược đồ tấn công biên, hậu vệ được phép cam kết với m1, còn tiền vệ và tiền đạo lần lượt có nghĩa vụ với m2 và m3. Thứ tự thực hiện vẫn do lược đồ quy định, chẳng hạn tiền vệ chỉ tiến tới giữa sân sau khi mục tiêu giành bóng đã đạt~\cite{ref-40}.
 
 \begin{figure}[htbp]
 \centering
@@ -677,7 +678,7 @@ Có hai thời điểm để kiểm tra một hệ đa tác tử. Trước khi �
 
 \subsection{Kiểm chứng mô hình}\label{sec:1-6-1}
 
-Khi muốn kiểm tra các hành vi có thể xảy ra trước khi vận hành, cần một mô hình để công cụ tự động xem xét. Kiểm chứng mô hình (model checking) mô tả các trạng thái và bước chuyển, rồi duyệt chúng để đối chiếu với tính chất mong muốn~\cite{ref-19}. Theo phương pháp này, nếu một quy tắc an toàn bị vi phạm, công cụ có thể chỉ ra chuỗi bước dẫn từ trạng thái ban đầu tới lỗi, gọi là phản ví dụ (counterexample)~\cite{ref-19}.
+Khi muốn kiểm tra các hành vi có thể xảy ra trước khi vận hành, cần một mô hình để công cụ tự động xem xét. Kiểm chứng mô hình (model checking) mô tả các trạng thái và bước chuyển, rồi duyệt chúng để đối chiếu với tính chất mong muốn~\cite{ref-19}. Nếu một quy tắc an toàn bị vi phạm, công cụ sẽ chỉ ra chuỗi bước dẫn tới lỗi gọi là phản ví dụ (counterexample)~\cite{ref-19}.
 
 MCMAS là công cụ kiểm chứng mô hình cho hệ đa tác tử, hỗ trợ kiểm tra các tính chất về thời gian, tri thức và chiến lược~\cite{ref-20}. Khi có nhiều tác tử và nhiều cách xen kẽ hành động, số trạng thái cần xem xét có thể tăng rất nhanh, dẫn đến bùng nổ không gian trạng thái~\cite{ref-22}. Kết luận cũng chỉ bao quát hành vi đã được đưa vào mô hình, nên cần xét khoảng cách giữa mô hình và hệ thống khi chạy thực tế~\cite{ref-22}.
 
@@ -722,9 +723,9 @@ Phương pháp JCM2USE tập trung cung cấp một cơ chế đặc tả và ki
 
 \begin{figure}[htbp]
 \centering
-\resizebox{0.95\linewidth}{!}{%
+\resizebox{0.96\linewidth}{!}{%
 \begin{tikzpicture}[
-    font=\rmfamily, % Đổi thành \rmfamily nếu muốn đồng bộ font có chân với toàn bài
+    font=\rmfamily, % Đồng bộ font có chân với toàn khóa luận (đổi thành \sffamily nếu muốn không chân)
     >=Stealth,
     line width=0.75pt,
     io_in/.style={
@@ -732,129 +733,126 @@ Phương pháp JCM2USE tập trung cung cấp một cơ chế đặc tả và ki
         trapezium stretches=true,
         draw=blue!65!black, fill=blue!7,
         minimum width=4.15cm, minimum height=1.08cm,
-        align=center, inner xsep=5pt, inner ysep=4pt
+        align=center, inner xsep=6pt, inner ysep=4pt
     },
     io_out/.style={
         trapezium, trapezium left angle=76, trapezium right angle=104,
         trapezium stretches=true,
         draw=green!55!black, fill=green!9,
-        minimum width=4.65cm, minimum height=1.22cm,
-        align=center, inner xsep=7pt, inner ysep=4pt
+        minimum width=4.55cm, minimum height=1.18cm,
+        align=center, inner xsep=7pt, inner ysep=5pt
     },
     activity/.style={
         rectangle, rounded corners=5pt,
         draw=violet!65!black, fill=violet!8,
-        minimum width=3.85cm, minimum height=1.22cm,
-        align=center, inner xsep=6pt, inner ysep=5pt
+        minimum width=4.05cm, minimum height=1.18cm,
+        align=center, inner xsep=7pt, inner ysep=5pt
     },
     data/.style={
         rectangle, rounded corners=2pt,
         draw=black!55, fill=black!3,
-        minimum width=3.95cm, minimum height=1.10cm,
-        align=center, inner xsep=6pt, inner ysep=4pt
+        minimum width=4.05cm, minimum height=1.08cm,
+        align=center, inner xsep=7pt, inner ysep=4pt
     },
     decision/.style={
-        diamond, aspect=1.9,
+        diamond, aspect=1.95,
         draw=red!70!black, fill=red!6,
-        minimum width=2.45cm, minimum height=1.22cm,
+        minimum width=2.45cm, minimum height=1.20cm,
         align=center, inner sep=2pt
     },
     badge/.style={
         circle, draw=violet!75!black, fill=violet!75!black,
         text=white, font=\footnotesize\bfseries,
-        inner sep=1.5pt
+        inner sep=1.6pt
     },
-    arrow/.style={->, draw=black!75, line width=0.75pt, rounded corners=4pt}
+    arrow/.style={->, draw=black!75, line width=0.75pt, rounded corners=5pt}
 ]
 
 % ================= HÀNG 1: NẠP & BIÊN DỊCH =================
 \node[io_in] (in1) at (0, 0) {%
     \textbf{Đặc tả yêu cầu}\\[1pt]
-    {\footnotesize\color{black!70} CSL, iStar mở rộng, XML}%
+    {\footnotesize\color{black!70} CSL, iStar, XML}%
 };
 
-\node[activity] (act1) at (5.4, 0) {%
-    \textbf{Nạp \& Biên dịch đặc tả}\\[1pt]
+\node[activity] (act1) at (6.2, 0) {%
+    \textbf{Nạp \& Biên dịch}\\[1pt]
     {\footnotesize\color{black!70} Môi trường USE}%
 };
 \node[badge] at (act1.north east) {1};
 
-\node[data] (models) at (12.25, 0) {%
+\node[data] (models) at (12.6, 0) {%
     \textbf{Mô hình USE/OCL \& iStar}\\[1pt]
     {\footnotesize\color{black!70} Cú pháp trừu tượng}%
 };
 
-% ================= HÀNG 2: THỰC THI & CHỌN ĐIỂM KIỂM TRA =================
-\node[io_in] (in2) at (0, -1.70) {%
+% ================= HÀNG 2: THỰC THI & CHỌN MỐC =================
+\node[io_in] (in2) at (0, -1.90) {%
     \textbf{Đặc tả thực thi}\\[1pt]
     {\footnotesize\color{black!70} Hệ đa tác tử JaCaMo}%
 };
 
-\node[io_in] (in3) at (0, -3.20) {%
+\node[io_in] (in3) at (0, -3.55) {%
     \textbf{Bộ dữ liệu thực thi}\\[1pt]
     {\footnotesize\color{black!70} Cấu hình .jcm \& kịch bản}%
 };
 
-\node[activity] (act2) at (5.4, -2.32) {%
-    \textbf{Thực thi \& Chọn điểm}\\
-    \textbf{kiểm tra}\\[1pt]
+\node[activity] (act2) at (6.2, -2.65) {%
+    \textbf{Thực thi \& Chọn mốc}\\[1pt]
     {\footnotesize\color{black!70} Thuật toán 1 -- JaCaMo}%
 };
 \node[badge] at (act2.north east) {2};
 
-\node[data] (snapshot) at (12.25, -2.32) {%
+\node[data] (snapshot) at (12.6, -2.65) {%
     \textbf{Ảnh chụp trạng thái}\\[1pt]
     {\footnotesize\color{black!70} Tác tử, hiện vật, tổ chức}%
 };
 
 % ================= HÀNG 3: CHIẾU & ĐỒNG BỘ =================
-\node[data] (cslstate) at (5.4, -4.90) {%
+\node[data] (cslstate) at (6.2, -5.75) {%
     \textbf{Trạng thái CSL \& Phiên iStar}\\[1pt]
-    {\footnotesize\color{black!70} Cặp trạng thái trước/sau}%
+    {\footnotesize\color{black!70} Trạng thái trước / sau}%
 };
 
-\node[activity] (act3) at (12.25, -4.90) {%
+\node[activity] (act3) at (12.6, -5.75) {%
     \textbf{Chiếu CSL \& Đồng bộ iStar}\\[1pt]
     {\footnotesize\color{black!70} Thuật toán 2, XML -- USE}%
 };
 \node[badge] at (act3.north east) {3};
 
 % ================= HÀNG 4: ĐÁNH GIÁ =================
-\node[activity] (act4) at (5.4, -6.90) {%
+\node[activity] (act4) at (6.2, -8.00) {%
     \textbf{Đánh giá trạng thái \& Mục tiêu}\\[1pt]
-    {\footnotesize\color{black!70} Bất biến OCL \& iStar -- USE}%
+    {\footnotesize\color{black!70} OCL \& iStar -- USE}%
 };
 \node[badge] at (act4.north east) {4};
 
 % ================= HÀNG 5: QUYẾT ĐỊNH & DỪNG =================
-\node[decision] (decEnd) at (0, -9.00) {\textbf{Kết thúc?}};
-\node[decision] (decValid) at (5.4, -9.00) {\textbf{Hợp lệ?}};
+\node[decision] (decEnd) at (0, -10.35) {\textbf{Kết thúc?}};
+\node[decision] (decValid) at (6.2, -10.35) {\textbf{Hợp lệ?}};
 
-\node[io_out] (outStop) at (12.75, -9.00) {%
-    \textbf{Thông báo dừng kiểm chứng}\\[1pt]
-    {\footnotesize\color{black!70} Phản ví dụ / Thiếu dữ liệu}\\
-    {\footnotesize\color{black!70} \& Vết kiểm chứng}%
+\node[io_out] (outStop) at (12.6, -10.35) {%
+    \textbf{Dừng kiểm chứng}\\[1pt]
+    {\footnotesize\color{black!70} Phản ví dụ / Thiếu dữ liệu \& Vết}%
 };
 
 % ================= HÀNG 6: KẾT QUẢ HỢP LỆ =================
-\node[io_out] (outOk) at (0, -11.45) {%
-    \textbf{Kết quả kiểm chứng hợp lệ}\\[1pt]
-    {\footnotesize\color{black!70} Nhất quán trên vết thực thi,}\\
-    {\footnotesize\color{black!70} tiến độ iStarSCN \& vết kiểm chứng}%
+\node[io_out] (outOk) at (0, -12.65) {%
+    \textbf{Kết quả hợp lệ}\\[1pt]
+    {\footnotesize\color{black!70} Nhất quán, iStarSCN \& Vết}%
 };
 
 % ================= CÁC MŨI TÊN LUỒNG =================
 \draw[arrow] (in1.east) -- (act1.west);
 \draw[arrow] (act1.east) -- (models.west);
 
-% Nhánh cấp Mô hình trừu tượng cho bước 3 và bước 4
-\draw[arrow] (models.east) -- (15.70, 0) |- (act4.east);
-\draw[arrow] (15.70, -4.90) -- (act3.east);
-\fill[black!75] (15.70, -4.90) circle (1.3pt);
+% Nhánh cấp Mô hình trừu tượng cho bước 3 và bước 4 (tách xa huy hiệu 3)
+\draw[arrow] (models.east) -- (16.45, 0) |- (act4.east);
+\draw[arrow] (16.45, -5.75) -- (act3.east);
+\fill[black!75] (16.45, -5.75) circle (1.4pt);
 
-% Pha thực thi & thu ảnh chụp
-\draw[arrow] (in2.east) -- (2.75, -1.70) |- ([yshift=7pt]act2.west);
-\draw[arrow] (in3.east) -- (2.75, -3.20) |- ([yshift=-7pt]act2.west);
+% Pha thực thi & thu ảnh chụp (tách thoáng 2 nhánh đầu vào)
+\draw[arrow] (in2.east) -- (3.1, -1.90) |- ([yshift=8pt]act2.west);
+\draw[arrow] (in3.east) -- (3.1, -3.55) |- ([yshift=-8pt]act2.west);
 \draw[arrow] (act2.east) -- (snapshot.west);
 
 % Chiếu, đồng bộ & đánh giá
@@ -865,8 +863,8 @@ Phương pháp JCM2USE tập trung cung cấp một cơ chế đặc tả và ki
 
 % Quyết định & Đầu ra
 \draw[arrow] (decValid.east)
-    -- node[pos=.41, above=2pt, font=\footnotesize\bfseries] {Không}
-       node[pos=.41, below=2pt, font=\scriptsize, text=black!65] {HOLD}
+    -- node[above=2pt, font=\footnotesize\bfseries] {Không}
+       node[below=2pt, font=\scriptsize, text=black!65] {HOLD}
     (outStop.west);
 
 \draw[arrow] (decValid.west)
@@ -875,34 +873,34 @@ Phương pháp JCM2USE tập trung cung cấp một cơ chế đặc tả và ki
     (decEnd.east);
 
 \draw[arrow] (decEnd.south)
-    -- node[right=3pt, font=\footnotesize\bfseries] {Có}
+    -- node[right=4pt, font=\footnotesize\bfseries] {Có}
     (outOk.north);
 
-% Vòng lặp tiếp tục thực thi
-\draw[arrow] (decEnd.north) -- (0, -3.95) -| (act2.south);
-\node[fill=white, inner sep=2pt, font=\footnotesize] at (0, -6.20) {Chưa (Tiếp tục thực thi)};
+% Vòng lặp tiếp tục thực thi (rãnh ngang nằm giữa y=-4.55)
+\draw[arrow] (decEnd.north) -- (0, -4.55) -| (act2.south);
+\node[fill=white, inner sep=3pt, font=\footnotesize] at (0, -7.15) {Chưa (Tiếp tục)};
 
 % ================= CHÚ GIẢI (LEGEND) =================
-\draw[black!35, line width=0.55pt] (-2.55, -12.75) -- (15.70, -12.75);
+\draw[black!35, line width=0.55pt] (-2.6, -13.75) -- (16.45, -13.75);
 
 \draw[draw=blue!65!black, fill=blue!7, line width=0.75pt]
-    (-1.85, -13.50) -- (-1.15, -13.50) -- (-1.05, -13.12) -- (-1.75, -13.12) -- cycle;
-\node[anchor=west, font=\small] at (-0.90, -13.31) {Đầu vào};
+    (-1.6, -14.50) -- (-0.85, -14.50) -- (-0.75, -14.12) -- (-1.50, -14.12) -- cycle;
+\node[anchor=west, font=\small] at (-0.60, -14.31) {Đầu vào};
 
 \draw[draw=green!55!black, fill=green!9, line width=0.75pt]
-    (1.30, -13.50) -- (2.00, -13.50) -- (2.10, -13.12) -- (1.40, -13.12) -- cycle;
-\node[anchor=west, font=\small] at (2.25, -13.31) {Đầu ra};
+    (1.85, -14.50) -- (2.60, -14.50) -- (2.70, -14.12) -- (1.95, -14.12) -- cycle;
+\node[anchor=west, font=\small] at (2.85, -14.31) {Đầu ra};
 
-\node[activity, minimum width=0.78cm, minimum height=0.38cm, rounded corners=3pt, inner sep=0pt]
-    (l3) at (4.85, -13.31) {};
+\node[activity, minimum width=0.80cm, minimum height=0.38cm, rounded corners=3pt, inner sep=0pt]
+    (l3) at (5.75, -14.31) {};
 \node[right=4pt of l3, font=\small] {Hoạt động};
 
-\node[decision, minimum width=0.74cm, minimum height=0.44cm, inner sep=0pt]
-    (l4) at (8.15, -13.31) {};
+\node[decision, minimum width=0.76cm, minimum height=0.44cm, inner sep=0pt]
+    (l4) at (9.40, -14.31) {};
 \node[right=4pt of l4, font=\small] {Quyết định};
 
-\node[data, minimum width=0.78cm, minimum height=0.38cm, inner sep=0pt]
-    (l5) at (11.45, -13.31) {};
+\node[data, minimum width=0.80cm, minimum height=0.38cm, inner sep=0pt]
+    (l5) at (13.10, -14.31) {};
 \node[right=4pt of l5, font=\small] {Dữ liệu};
 
 \end{tikzpicture}%
@@ -1010,7 +1008,7 @@ Trong Đoạn mã~\ref{code:csl-auction-sample}, cấu trúc phân cấp của t
 \FloatBarrier
 \afterfiguretext
 
-Trên giao diện đồ họa của Hình~\ref{fig:2-2}, cây cấu trúc bên trái liệt kê toàn bộ thành phần đã khai báo, còn sơ đồ bên phải biểu diễn trực quan quan hệ chứa đựng giữa các ngữ cảnh cùng các thuộc tính \texttt{running}, \texttt{best\_bid} và \texttt{winner} lưu diễn biến của từng phiên đấu giá.
+Trên Hình~\ref{fig:2-2}, cây bên trái liệt kê các thành phần đã khai báo, còn sơ đồ bên phải thể hiện quan hệ chứa đựng giữa các ngữ cảnh cùng thuộc tính \texttt{running}, \texttt{best\_bid} và \texttt{winner} của từng phiên đấu giá.
 
 \subsection{Trạng thái}\label{sec:csl-state}
 
@@ -1094,7 +1092,7 @@ Một điểm điều chỉnh quan trọng khi áp dụng mô hình này cho ki�
 
 Hình~\ref{fig:istar-state-example} minh họa một trạng thái đánh dấu của mô hình iStar trong thẻ \texttt{iStarSCN} trên giao diện USE. Trên hình, mỗi phần tử ý định đều mang một nhãn trạng thái rõ ràng phản ánh tiến độ thực tế của hệ thống tính đến mốc đang xét. Chẳng hạn, các nhiệm vụ đã thu đủ bằng chứng tiền điều kiện và hậu điều kiện như \texttt{FocusForBid} và \texttt{ObserveBid} được đánh dấu đạt (\texttt{FULFILLED}) rồi lan truyền qua quan hệ tinh chỉnh AND lên mục tiêu \texttt{bid}, các mục tiêu duy trì như \texttt{SafeBid} và \texttt{BidNeverIncreases} tiếp tục giữ trạng thái \texttt{FULFILLED}, trong khi nhiệm vụ đóng phiên \texttt{StopAuction} đang ở trạng thái chờ (\texttt{PENDING}) và mục tiêu gốc \texttt{AuctionCompleted} vẫn chưa xác định (\texttt{UNKNOWN}).
 
-Bên cạnh đó, vì nhiều tiến trình có thể hoạt động song song trên cùng một bản đặc tả, JCM2USE áp dụng cơ chế thể hiện theo đối tượng ngữ cảnh. Khai báo \texttt{@csl-context} chỉ định kiểu đối tượng CSL làm ngữ cảnh đánh giá (ví dụ kiểu \texttt{Auction}). Với mỗi đối tượng thuộc kiểu này đang tồn tại trong trạng thái CSL chia sẻ, USE duy trì một phiên đánh dấu iStar độc lập với biến \texttt{self} gắn cố định cho chính đối tượng đó, thể hiện qua hộp chọn \texttt{Execution} ở Hình~\ref{fig:istar-state-example}. Nhờ cơ chế tách phiên này, hai cuộc đấu giá \texttt{a1} và \texttt{a2} cùng đọc dữ liệu trên một trạng thái CSL chung nhưng vẫn có lịch sử tiến độ mục tiêu hoàn toàn riêng biệt.
+Bên cạnh đó, vì nhiều tiến trình có thể hoạt động song song trên cùng một bản đặc tả, JCM2USE áp dụng cơ chế thể hiện theo đối tượng ngữ cảnh. Khai báo \texttt{@csl-context} chỉ định kiểu đối tượng CSL làm ngữ cảnh đánh giá (ví dụ kiểu \texttt{Auction}). Với mỗi đối tượng thuộc kiểu này đang tồn tại trong trạng thái CSL chia sẻ, USE duy trì một phiên đánh dấu iStar độc lập với biến \texttt{self} gắn cố định cho chính đối tượng đó, thể hiện qua hộp chọn \texttt{Execution} ở Hình~\ref{fig:istar-state-example}. Nhờ cơ chế tách phiên này, hai cuộc đấu giá \texttt{a1} và \texttt{a2} cùng đọc một trạng thái CSL chung nhưng giữ lịch sử tiến độ hoàn toàn độc lập.
 
 \section{Đồng bộ trạng thái}\label{sec:2-6}
 
@@ -1339,7 +1337,7 @@ Trong Hình~\ref{fig:2-7}, mục \texttt{Players} ghi \texttt{bob} (1) đảm nh
 
 Song song với việc cập nhật trạng thái CSL, USE cần đồng bộ chặt chẽ vòng đời của các phiên theo dõi mục tiêu iStar theo sự xuất hiện và biến mất của từng đối tượng ngữ cảnh trong hệ thống. Ngay khi phép chiếu CSL tạo ra một đối tượng ngữ cảnh mới, chẳng hạn như khi hiện vật đấu giá \texttt{a1} vừa được khởi tạo, USE tự động mở một phiên đánh giá mục tiêu riêng gắn với định danh của đối tượng đó và gán biến ngữ cảnh \texttt{self} bằng \texttt{a1}. Cơ chế này bảo đảm mọi điều kiện OCL trong mô hình iStar đều được đối chiếu đúng vào dữ liệu của đối tượng tương ứng.
 
-Tại mỗi điểm kiểm tra tiếp theo, sau khi trạng thái CSL mới được dựng hoàn chỉnh, USE chuyển đồng thời cả trạng thái ngay trước cập nhật và trạng thái hiện tại cho từng phiên đang hoạt động. Vì định danh đối tượng được bảo toàn xuyên suốt lần chạy, các thay đổi phát sinh ở phiên \texttt{a1} chỉ cập nhật lịch sử mục tiêu của riêng \texttt{a1} mà không làm ảnh hưởng tới phiên \texttt{a2}, ngay cả khi hành động của hai phiên diễn ra xen kẽ nhau. Khi một đối tượng ngữ cảnh không còn xuất hiện trong ảnh chụp mới và bị xóa khỏi trạng thái CSL, phiên theo dõi mục tiêu tương ứng cũng được tự động đóng lại nhằm giữ cho tập phiên đang hoạt động luôn phản ánh đúng thực tế vận hành.
+Tại mỗi điểm kiểm tra tiếp theo, sau khi trạng thái CSL mới được dựng hoàn chỉnh, USE chuyển đồng thời cả trạng thái ngay trước cập nhật và trạng thái hiện tại cho từng phiên đang hoạt động. Vì định danh đối tượng được bảo toàn xuyên suốt lần chạy, các thay đổi phát sinh ở phiên \texttt{a1} chỉ cập nhật lịch sử mục tiêu của riêng \texttt{a1} mà không làm ảnh hưởng tới phiên \texttt{a2}, ngay cả khi hành động của hai phiên diễn ra xen kẽ nhau. Khi một đối tượng ngữ cảnh biến mất khỏi ảnh chụp mới và bị xóa khỏi trạng thái CSL, phiên mục tiêu tương ứng cũng tự động đóng lại để bám sát thực tế vận hành.
 
 \section{Kiểm chứng}\label{sec:2-7}
 
@@ -1728,7 +1726,7 @@ Như minh họa qua ba khung của Hình~\ref{fig:3-bid-verdict}, dù tất cả
 \caption{Vi phạm mục tiêu duy trì giá và quyết định \texttt{HOLD\_FAILURE} trong TN03.}\label{fig:3-bid-verdict}
 \end{figure}
 
-Khác với lỗi vi phạm mục tiêu ở TN03, kịch bản TN04 khảo sát tình huống thiếu hụt dữ liệu quan sát bắt buộc. Trong kịch bản này, ảnh chụp vẫn được đánh dấu đầy đủ ở phạm vi bộ thu, nhưng khi tiến hành chiếu dữ liệu sang CSL, công cụ phát hiện hai hiện vật đấu giá chỉ công bố trạng thái mở, tên công việc và người thắng mà không công bố thuộc tính giá tốt nhất (\texttt{best\_bid}).
+Khác với vi phạm mục tiêu ở TN03, kịch bản TN04 khảo sát tình huống thiếu dữ liệu quan sát bắt buộc. Trong kịch bản này, ảnh chụp vẫn được đánh dấu đầy đủ ở phạm vi bộ thu, nhưng khi tiến hành chiếu dữ liệu sang CSL, công cụ phát hiện hai hiện vật đấu giá chỉ công bố trạng thái mở, tên công việc và người thắng mà không công bố thuộc tính giá tốt nhất (\texttt{best\_bid}).
 
 \begin{figure}[htbp]
 \centering
