@@ -204,12 +204,11 @@ def add_chrome(slide, title, section_label, slide_num_label, bg_color=BG_LIGHT):
     logo_path = asset("logo_uet.png")
     slide.shapes.add_picture(logo_path, Inches(12.22), Inches(0.18), width=Inches(0.68), height=Inches(0.68))
 
-    # Footer
+    # Footer (minimal: UET-VNU on left, page number on right)
     add_rect(slide, 0.55, 7.06, 12.23, 0.012, fill_color=BORDER_SOFT)
-    add_textbox(slide, 0.55, 7.11, 8.0, 0.28,
-                "JCM2USE · Nguyễn Trung Nghĩa — Khoa CNTT, Trường ĐH Công nghệ, ĐHQGHN (2026)",
-                font_size=10, color=MUTED)
-    add_textbox(slide, 10.8, 7.11, 1.98, 0.28, slide_num_label,
+    add_textbox(slide, 0.55, 7.11, 2.5, 0.28, "UET-VNU",
+                font_size=10.5, bold=True, color=MUTED, align=PP_ALIGN.LEFT)
+    add_textbox(slide, 10.28, 7.11, 2.5, 0.28, slide_num_label,
                 font_size=10.5, bold=True, color=NAVY, align=PP_ALIGN.RIGHT)
 
 
@@ -303,8 +302,7 @@ def build_slide_01_cover(prs):
                 "Hà Nội, năm 2026",
                 font_size=14, bold=False, color=WHITE)
 
-    set_notes(slide, """[0:00–0:15] Kính thưa Quý Thầy/Cô Hội đồng. Em là Nguyễn Trung Nghĩa.
-Hôm nay em xin trình bày khóa luận: "Nghiên cứu mở rộng công cụ USE hỗ trợ đặc tả và kiểm chứng hệ thống đa tác tử (JCM2USE)", dưới sự hướng dẫn của PGS. TS. Đặng Đức Hạnh.""")
+    set_notes(slide, """Kính thưa Quý Thầy, Cô trong Hội đồng chấm khóa luận tốt nghiệp. Em tên là Nguyễn Trung Nghĩa, sinh viên lớp K68I-IT20. Dưới sự hướng dẫn của Phó Giáo sư, Tiến sĩ Đặng Đức Hạnh, hôm nay em xin phép trình bày đề tài khóa luận: “Nghiên cứu mở rộng công cụ USE hỗ trợ đặc tả và kiểm chứng hệ thống đa tác tử”.""")
 
 
 def build_slide_02_agenda(prs):
@@ -315,7 +313,7 @@ def build_slide_02_agenda(prs):
         ("01", "Đặt vấn đề & Câu hỏi nghiên cứu", "Bối cảnh MAS, thách thức kiểm chứng và 3 câu hỏi RQ1–RQ3", NAVY),
         ("02", "Phương pháp JCM2USE", "CSL, iStar mở rộng, đồng bộ trạng thái & đánh giá kiểm chứng", BLUE),
         ("03", "Triển khai & Thực nghiệm", "Kiến trúc plugin USE-JaCaMo & đánh giá 4 kịch bản TN01–TN04", GREEN),
-        ("04", "Kết luận & Đóng góp", "Tổng kết kết quả đạt được, hạn chế và hướng mở rộng", NAVY),
+        ("04", "Kết luận & Đóng góp", "Đóng góp chính, hạn chế và hướng phát triển", NAVY),
     ]
     start_x = 0.58
     card_w = 2.82
@@ -335,7 +333,7 @@ def build_slide_02_agenda(prs):
             arr.fill.fore_color.rgb = BLUE
             arr.line.fill.background()
 
-    set_notes(slide, """[0:15–0:30] Bài trình bày gồm 4 phần chính: (1) Đặt vấn đề và 3 câu hỏi nghiên cứu; (2) Phương pháp JCM2USE; (3) Triển khai và kết quả thực nghiệm trên bài toán đấu giá; và (4) Đóng góp cùng hướng phát triển.""")
+    set_notes(slide, """Bài trình bày của em gồm bốn phần chính: đầu tiên là đặt vấn đề và các câu hỏi nghiên cứu; thứ hai là phương pháp JCM2USE mà em đề xuất; thứ ba là kiến trúc triển khai công cụ cùng các kết quả thực nghiệm; và cuối cùng là tổng kết đóng góp cũng như hướng phát triển của đề tài.""")
 
 
 def build_slide_03_context(prs):
@@ -390,8 +388,14 @@ def build_slide_03_context(prs):
     add_textbox(slide, 7.25, 5.82, 5.38, 0.38, "Nguồn dữ liệu runtime đa chiều cần giám sát đồng thời",
                 font_size=12.5, italic=True, color=MUTED, align=PP_ALIGN.CENTER)
 
-    set_notes(slide, """[0:30–1:10] Hệ thống đa tác tử (MAS) gồm nhiều tác tử tự chủ phối hợp đạt mục tiêu chung. Nền tảng JaCaMo kết hợp 3 chiều: Jason cho tác tử BDI, CArtAgO cho môi trường hiện vật, và Moise cho tổ chức, vai trò.
-Cùng với sự phát triển của AI/LLM trong các hệ tự hành, việc kiểm chứng tính đúng đắn ngay khi hệ thống đang vận hành trở nên hết sức cấp thiết.""")
+    set_notes(slide, """Trước hết, để dễ hình dung về hệ thống đa tác tử, Thầy Cô có thể liên tưởng đến một đội robot tự hành trong kho hàng thông minh hay một đội xe tự lái đang di chuyển cùng nhau. Thay vì có một bộ não trung tâm điều khiển từng bước, mỗi thành phần — gọi là một tác tử — có khả năng tự suy nghĩ, tự ra quyết định và phối hợp với nhau để hoàn thành mục tiêu chung.
+
+Để xây dựng những hệ thống như vậy một cách bài bản, nền tảng JaCaMo chia hệ thống thành ba góc nhìn rất tự nhiên như sơ đồ bên phải:
+• Jason đóng vai trò “bộ não” của từng tác tử, quyết định xem khi gặp tình huống này thì nên làm gì.
+• CArtAgO là “môi trường làm việc” chung chứa các công cụ, dữ liệu mà các tác tử cùng nhìn thấy và tương tác.
+• Moise đóng vai trò “quy chế tổ chức”, quy định rõ ai thuộc nhóm nào và giữ vai trò gì.
+
+Ngày nay, khi các hệ thống tự hành và các tác tử AI ngày càng phổ biến, việc bảo đảm hệ thống vận hành đúng đắn, không xảy ra sự cố ngoài ý muốn trở thành yêu cầu sống còn.""")
 
 
 def build_slide_04_challenges(prs):
@@ -429,10 +433,10 @@ def build_slide_04_challenges(prs):
         add_badge(slide, cx + 0.25, 5.75, w - 0.50, 0.44, tag,
                   bg_color=AMBER_SOFT if col == AMBER else BLUE_SOFT, fg_color=col, font_size=12)
 
-    set_notes(slide, """[1:10–1:50] Khi kiểm chứng MAS, có 3 thách thức lớn:
-Thứ nhất, hành vi động và đan xen khiến các phương pháp tĩnh trước khi chạy khó bao quát hết.
-Thứ hai, phải kiểm chứng đồng thời cả dữ liệu, vai trò tổ chức và tiến độ mục tiêu theo lịch sử.
-Thứ ba, khi chạy thực tế dữ liệu quan sát có thể thiếu, nên cần phân biệt rõ giữa vi phạm thật sự và chưa đủ căn cứ.""")
+    set_notes(slide, """Tuy nhiên, chính sự tự chủ và linh hoạt đó lại tạo ra ba thách thức lớn khi chúng ta muốn kiểm tra tính đúng đắn của hệ thống:
+• Thứ nhất là hành vi động và đan xen: Nhiều tác tử cùng chạy song song, hành động xen kẽ trong môi trường thay đổi liên tục. Số tình huống có thể xảy ra lớn đến mức chúng ta không thể ngồi tính hết trước khi hệ thống chạy.
+• Thứ hai là bài toán kiểm chứng đa chiều: Không chỉ cần biết dữ liệu hiện tại có hợp lệ hay không, ta còn phải biết tổ chức có phân công đúng vai trò không, và quan trọng nhất là liệu chuỗi hành động đó có đang đi đúng hướng tới mục tiêu chung theo lịch sử hay không.
+• Thứ ba là sự bất định khi quan sát: Trong thực tế vận hành, dữ liệu thu thập được có lúc bị thiếu hụt. Nếu thiếu dữ liệu mà vội kết luận hệ thống sai thì không chính xác, nhưng bỏ qua thì lại mất an toàn — do đó cần tách bạch rõ giữa lỗi logic thực sự và tình huống chưa đủ dữ liệu để kết luận.""")
 
 
 def build_slide_05_limitations(prs):
@@ -483,8 +487,12 @@ def build_slide_05_limitations(prs):
                 "Khoảng trống: Chưa có giải pháp thống nhất kết nối hợp lệ trạng thái với tiến độ mục tiêu lúc chạy.",
                 font_size=15, bold=True, color=NAVY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
-    set_notes(slide, """[1:50–2:35] Đối chiếu 4 hướng tiếp cận chính: Model Checking như MCMAS dễ gặp bùng nổ trạng thái; RV4JaCa kiểm chứng lúc chạy nhưng chủ yếu xét giao thức tương tác; USE/OCL và iStar/piStar hỗ trợ đặc tả mạnh nhưng mới dừng ở kiểm tra tĩnh.
-Do đó, vẫn thiếu một cầu nối thống nhất giữa hợp lệ trạng thái dữ liệu-tổ chức và tiến độ mục tiêu ngay khi chạy.""")
+    set_notes(slide, """Nhìn vào bảng đối chiếu các hướng nghiên cứu hiện nay, có thể thấy mỗi công cụ mới chỉ giải quyết được một mảnh ghép riêng lẻ:
+• Nhóm kiểm chứng mô hình như MCMAS kiểm tra trước khi chạy nên dễ gặp tình trạng bùng nổ số lượng trạng thái.
+• Công cụ RV4JaCa giám sát được lúc hệ thống chạy, nhưng mới tập trung vào luồng trao đổi thông điệp giữa các tác tử chứ chưa gắn với dữ liệu nghiệp vụ và mục tiêu.
+• Ngược lại, USE/OCL rất mạnh trong việc kiểm tra ràng buộc dữ liệu, còn iStar rất trực quan để mô tả mục tiêu, nhưng cả hai đều mới dừng ở mức phân tích tĩnh, chưa kết nối trực tiếp với dữ liệu đang biến đổi của hệ đa tác tử.
+
+Khoảng trống lớn nhất chính là: chưa có một giải pháp thống nhất giúp vừa kiểm tra tính hợp lệ của trạng thái, vừa theo dõi tiến độ đạt mục tiêu ngay trong lúc hệ thống đang chạy.""")
 
 
 def build_slide_06_rqs(prs):
@@ -529,11 +537,12 @@ def build_slide_06_rqs(prs):
         ("Đánh giá trên bài toán Auction", {"bold": True, "size": 16.5, "color": RGBColor(0x93, 0xC5, 0xFD)}),
     ])
 
-    set_notes(slide, """[2:35–3:20] Từ khoảng trống đó, khóa luận đặt ra 3 câu hỏi nghiên cứu:
-RQ1 về bảo toàn định danh, vai trò và cô lập tiến độ mục tiêu giữa các phiên chạy xen kẽ;
-RQ2 về phát hiện kịp thời vi phạm lịch sử và phân biệt với thiếu dữ liệu;
-và RQ3 về tính tái hiện 100% trên vết đã lưu.
-Để trả lời, em đề xuất phương pháp JCM2USE, hiện thực plugin USE-JaCaMo và thực nghiệm trên bài toán Auction.""")
+    set_notes(slide, """Từ khoảng trống đó, khóa luận tập trung trả lời ba câu hỏi nghiên cứu cốt lõi:
+• Thứ nhất (RQ1): Khi có nhiều tiến trình cùng chạy xen kẽ trên một hệ thống, làm thế nào để nhận diện đúng từng tiến trình, không làm lẫn trạng thái hay tiến độ mục tiêu của tiến trình này sang tiến trình khác?
+• Thứ hai (RQ2): Làm thế nào để phát hiện kịp thời các vi phạm mục tiêu dựa trên lịch sử vận hành, đồng thời phân biệt rạch ròi giữa vi phạm logic với trường hợp thiếu dữ liệu?
+• Thứ ba (RQ3): Làm thế nào để kết quả kiểm chứng có tính nhất quán, cho phép đánh giá lại các vết thực thi đã lưu với độ chính xác tuyệt đối?
+
+Để trả lời ba câu hỏi này, em đề xuất phương pháp JCM2USE, hiện thực hóa thành một phần mở rộng trên công cụ USE và kiểm chứng trên bài toán đấu giá ngược.""")
 
 
 def build_slide_07_method_overview(prs):
@@ -554,10 +563,13 @@ def build_slide_07_method_overview(prs):
         add_card_with_header(slide, 8.98, cy, 3.80, 1.72, t, accent_color=col)
         add_textbox(slide, 9.14, cy + 0.54, 3.48, 1.12, body, font_size=13.5, color=INK)
 
-    set_notes(slide, """[3:20–4:15] Đây là tổng quan phương pháp JCM2USE gồm 4 bước.
-Trước khi chạy, USE biên dịch đặc tả CSL, iStar mở rộng và đối chiếu ánh xạ XML.
-Trong lúc chạy, tại mỗi mốc kiểm tra do Thuật toán 1 chọn, ảnh chụp trạng thái từ JaCaMo được Thuật toán 2 chiếu sang CSL và đồng bộ các phiên iStar.
-Sau đó USE đánh giá đồng thời bất biến OCL và mục tiêu iStar, trả về APPROVE để chạy tiếp hoặc HOLD nếu phát hiện vi phạm hay thiếu dữ liệu.""")
+    set_notes(slide, """Đây là bức tranh tổng thể của phương pháp JCM2USE. Ý tưởng cốt lõi rất trực quan: thay vì kiểm tra trực tiếp trên mã nguồn phân tán phức tạp của JaCaMo, tại những thời điểm quan trọng khi hệ thống đang chạy, chúng ta sẽ "chụp một bức ảnh" toàn bộ trạng thái hệ thống và đưa sang môi trường USE để "chấm điểm" theo bộ quy tắc đã định sẵn.
+
+Quy trình vận hành theo bốn bước khép kín:
+1. Bước 1 — Nạp và biên dịch: Trước khi chạy, công cụ đọc bộ đặc tả yêu cầu của người thiết kế vào môi trường USE.
+2. Bước 2 — Thực thi và chọn mốc: Khi JaCaMo vận hành, hệ thống tự động nhận diện các ranh giới ổn định, tạm dừng ngắn để thu thập ảnh chụp trạng thái.
+3. Bước 3 — Chiếu trạng thái và đồng bộ mục tiêu: Dữ liệu từ ảnh chụp được chuyển đổi thành mô hình đối tượng trong USE, đồng thời cập nhật tiến độ cho từng tiến trình.
+4. Bước 4 — Đánh giá đồng thời: USE kiểm tra cả các ràng buộc trạng thái lẫn tiến độ mục tiêu. Nếu mọi thứ hợp lệ, USE gửi tín hiệu APPROVE cho phép hệ thống chạy tiếp; ngược lại, nếu phát hiện sai phạm hoặc thiếu dữ liệu, USE gửi lệnh HOLD để giữ nguyên trạng thái tạm dừng và chỉ rõ nguyên nhân.""")
 
 
 def build_slide_08_auction_case(prs):
@@ -601,16 +613,22 @@ def build_slide_08_auction_case(prs):
         add_textbox(slide, 7.32, ry + 0.14, 5.30, 0.38, rt, font_size=16, bold=True, color=col)
         add_textbox(slide, 7.32, ry + 0.54, 5.30, 0.78, rb, font_size=14.5, color=INK)
 
-    set_notes(slide, """[4:15–4:45] Để minh họa xuyên suốt, khóa luận chọn bài toán đấu giá ngược Auction: bob giữ vai trò Auctioneer mở đồng thời hai phiên a1 và a2 chạy xen kẽ, trong khi 4 tác tử Participant trả giá thấp hơn.
-Bài toán đòi hỏi kiểm tra đồng thời 3 loại quy tắc: bất biến trạng thái như ValidBid, mục tiêu duy trì lịch sử BidNeverIncreases, và nhiệm vụ nối tiếp StopAuction.""")
+    set_notes(slide, """Để Thầy Cô dễ theo dõi cách phương pháp hoạt động qua các slide tiếp theo, em sử dụng bài toán đấu giá ngược làm ví dụ xuyên suốt.
+
+Trong kịch bản này, tác tử Bob giữ vai trò người tổ chức, mở đồng thời hai phiên đấu giá a1 và a2 chạy xen kẽ nhau. Bốn tác tử còn lại đóng vai trò người tham gia, cùng theo dõi và gửi mức giá đấu thầu — vì là đấu giá ngược nên ai đưa ra mức giá thấp hơn sẽ dẫn đầu.
+
+Trên bài toán này, chúng ta cần giám sát ba quy tắc điển hình:
+1. Giá tốt nhất phải không âm và phiên đang mở phải có người tổ chức theo dõi.
+2. Giá tốt nhất không bao giờ được phép tăng lên theo thời gian.
+3. Một phiên đấu giá chỉ được tính là hoàn thành khi nó đã từng mở rồi sau đó mới đóng lại.""")
 
 
 def build_slide_09_csl(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_chrome(slide, "Chi tiết (1/5): Ngôn ngữ tổng hợp trạng thái CSL", "2. PHƯƠNG PHÁP JCM2USE", "9 / 19")
+    add_chrome(slide, "Chi tiết (1/4): Ngôn ngữ tổng hợp trạng thái CSL", "2. PHƯƠNG PHÁP JCM2USE", "9 / 19")
 
     add_card_with_header(slide, 0.55, 1.35, 5.45, 5.45, "Thống nhất dữ liệu & tổ chức", NAVY)
-    add_bullet_list(slide, 0.72, 1.98, 5.10, 3.05, [
+    add_bullet_list(slide, 0.72, 1.96, 5.10, 2.75, [
         [("Mở rộng UML: ", {"bold": True, "color": NAVY}),
          ("gộp dữ liệu nghiệp vụ (", {}), ("Entity", {"mono": True, "bold": True}),
          (") và cấu trúc tổ chức (", {}), ("OrgCtx, Role", {"mono": True, "bold": True}), (").", {})],
@@ -618,26 +636,32 @@ def build_slide_09_csl(prs):
          ("chuyển thành lớp UML/OCL trong lõi USE.", {})],
         [("Trạng thái hợp lệ: ", {"bold": True, "color": GREEN}),
          ("đúng siêu mô hình CSL + thỏa mọi bất biến OCL.", {})],
-    ], font_size=15.5, space_after=14)
+    ], font_size=15, space_after=11)
 
-    # 2-line OCL + navigation link box
-    add_rect(slide, 0.72, 5.20, 5.10, 1.32, fill_color=CODE_BG, line_color=BLUE, line_pt=1.0, rounded=True)
-    add_textbox(slide, 0.88, 5.28, 4.78, 0.30, "OCL đọc trực tiếp dữ liệu + tổ chức (USE)",
-                font_size=11.5, bold=True, color=RGBColor(0x93, 0xC5, 0xFD))
-    add_textbox(slide, 0.88, 5.62, 4.78, 0.80,
-                "context Auction inv ValidBid: self.best_bid >= 0;\n-- Liên kết tự sinh: focusedBy, cslEntityScope (M1 → M0)",
-                font_size=11, color=CODE_FG, font_name=FONT_MONO)
+    # OCL box illustrating data + organization navigation
+    add_rect(slide, 0.72, 4.78, 5.10, 1.46, fill_color=CODE_BG, line_color=BLUE, line_pt=1.0, rounded=True)
+    add_textbox(slide, 0.86, 4.85, 4.82, 0.28, "OCL đọc trực tiếp dữ liệu + tổ chức",
+                font_size=11, bold=True, color=RGBColor(0x93, 0xC5, 0xFD))
+    add_textbox(slide, 0.86, 5.16, 4.86, 1.02,
+                "ValidBid: self.best_bid >= 0\nRunningAuctionIsObserved:\n  self.running implies self.focusedBy->exists(...)",
+                font_size=10.2, color=CODE_FG, font_name=FONT_MONO)
+    add_textbox(slide, 0.74, 6.29, 5.06, 0.42,
+                "Biên dịch M1 → trạng thái M0 với liên kết tự sinh focusedBy, cslEntityScope.",
+                font_size=11, italic=True, color=MUTED)
 
     add_card_with_header(slide, 6.22, 1.35, 6.56, 5.45, "Mô hình CSL của bài toán Auction (trên USE)", BLUE)
     add_picture_fit(slide, "Slide 9", "fig-2-2-csl-right.png", 6.42, 2.00, 6.16, 4.55, frame_color=BORDER_SOFT)
 
-    set_notes(slide, """[4:45–5:25] Để hợp nhất góc nhìn dữ liệu và tổ chức, JCM2USE dùng ngôn ngữ CSL mở rộng UML với thực thể Entity, ngữ cảnh tổ chức OrgCtx và vai trò Role.
-Trước khi chạy, đặc tả CSL được biên dịch thẳng thành mô hình lớp UML/OCL trong lõi USE. Một trạng thái được xem là hợp lệ khi tuân thủ siêu mô hình và thỏa mãn toàn bộ bất biến OCL.""")
+    set_notes(slide, """Đi vào thành phần đầu tiên của giải pháp: để USE hiểu được dữ liệu của hệ đa tác tử, em sử dụng ngôn ngữ tổng hợp trạng thái CSL.
+
+Nếu như biểu đồ lớp UML truyền thống chỉ mô tả được dữ liệu nghiệp vụ — ví dụ như thông tin của một phiên đấu giá — thì CSL mở rộng thêm khái niệm ngữ cảnh tổ chức và vai trò. Nhờ vậy, chỉ trên một sơ đồ thống nhất như bên phải, ta vừa thấy được dữ liệu của Auction, vừa thấy được nhóm auctionGroup và các vai trò auctioneer, participant.
+
+Khi biên dịch sang USE, công cụ tự động sinh ra các đường liên kết điều hướng. Nhờ đó, chỉ bằng một biểu thức OCL ngắn gọn như ở khung bên trái, ta có thể kiểm tra chéo từ dữ liệu sang tổ chức — ví dụ kiểm tra xem phiên Auction đang mở có đúng là đang được tác tử giữ vai trò auctioneer theo dõi hay không.""")
 
 
 def build_slide_10_istar(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_chrome(slide, "Chi tiết (2/5): Mô hình mục tiêu iStar mở rộng", "2. PHƯƠNG PHÁP JCM2USE", "10 / 19")
+    add_chrome(slide, "Chi tiết (2/4): Mô hình mục tiêu iStar mở rộng", "2. PHƯƠNG PHÁP JCM2USE", "10 / 19")
 
     add_card_with_header(slide, 0.55, 1.35, 5.65, 5.45, "3 mở rộng cốt lõi cho runtime", NAVY)
     add_bullet_list(slide, 0.72, 1.92, 5.30, 3.10, [
@@ -653,7 +677,7 @@ def build_slide_10_istar(prs):
 
     # Full 4-line OCL snippet box (Đoạn mã 2.5)
     add_rect(slide, 0.72, 5.06, 5.32, 1.54, fill_color=CODE_BG, line_color=BLUE, line_pt=1.0, rounded=True)
-    add_textbox(slide, 0.88, 5.13, 5.00, 0.28, "Ví dụ OCL (@pre) — BidNeverIncreases (Đoạn mã 2.5)",
+    add_textbox(slide, 0.88, 5.13, 5.00, 0.28, "Ví dụ OCL (@pre) — BidNeverIncreases",
                 font_size=11, bold=True, color=RGBColor(0x93, 0xC5, 0xFD))
     add_textbox(slide, 0.88, 5.44, 5.04, 1.08,
                 "goal BidNeverIncreases : Maintain condition {[\n  Auction.allInstances@pre()->excludes(self)\n  or self.best_bid <= self.best_bid@pre\n]}",
@@ -662,13 +686,17 @@ def build_slide_10_istar(prs):
     add_card_with_header(slide, 6.42, 1.35, 6.36, 5.45, "Mô hình iStar đầy đủ của Auction (3 vùng trọng tâm)", BLUE)
     add_picture_fit(slide, "Slide 10", "fig-2-4-istar-auction.png", 6.56, 1.95, 6.08, 4.72, frame_color=BORDER_SOFT)
 
-    set_notes(slide, """[5:25–6:10] Về mục tiêu, JCM2USE mở rộng iStar 2.0 theo ba điểm: gắn điều kiện OCL đọc trạng thái CSL ở các nút lá; gán 4 kiểu ngữ nghĩa thời gian Achieve, Maintain, Sustain, None; và bổ sung trạng thái PENDING cùng khai báo @csl-context để theo dõi độc lập từng phiên a1 và a2.
-Lưu ý ở biểu thức BidNeverIncreases, điều kiện biên excludes(self) giúp tránh lỗi undefined tại mốc đầu tiên khi đối tượng chưa có trạng thái @pre.""")
+    set_notes(slide, """Thành phần thứ hai là mô hình mục tiêu iStar mở rộng dùng để theo dõi xem hệ thống có đang đi đúng hướng tới mục tiêu hay không.
+
+So với mô hình iStar 2.0 chuẩn vốn chỉ là bản vẽ tĩnh, em bổ sung ba điểm mở rộng để chạy được trong thực tế:
+• Thứ nhất: Gắn trực tiếp các biểu thức điều kiện OCL vào các nút lá dưới cùng để mô hình tự đọc được dữ liệu thực tế từ trạng thái CSL.
+• Thứ hai: Gắn ngữ nghĩa thời gian cho từng mục tiêu. Ví dụ, mục tiêu AuctionCompleted mang kiểu Achieve — tức là chỉ cần đạt được một lần là ghi nhận hoàn thành; còn mục tiêu BidNeverIncreases mang kiểu Maintain — tức là phải đúng liên tục ở mọi thời điểm, chỉ cần một lần giá vọt tăng so với mốc trước (@pre) là lập tức bị đánh dấu vi phạm.
+• Thứ ba: Vì một nhiệm vụ thực tế thường kéo dài qua nhiều bước, em bổ sung trạng thái PENDING (đang chờ) để tránh báo lỗi oan khi việc chưa làm xong, đồng thời tách riêng lịch sử theo dõi cho từng phiên a1 và a2.""")
 
 
 def build_slide_11_sync(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_chrome(slide, "Chi tiết (3/5): Đồng bộ trạng thái (Thuật toán 1 & 2)", "2. PHƯƠNG PHÁP JCM2USE", "11 / 19")
+    add_chrome(slide, "Chi tiết (3/4): Đồng bộ trạng thái (Thuật toán 1 & 2)", "2. PHƯƠNG PHÁP JCM2USE", "11 / 19")
 
     # Top 2 algorithm cards
     add_card_with_header(slide, 0.55, 1.22, 5.85, 2.48, "Thuật toán 1: Chọn mốc (JaCaMo)", NAVY)
@@ -703,13 +731,15 @@ def build_slide_11_sync(prs):
     add_textbox(slide, 5.95, 5.76, 1.45, 0.30, "Thuật toán 2", font_size=11.5, bold=True, color=BLUE, align=PP_ALIGN.CENTER)
     add_picture_fit(slide, "Slide 11", "fig-2-8-oal-roles.png", 7.65, 4.30, 4.55, 2.45, frame_color=BORDER_SOFT)
 
-    set_notes(slide, """[6:10–7:00] Quá trình đồng bộ gồm hai thuật toán. Thuật toán 1 ở phía JaCaMo gom nhóm kế hoạch và chọn 4 loại mốc: INITIAL, PLAN_COMPLETED, AGENT_HANDOFF và GOAL_FAILED.
-Thuật toán 2 ở phía USE đọc luật ánh xạ XML và kiểm tra hợp lệ trước khi cập nhật, bảo toàn định danh bằng bộ ba (runId, sourceId, targetType), lưu cặp trạng thái trước-sau, dựng 4 loại liên kết và tự động mở/đóng vòng đời phiên iStar theo đối tượng ngữ cảnh.""")
+    set_notes(slide, """Vậy làm sao dữ liệu từ JaCaMo sang được USE một cách nhịp nhàng và không bị lẫn lộn? Quá trình này do hai thuật toán đảm nhiệm:
+
+• Thuật toán 1 nằm ở phía JaCaMo, đóng vai trò như người chọn thời điểm bấm máy ảnh. Nó gom nhóm các kế hoạch liên quan và chỉ tạm dừng hệ thống ở những ranh giới ổn định — như lúc khởi tạo (INITIAL), khi hoàn thành một nhóm kế hoạch (PLAN_COMPLETED), lúc chuyển giao giữa các tác tử (AGENT_HANDOFF), hoặc khi một mục tiêu thất bại (GOAL_FAILED) — rồi mới thu thập ảnh chụp.
+• Thuật toán 2 nằm ở phía USE, dựa vào tệp cấu hình ánh xạ XML để chuyển dữ liệu thô thành các đối tượng CSL. Điểm mấu chốt ở đây là mỗi đối tượng được gắn một mã định danh cố định xuyên suốt lần chạy, giúp lưu giữ đồng thời cặp trạng thái trước và sau để phục vụ so sánh lịch sử, đồng thời tự động mở hoặc đóng phiên theo dõi mục tiêu tương ứng. Như hình minh họa bên dưới, thông tin “Bob đóng vai trò auctioneer trong nhóm agrp” từ tổ chức Moise được chiếu sang đúng cấu trúc đối tượng và liên kết trên USE.""")
 
 
 def build_slide_12_history_verdict(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_chrome(slide, "Chi tiết (4/5): Đánh giá theo lịch sử & Phản hồi quyết định", "2. PHƯƠNG PHÁP JCM2USE", "12 / 19")
+    add_chrome(slide, "Chi tiết (4/4): Đánh giá theo lịch sử & Phản hồi quyết định", "2. PHƯƠNG PHÁP JCM2USE", "12 / 19")
 
     # Left: 2-flag task state machine
     add_card_with_header(slide, 0.55, 1.35, 6.05, 5.45, "Cơ chế 2 cờ cho nhiệm vụ kéo dài", NAVY)
@@ -728,11 +758,11 @@ def build_slide_12_history_verdict(prs):
                     align=PP_ALIGN.CENTER, font_name=FONT_MONO)
 
     add_textbox(slide, 0.85, 3.24, 5.45, 0.36,
-                "Tổng hợp lên mục tiêu cha qua tinh chỉnh AND/OR & quan hệ phụ thuộc.",
+                "Tổng hợp lên mục tiêu cha qua AND/OR & quan hệ phụ thuộc.",
                 font_size=12.5, bold=True, color=BLUE, align=PP_ALIGN.CENTER)
 
     add_rect(slide, 0.85, 3.74, 5.45, 2.75, fill_color=BG_LIGHT, line_color=BORDER_SOFT, line_pt=0.9, rounded=True)
-    add_textbox(slide, 1.05, 3.88, 5.05, 0.36, "Ví dụ: Nhiệm vụ StopAuction (Đoạn mã 2.4)", font_size=15, bold=True, color=NAVY)
+    add_textbox(slide, 1.05, 3.88, 5.05, 0.36, "Ví dụ: Nhiệm vụ StopAuction", font_size=15, bold=True, color=NAVY)
     add_bullet_list(slide, 1.05, 4.30, 5.05, 2.05, [
         [("Cờ 1 (pre): ", {"bold": True, "color": AMBER}), ("self.running → ", {"mono": True, "size": 13.5}),
          ("PENDING", {"mono": True, "bold": True, "color": AMBER})],
@@ -744,9 +774,9 @@ def build_slide_12_history_verdict(prs):
     # Right: 3 priority decisions
     add_textbox(slide, 6.85, 1.38, 5.9, 0.42, "Thứ tự ưu tiên 3 quyết định phản hồi", font_size=18, bold=True, color=NAVY)
     decisions = [
-        ("1", "HOLD_FAILURE", "Sai bất biến OCL hoặc mục tiêu VIOLATED\n→ Dừng thực thi + xuất phản ví dụ.", RED, RED_SOFT),
-        ("2", "HOLD_UNVERIFIED", "Thiếu dữ liệu, lỗi ánh xạ hoặc UNDEFINED / ERROR\n→ Dừng thực thi + nêu rõ nguyên nhân.", AMBER, AMBER_SOFT),
-        ("3", "APPROVE", "Hợp lệ và đủ căn cứ (kể cả còn PENDING)\n→ Cho phép JaCaMo tiếp tục chạy.", GREEN, GREEN_SOFT),
+        ("1", "HOLD_FAILURE", "Sai OCL hoặc mục tiêu VIOLATED\n→ Dừng thực thi + xuất phản ví dụ.", RED, RED_SOFT),
+        ("2", "HOLD_UNVERIFIED", "Thiếu dữ liệu, lỗi ánh xạ, UNDEFINED / ERROR\n→ Dừng thực thi + nêu rõ nguyên nhân.", AMBER, AMBER_SOFT),
+        ("3", "APPROVE", "Hợp lệ & đủ căn cứ (kể cả còn PENDING)\n→ Cho phép JaCaMo tiếp tục chạy.", GREEN, GREEN_SOFT),
     ]
     for i, (prio, name, desc, col, bg) in enumerate(decisions):
         dy = 1.95 + i * 1.62
@@ -755,8 +785,13 @@ def build_slide_12_history_verdict(prs):
         add_textbox(slide, 7.78, dy + 0.16, 4.80, 0.38, name, font_size=16.5, bold=True, color=col, font_name=FONT_MONO)
         add_textbox(slide, 7.78, dy + 0.58, 4.80, 0.72, desc, font_size=14, color=INK)
 
-    set_notes(slide, """[7:00–7:45] Để đánh giá các nhiệm vụ kéo dài qua nhiều mốc, USE dùng cơ chế hai cờ: bật cờ tiền điều kiện sang PENDING rồi mới bật cờ hậu điều kiện sang FULFILLED. Nhờ vậy StopAuction chỉ đạt khi phiên thực sự đã mở rồi mới đóng.
-Khi phản hồi về JaCaMo, USE tuân theo thứ tự ưu tiên chặt chẽ: ưu tiên 1 là HOLD_FAILURE nếu có vi phạm; ưu tiên 2 là HOLD_UNVERIFIED nếu thiếu dữ liệu; và ưu tiên 3 là APPROVE cho phép chạy tiếp ngay cả khi còn nhiệm vụ PENDING.""")
+    set_notes(slide, """Sau khi trạng thái được đồng bộ, USE tiến hành đánh giá theo hai cơ chế:
+
+• Bên trái là cơ chế hai cờ dành cho các nhiệm vụ kéo dài. Lấy ví dụ nhiệm vụ đóng phiên StopAuction: ban đầu nhiệm vụ ở trạng thái chưa xác định (UNKNOWN). Khi thấy phiên đang mở, hệ thống bật cờ thứ nhất và chuyển sang trạng thái chờ (PENDING). Chỉ đến khi thấy chính phiên đó chuyển sang đóng, cờ thứ hai mới bật để xác nhận hoàn thành (FULFILLED). Cách làm này ngăn chặn hoàn toàn việc báo hoàn thành giả cho một phiên đấu giá vốn chưa từng được mở.
+• Bên phải là thứ tự ưu tiên của ba quyết định phản hồi:
+  1. Nếu phát hiện bất kỳ ràng buộc hoặc mục tiêu nào bị vi phạm, công cụ ưu tiên trả về HOLD_FAILURE để dừng hệ thống ngay lập tức kèm theo bằng chứng lỗi.
+  2. Nếu chưa thấy vi phạm nhưng dữ liệu quan sát bị thiếu hoặc lỗi ánh xạ, công cụ trả về HOLD_UNVERIFIED để tạm dừng và báo rõ thiếu thông tin gì.
+  3. Chỉ khi dữ liệu đầy đủ và không có vi phạm — kể cả lúc nhiều nhiệm vụ vẫn đang PENDING — công cụ mới trả về APPROVE để JaCaMo chạy tiếp.""")
 
 
 def build_slide_13_architecture(prs):
@@ -777,8 +812,9 @@ def build_slide_13_architecture(prs):
         add_card_with_header(slide, cx, 5.22, w, 1.62, t, accent_color=col)
         add_textbox(slide, cx + 0.16, 5.82, w - 0.32, 0.90, b, font_size=14, color=INK)
 
-    set_notes(slide, """[7:45–8:25] Về mặt kỹ thuật, plugin USE-JaCaMo được xây dựng trên USE 7.5.0 theo kiến trúc hai tiến trình giao tiếp IPC nhằm tránh xung đột thư viện với JaCaMo.
-Toàn bộ đặc tả và mã nguồn được đóng gói gọn trong tệp .mrv. Việc tách biệt khâu thu ảnh và đánh giá cũng cho phép chạy lại chế độ Replay trên vết kiểm chứng đã lưu.""")
+    set_notes(slide, """Về mặt cài đặt, em thiết kế hệ thống theo kiến trúc hai tiến trình tách biệt giao tiếp qua cơ chế liên tiến trình. Cách tách này giúp tận dụng trọn vẹn bộ máy đánh giá OCL mạnh mẽ của lõi USE mà không gây xung đột thư viện với môi trường JaCaMo.
+
+Toàn bộ đặc tả và mã nguồn được đóng gói gọn trong một tệp thực nghiệm .mrv để người dùng có thể mở và theo dõi trực quan ngay trên giao diện của USE. Ngoài ra, nhờ lưu lại toàn bộ ảnh chụp và quyết định ở từng mốc, công cụ còn hỗ trợ chế độ Replay, cho phép chạy lại quá trình kiểm chứng trên vết đã lưu mà không cần khởi chạy lại toàn bộ hệ đa tác tử.""")
 
 
 def build_slide_14_setup(prs):
@@ -807,10 +843,10 @@ def build_slide_14_setup(prs):
 
     rows = [
         ["Kịch bản", "Câu hỏi & Tiêu chí", "Thiết lập kiểm thử"],
-        ["TN01", "RQ1  (TC1–TC4)", "Chạy chuẩn 2 phiên a1, a2 xen kẽ trên cùng một đặc tả."],
-        ["TN02", "RQ3  (TC6)", "Replay toàn bộ vết 58 ảnh chụp thu được từ TN01."],
-        ["TN03", "RQ2  (TC3–TC5)", "Tiêm lỗi giá tăng 10 → 20 (đối chứng giữ giá 10); đối chiếu AGENT_HANDOFF vs PLAN_COMPLETED."],
-        ["TN04", "RQ2  (TC4–TC5)", "Bỏ công bố thuộc tính best_bid; đối chiếu 2 mốc AGENT_HANDOFF vs PLAN_COMPLETED."],
+        ["TN01", "RQ1  (TC1–TC4)", "Chạy chuẩn 2 phiên a1, a2 xen kẽ (cùng đặc tả)."],
+        ["TN02", "RQ3  (TC6)", "Replay vết 58 ảnh chụp từ TN01."],
+        ["TN03", "RQ2  (TC3–TC5)", "Tiêm lỗi giá 10 → 20 (đối chứng giữ 10); so sánh AGENT_HANDOFF vs PLAN_COMPLETED."],
+        ["TN04", "RQ2  (TC4–TC5)", "Bỏ công bố best_bid; so sánh AGENT_HANDOFF vs PLAN_COMPLETED."],
     ]
     tbl_shape = slide.shapes.add_table(len(rows), 3, Inches(0.55), Inches(3.14), Inches(12.23), Inches(3.68))
     tbl = tbl_shape.table
@@ -831,10 +867,13 @@ def build_slide_14_setup(prs):
                 format_table_cell(cell, [(val, {"bold": ci < 2, "color": col, "size": 13.5})],
                                   bg_color=bg, align=PP_ALIGN.CENTER if ci < 2 else PP_ALIGN.LEFT)
 
-    set_notes(slide, """[8:25–8:55] Thực nghiệm được triển khai trên USE 7.5.0, plugin JaCaMo 1.0.1 và JDK 21, đánh giá theo 6 tiêu chí TC1–TC6 qua 4 kịch bản:
-TN01 chạy chuẩn hai phiên a1, a2 xen kẽ để kiểm tra RQ1;
-TN02 replay 58 ảnh chụp từ TN01 để kiểm tra RQ3;
-TN03 tiêm lỗi giá 10→20 và TN04 bỏ công bố best_bid, đều đối chiếu giữa hai chính sách chọn mốc AGENT_HANDOFF và PLAN_COMPLETED để kiểm tra RQ2.""")
+    set_notes(slide, """Để đánh giá toàn diện công cụ, em xây dựng bộ sáu tiêu chí (TC1 đến TC6) ánh xạ trực tiếp tới ba câu hỏi nghiên cứu ban đầu, và thiết kế bốn kịch bản thực nghiệm trên bài toán Auction:
+• TN01 chạy chuẩn hai phiên a1, a2 xen kẽ để kiểm tra khả năng bảo toàn trạng thái và cô lập ngữ cảnh.
+• TN02 dùng chế độ Replay đánh giá lại toàn bộ 58 ảnh chụp thu được từ TN01 để kiểm tra tính tái hiện.
+• TN03 cố tình tiêm lỗi làm giá tốt nhất tăng bất thường từ 10 lên 20.
+• TN04 cố tình ẩn đi thuộc tính giá tốt nhất best_bid để mô phỏng tình huống thiếu dữ liệu.
+
+Đặc biệt, ở cả TN03 và TN04, em đối chiếu hai chính sách đặt mốc kiểm tra là mốc chuyển giao (AGENT_HANDOFF) và mốc cuối nhóm kế hoạch (PLAN_COMPLETED) để đo độ kịp thời của hệ thống.""")
 
 
 def build_slide_15_rq1(prs):
@@ -863,9 +902,11 @@ def build_slide_15_rq1(prs):
                 "Kết quả: Mốc cuối 58 hoàn thành độc lập cả a1 & a2 (58/58 APPROVE) → Đạt TC1, TC2, TC3 & nhánh APPROVE khi chờ (TC4)",
                 font_size=13.5, bold=True, color=GREEN, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
-    set_notes(slide, """[8:55–9:40] Trong TN01, tại mốc 41 giữa lần chạy, OAL State dựng riêng hai đối tượng a1 và a2: a1 vẫn giữ giá khởi tạo, còn a2 đã cập nhật giá 105.11.
-Nhờ tách phiên theo ngữ cảnh, bảng Markings của a1 giữ ObserveBid ở trạng thái PENDING, trong khi a2 chuyển sang FULFILLED; cả hai đều nhận APPROVE.
-Đến mốc cuối 58, cả hai phiên hoàn thành độc lập với 58/58 quyết định APPROVE, trả lời khẳng định cho RQ1.""")
+    set_notes(slide, """Ở kịch bản chạy chuẩn TN01, chúng ta hãy cùng quan sát tại điểm kiểm tra số 41 ở giữa quá trình chạy:
+• Ở khung phía trên, trong góc nhìn trạng thái của USE, hai đối tượng a1 và a2 tồn tại độc lập với đúng giá trị từ JaCaMo: phiên a1 vẫn giữ giá khởi tạo ban đầu, trong khi phiên a2 đã nhận được mức giá tốt hơn là 105.11.
+• Nhìn xuống hai bảng tiến độ mục tiêu ở phía dưới, công cụ phản ánh chính xác thực tế này: nhiệm vụ ghi nhận trả giá của a1 vẫn đang ở trạng thái chờ PENDING, còn của a2 đã chuyển sang đạt FULFILLED — hoàn toàn không hề lẫn lộn giữa hai phiên. Và tại mốc này, hệ thống vẫn trả về APPROVE cho phép cả hai tiếp tục chạy.
+
+Đến mốc cuối cùng số 58, cả hai phiên đều hoàn thành mục tiêu độc lập, khớp trọn vẹn 58 trên 58 mốc APPROVE, qua đó trả lời khẳng định cho câu hỏi nghiên cứu RQ1.""")
 
 
 def build_slide_16_rq2(prs):
@@ -879,7 +920,7 @@ def build_slide_16_rq2(prs):
     add_picture_fit(slide, "Slide 16", "fig-3-10a-violated.png", 0.75, 2.90, 5.60, 1.52, frame_color=RED)
     add_picture_fit(slide, "Slide 16", "fig-3-10c-hold-failure.png", 0.75, 4.50, 5.60, 0.56, frame_color=RED)
     add_textbox(slide, 0.75, 5.16, 5.60, 0.66,
-                "Giá tăng 10 → 20: 17/17 bất biến OCL vẫn PASS, nhưng BidNeverIncreases = VIOLATED → HOLD_FAILURE tại mốc 22.",
+                "Giá 10 → 20: 17/17 OCL PASS, nhưng BidNeverIncreases = VIOLATED → HOLD_FAILURE (mốc 22).",
                 font_size=12.5, bold=True, color=RED)
 
     # Right: TN04
@@ -905,9 +946,11 @@ def build_slide_16_rq2(prs):
     add_runs(p2, [("Đối chứng giữ giá 10 → APPROVE; mốc cuối nhóm (PLAN_COMPLETED) bỏ sót giá 10 (TN03) và chặn muộn (TN04).",
                    {"bold": False, "size": 12.5, "color": INK})])
 
-    set_notes(slide, """[9:40–10:30] Đối chiếu TN03 và TN04 cho thấy hai loại dừng hoàn toàn khác nhau.
-Ở TN03, giá tăng từ 10 lên 20: dù 17/17 OCL vẫn PASS, BidNeverIncreases bị VIOLATED và dừng HOLD_FAILURE tại mốc chuyển giao 22; trong khi bản đối chứng giữ giá 10 vẫn APPROVE, còn mốc cuối nhóm PLAN_COMPLETED bị bỏ sót giá trung gian 10.
-Ở TN04, khi bỏ công bố best_bid, USE trả về HOLD_UNVERIFIED tách bạch hẳn với lỗi logic và chặn kịp trước bước kế tiếp ở mốc chuyển giao.""")
+    set_notes(slide, """Sang hai kịch bản sự cố để trả lời câu hỏi RQ2, sự khác biệt thể hiện rất rõ ở hai cột màn hình:
+• Ở cột bên trái (TN03), sau lượt trả giá 10, một lỗi làm giá tốt nhất nhảy vọt lên 20. Một điểm rất đáng chú ý là tại thời điểm này, tất cả 17 ràng buộc tĩnh OCL đều báo đạt (PASS) vì mức giá 20 xét riêng lẻ vẫn là số dương hợp lệ. Tuy nhiên, nhờ cơ chế theo dõi lịch sử, mục tiêu duy trì BidNeverIncreases lập tức phát hiện giá đã tăng so với mốc trước và đánh dấu VIOLATED, khiến USE trả về HOLD_FAILURE và chặn hệ thống ngay tại mốc 22.
+• Ở cột bên phải (TN04), khi hiện vật không công bố giá tốt nhất, công cụ nhận diện ngay việc thiếu thuộc tính bắt buộc và trả về HOLD_UNVERIFIED, tách bạch hoàn toàn với lỗi logic ở bên trái.
+
+Đồng thời, phép đối chiếu cũng cho thấy chính sách đặt mốc tại điểm chuyển giao (AGENT_HANDOFF) chặn đứng được lỗi ngay trước bước xử lý tiếp theo; trong khi nếu đợi đến cuối nhóm kế hoạch mới chụp ảnh thì giá trị trung gian 10 bị ghi đè mất ở TN03 và việc chặn bị muộn một nhịp ở TN04.""")
 
 
 def build_slide_17_rq3_summary(prs):
@@ -919,14 +962,14 @@ def build_slide_17_rq3_summary(prs):
     add_badge(slide, 0.80, 1.55, 2.25, 0.44, "TN02 · REPLAY (RQ3)", bg_color=GREEN, fg_color=WHITE, font_size=13)
     add_textbox(slide, 0.80, 2.08, 2.25, 0.36, "Đạt tiêu chí TC6", font_size=14, bold=True, color=GREEN, align=PP_ALIGN.CENTER)
     add_textbox(slide, 3.30, 1.46, 9.25, 1.10,
-                "Đánh giá lại vết 58 ảnh chụp từ TN01 trên cùng đặc tả & ánh xạ XML\n→ Khớp 100% quyết định và trạng thái mục tiêu trên mọi mốc.",
+                "Đánh giá lại 58 ảnh chụp TN01 (cùng đặc tả & ánh xạ XML)\n→ Khớp 100% quyết định và trạng thái mục tiêu trên mọi mốc.",
                 font_size=17, bold=True, color=NAVY, anchor=MSO_ANCHOR.MIDDLE)
 
     # Bottom 4-row summary table
     rows = [
         ["Kịch bản", "RQ / Tiêu chí", "Kết quả chính", "Đánh giá"],
         ["TN01 (Chạy chuẩn)", "RQ1 · TC1–TC4", "Bảo toàn định danh; tách biệt a1/a2; 58/58 APPROVE", "Đạt"],
-        ["TN02 (Replay)", "RQ3 · TC6", "Tái hiện khớp 100% quyết định & mục tiêu trên 58 mốc", "Đạt"],
+        ["TN02 (Replay)", "RQ3 · TC6", "Khớp 100% quyết định & mục tiêu (58/58 mốc)", "Đạt"],
         ["TN03 (Lỗi giá tăng)", "RQ2 · TC3–TC5", "Phát hiện BidNeverIncreases VIOLATED → HOLD_FAILURE", "Đạt tại mốc chuyển giao"],
         ["TN04 (Thiếu best_bid)", "RQ2 · TC4–TC5", "Phát hiện thiếu thuộc tính → HOLD_UNVERIFIED", "Đạt tại mốc chuyển giao"],
     ]
@@ -948,8 +991,9 @@ def build_slide_17_rq3_summary(prs):
                 format_table_cell(cell, [(val, {"bold": ci in (0, 3), "color": col, "size": 14})],
                                   bg_color=bg, align=PP_ALIGN.CENTER if ci in (1, 3) else PP_ALIGN.LEFT)
 
-    set_notes(slide, """[10:30–11:05] Đối với RQ3, kịch bản TN02 chạy Replay lại toàn bộ 58 ảnh chụp của TN01 và khớp 100% quyết định lẫn trạng thái mục tiêu trên mọi mốc.
-Tổng hợp cả 4 kịch bản cho thấy giải pháp đáp ứng trọn vẹn các tiêu chí TC1 đến TC6, trả lời đầy đủ cả ba câu hỏi nghiên cứu.""")
+    set_notes(slide, """Với câu hỏi RQ3, khi chạy lại toàn bộ vết 58 ảnh chụp từ kịch bản chuẩn trên cùng bộ đặc tả (TN02), kết quả quyết định và trạng thái đạt được của mọi mục tiêu đều trùng khớp 100% trên tất cả các mốc, xác nhận tính nhất quán và khả năng tái hiện của công cụ.
+
+Bảng tổng hợp phía dưới cho thấy cả bốn kịch bản đều đáp ứng đầy đủ các tiêu chí đề ra từ TC1 đến TC6.""")
 
 
 def build_slide_18_conclusion(prs):
@@ -959,9 +1003,9 @@ def build_slide_18_conclusion(prs):
     # Left: Contributions
     add_card_with_header(slide, 0.55, 1.30, 5.95, 5.50, "Đóng góp chính của khóa luận", NAVY)
     contribs = [
-        ("i) Phương pháp JCM2USE", "Thống nhất trạng thái (CSL) + mục tiêu thời gian (iStar mở rộng), bảo toàn định danh & cô lập theo ngữ cảnh.", NAVY),
-        ("ii) Công cụ USE-JaCaMo", "Plugin 2 tiến trình, phân biệt 3 quyết định phản hồi và hỗ trợ chế độ Replay.", BLUE),
-        ("iii) Thực nghiệm kiểm chứng", "Đáp ứng trọn vẹn TC1–TC6, trả lời RQ1–RQ3 trên bài toán Auction.", GREEN),
+        ("i) Phương pháp JCM2USE", "Thống nhất trạng thái (CSL) + mục tiêu thời gian (iStar), bảo toàn định danh & cô lập ngữ cảnh.", NAVY),
+        ("ii) Công cụ USE-JaCaMo", "Plugin 2 tiến trình, 3 quyết định phản hồi & chế độ Replay.", BLUE),
+        ("iii) Thực nghiệm kiểm chứng", "Đáp ứng TC1–TC6, trả lời RQ1–RQ3 trên ca Auction.", GREEN),
     ]
     for i, (ct, cb, col) in enumerate(contribs):
         cy = 1.98 + i * 1.56
@@ -973,18 +1017,25 @@ def build_slide_18_conclusion(prs):
     # Right: Limitations -> Future work
     add_card_with_header(slide, 6.83, 1.30, 5.95, 5.50, "Hạn chế  →  Hướng phát triển", BLUE)
     pairs = [
-        ("Ánh xạ XML thủ công", "Bộ luật ánh xạ mẫu tái sử dụng & hỗ trợ tự động."),
-        ("Mốc gom nhóm dễ lỡ giá trị trung gian", "Đặt checkpoint theo sự kiện nghiệp vụ cụ thể."),
-        ("Thử nghiệm quy mô cục bộ", "Đánh giá hệ phân tán nhiều nút mạng & hiệu năng."),
+        ("Ánh xạ XML thủ công", "Bộ luật ánh xạ mẫu & hỗ trợ tự động."),
+        ("Mốc gom nhóm dễ lỡ giá trị trung gian", "Đặt checkpoint theo sự kiện nghiệp vụ."),
+        ("Thử nghiệm quy mô cục bộ", "Đánh giá hệ phân tán nhiều nút & hiệu năng."),
     ]
     for i, (lim, fut) in enumerate(pairs):
         py = 1.98 + i * 1.56
         add_rect(slide, 7.06, py, 5.48, 1.36, fill_color=WHITE, line_color=BORDER, line_pt=0.9, rounded=True)
-        add_textbox(slide, 7.22, py + 0.12, 5.15, 0.45, f"Hạn chế: {lim}", font_size=14, bold=True, color=AMBER)
-        add_textbox(slide, 7.22, py + 0.62, 5.15, 0.62, f"→  {fut}", font_size=14.5, bold=True, color=NAVY)
+        add_textbox(slide, 7.22, py + 0.16, 5.15, 0.42, lim, font_size=14.5, bold=True, color=AMBER)
+        add_textbox(slide, 7.22, py + 0.64, 5.15, 0.56, f"→  {fut}", font_size=14.5, bold=True, color=NAVY)
 
-    set_notes(slide, """[11:05–11:50] Khóa luận đóng góp trên ba mặt: đề xuất phương pháp JCM2USE, phát triển plugin USE-JaCaMo với 3 mức phản hồi và Replay, cùng bộ thực nghiệm kiểm chứng đạt TC1–TC6.
-Về hạn chế, ánh xạ XML còn thủ công, mốc gom nhóm kế hoạch có thể lỡ giá trị trung gian và thử nghiệm mới ở quy mô cục bộ; đây là ba hướng mở rộng trực tiếp trong tương lai.""")
+    set_notes(slide, """Tổng kết lại, khóa luận của em đóng góp trên ba khía cạnh chính:
+• Thứ nhất, đề xuất phương pháp JCM2USE kết nối kiểm chứng trạng thái với theo dõi mục tiêu theo lịch sử và cô lập theo từng ngữ cảnh.
+• Thứ hai, xây dựng thành công plugin USE-JaCaMo theo kiến trúc hai tiến trình, phân biệt rõ ba loại phản hồi và hỗ trợ đánh giá lại vết thực thi.
+• Thứ ba, kiểm chứng tính khả thi và độ chính xác của giải pháp qua bốn kịch bản thực nghiệm trên bài toán đấu giá.
+
+Bên cạnh kết quả đạt được, em cũng nhận thấy ba hạn chế gắn liền với ba hướng phát triển tiếp theo:
+1. Việc khai báo ánh xạ XML hiện còn thủ công — hướng tới xây dựng bộ luật ánh xạ mẫu để tự động hóa một phần.
+2. Việc gom nhóm kế hoạch đôi khi có thể bỏ lỡ giá trị trung gian — hướng tới cho phép người dùng chỉ định điểm kiểm tra gắn trực tiếp với từng sự kiện nghiệp vụ trọng tâm.
+3. Thực nghiệm hiện mới chạy trên môi trường cục bộ — hướng tới mở rộng đánh giá hiệu năng trên các hệ thống phân tán quy mô lớn.""")
 
 
 def build_slide_19_thanks(prs):
@@ -1006,13 +1057,13 @@ def build_slide_19_thanks(prs):
     add_rect(slide, 2.8, 4.80, 7.73, 1.45, fill_color=RGBColor(0x0A, 0x45, 0x80),
              line_color=RGBColor(0x60, 0xA5, 0xFA), line_pt=1.0, rounded=True)
     add_textbox(slide, 3.0, 4.96, 7.33, 0.45,
-                "Mã nguồn công cụ:  https://github.com/nguyentrungnghia1802/use",
+                "Mã nguồn:  https://github.com/nguyentrungnghia1802/use",
                 font_size=15, bold=True, color=WHITE, align=PP_ALIGN.CENTER, font_name=FONT_MONO)
     add_textbox(slide, 3.0, 5.52, 7.33, 0.50,
                 "Nguyễn Trung Nghĩa  ·  GVHD: PGS. TS. Đặng Đức Hạnh  ·  UET-VNU, 2026",
                 font_size=14.5, color=RGBColor(0xCB, 0xD5, 0xE1), align=PP_ALIGN.CENTER)
 
-    set_notes(slide, """[11:50–12:00] Em xin trân trọng cảm ơn Quý Thầy/Cô Hội đồng đã lắng nghe. Em rất mong nhận được ý kiến đóng góp và câu hỏi từ Hội đồng ạ.""")
+    set_notes(slide, """Phần trình bày của em đến đây là kết thúc. Em xin trân trọng cảm ơn Quý Thầy, Cô trong Hội đồng đã chú ý lắng nghe và rất mong nhận được những ý kiến đóng góp quý báu từ Quý Thầy, Cô ạ!""")
 
 
 # =============================================================================
@@ -1037,7 +1088,7 @@ def build_backup_1_sequence(prs):
         add_card_with_header(slide, cx, 5.82, w, 1.12, t, accent_color=col)
         add_textbox(slide, cx + 0.14, 6.26, w - 0.28, 0.62, b, font_size=12.5, color=INK)
 
-    set_notes(slide, """[Backup 1] Trả lời về giao tiếp tuần tự: Bước 1–3 nạp gói .mrv và biên dịch mô hình; trong vòng lặp kiểm tra (bước 4–7), JaCaMo tạm dừng tại hàng rào checkpoint và chỉ mở khóa thực thi khi nhận quyết định APPROVE.""")
+    set_notes(slide, """Dạ thưa Thầy/Cô, luồng tương tác diễn ra qua 7 bước như sơ đồ trên màn hình ạ. Sau khi nạp gói .mrv, plugin biên dịch đặc tả sang lõi USE và khởi chạy JaCaMo ở một tiến trình riêng. Tại mỗi điểm kiểm tra, phía JaCaMo tạm dừng tiếp nhận hành động mới, đợi các việc đang dở ổn định rồi gửi ảnh chụp sang USE. Phía JaCaMo chỉ mở khóa chạy tiếp khi nhận được đúng tín hiệu APPROVE cho mọi yêu cầu trong đợt dừng đó; nếu nhận HOLD hoặc gặp sự cố truyền tin thì hệ thống giữ nguyên trạng thái tạm dừng để bảo đảm an toàn ạ.""")
 
 
 def build_backup_2_gui(prs):
@@ -1060,7 +1111,7 @@ def build_backup_2_gui(prs):
         [("OCL & Checkpoints: ", {"bold": True}), ("bất biến và quyết định.", {})],
     ], font_size=13.5, space_after=8)
 
-    set_notes(slide, """[Backup 2] Giao diện USE-JaCaMo đặt dữ liệu nguồn JaCaMo bên trái song song với kết quả chiếu CSL, bất biến OCL và sơ đồ iStarSCN bên phải, giúp đối chiếu trực tiếp từng phiên qua hộp chọn Execution.""")
+    set_notes(slide, """Dạ thưa Thầy/Cô, đây là màn hình làm việc thực tế tích hợp ngay trong USE 7.5.0. Khung bên trái hiển thị dữ liệu gốc thu từ JaCaMo gồm các tác tử, thuộc tính hiện vật và đường dẫn lưu vết. Khung bên phải là phần mở rộng đánh giá của em, cho phép xem trạng thái đối tượng, kiểm tra từng ràng buộc OCL, chuyển đổi qua lại giữa các phiên a1, a2 và bấm theo dõi trực tiếp từng mốc kiểm tra ạ.""")
 
 
 def build_backup_3_timeliness(prs):
@@ -1098,15 +1149,15 @@ def build_backup_3_timeliness(prs):
 
     add_rect(slide, 0.55, 5.72, 12.23, 0.90, fill_color=BLUE_SOFT, line_color=BLUE, line_pt=1.0, rounded=True)
     add_textbox(slide, 0.72, 5.88, 11.89, 0.56,
-                "Hướng cải tiến: Cho phép đặc tả checkpoint gắn trực tiếp với sự kiện nghiệp vụ trọng tâm thay vì chỉ theo nhóm kế hoạch.",
-                font_size=14, bold=True, color=NAVY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+                "Hướng cải tiến: Gắn checkpoint trực tiếp theo sự kiện nghiệp vụ thay vì chỉ theo nhóm kế hoạch.",
+                font_size=14.5, bold=True, color=NAVY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
-    set_notes(slide, """[Backup 3] Khi đặt checkpoint ở mốc chuyển giao AGENT_HANDOFF, hệ thống bắt đủ cặp giá 10→20 ở TN03 và chặn kịp bước tiếp theo ở TN04. Ngược lại, nếu chỉ chụp cuối nhóm PLAN_COMPLETED, biến động trung gian có thể bị ghi đè trước khi kiểm tra.""")
+    set_notes(slide, """Dạ thưa Thầy/Cô, vì trong thuật toán chọn mốc hiện tại, PLAN_COMPLETED gom toàn bộ kế hoạch con lại và chỉ chụp ảnh một lần khi kế hoạch gốc kết thúc. Ở TN03, cả hai lượt trả giá 10 và 20 diễn ra trong cùng một cụm kế hoạch nên ảnh chụp cuối chỉ còn thấy số 20, làm mất bằng chứng so sánh lịch sử. Tương tự ở TN04, lỗi thiếu dữ liệu vẫn bị bắt tại cuối nhóm nhưng bước hành động kế tiếp đã kịp chạy qua rồi. Chính thực nghiệm đối chứng này là cơ sở để em đề xuất hướng cải tiến cho phép đặt checkpoint theo sự kiện nghiệp vụ cụ thể ạ.""")
 
 
 def build_backup_4_csl_state(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_chrome(slide, "Backup 4: Trạng thái tổng hợp CSL theo 3 nhóm liên kết (Hình 2.6)", "BACKUP Q&A", "B4")
+    add_chrome(slide, "Backup 4: Trạng thái tổng hợp CSL theo 3 nhóm liên kết (Mốc 47)", "BACKUP Q&A", "B4")
 
     panels = [
         ("(a) Phạm vi (Scope)", "fig-2-6-a.png", NAVY,
@@ -1126,10 +1177,10 @@ def build_backup_4_csl_state(prs):
 
     add_rect(slide, 0.55, 6.22, 12.23, 0.62, fill_color=BLUE_SOFT, line_color=BLUE, line_pt=1.0, rounded=True)
     add_textbox(slide, 0.75, 6.31, 11.83, 0.44,
-                "Toàn bộ 3 nhóm liên kết nằm trong cùng 1 trạng thái CSL → OCL đi thẳng từ a1/a2 sang nhóm, tác tử & vai trò.",
+                "3 nhóm liên kết cùng nằm trong 1 trạng thái CSL → OCL truy vấn thẳng từ a1/a2 sang nhóm & vai trò.",
                 font_size=14, bold=True, color=NAVY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
-    set_notes(slide, """[Backup 4] Tại mỗi checkpoint, Thuật toán 2 dựng đầy đủ 3 nhóm liên kết trong cùng 1 trạng thái CSL (OAL State): liên kết phạm vi chứa đựng (a), liên kết thành viên và vai trò (b), cùng liên kết quan sát giữa tác tử và hiện vật (c), cho phép OCL truy vấn xuyên suốt từ Auction sang nhóm và vai trò.""")
+    set_notes(slide, """Dạ thưa Thầy/Cô, tại mỗi mốc kiểm tra, toàn bộ dữ liệu nghiệp vụ và tổ chức được gom vào một trạng thái CSL duy nhất gồm ba nhóm liên kết chính: thứ nhất là quan hệ phạm vi chứa đựng từ tổ chức xuống nhóm và các phiên đấu giá; thứ hai là quan hệ thành viên và việc từng tác tử đảm nhiệm vai trò cụ thể; và thứ ba là quan hệ quan sát nối tác tử với hiện vật mà nó đang theo dõi. Nhờ nối sẵn như vậy nên các biểu thức OCL có thể truy vấn xuyên suốt từ dữ liệu sang tổ chức rất nhanh ạ.""")
 
 
 def main():
@@ -1174,7 +1225,7 @@ def main():
             if shp.has_text_frame:
                 txt = shp.text_frame.text.strip()
                 # exclude recurring footer/section boilerplate for content density check
-                if "Nguyễn Trung Nghĩa — Khoa CNTT" in txt:
+                if txt in ("UET-VNU", "MỞ ĐẦU", "1. ĐẶT VẤN ĐỀ", "2. PHƯƠNG PHÁP JCM2USE", "3. TRIỂN KHAI & THỰC NGHIỆM", "4. KẾT LUẬN & ĐÓNG GÓP", "BACKUP Q&A"):
                     continue
                 words.extend(txt.split())
             if shp.has_table:
