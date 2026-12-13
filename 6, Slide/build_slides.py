@@ -41,7 +41,7 @@ BORDER_SOFT = RGBColor(0xE2, 0xE8, 0xF0)
 CODE_BG = RGBColor(0x0F, 0x17, 0x2A)
 CODE_FG = RGBColor(0xE2, 0xE8, 0xF0)
 
-FONT_MAIN = "Segoe UI"
+FONT_MAIN = "Arial"
 FONT_MONO = "Consolas"
 
 IMAGE_AUDIT = []
@@ -595,9 +595,9 @@ def build_slide_08_auction_case(prs):
         c.line.color.rgb = BLUE
         c.line.width = Pt(2.0)
 
-    add_textbox(slide, 0.68, 6.12, 5.88, 0.46,
+    add_textbox(slide, 0.65, 6.12, 5.95, 0.46,
                 "Dùng chung 1 bộ đặc tả CSL, iStar, XML — tách biệt theo ngữ cảnh a1 / a2",
-                font_size=12.5, italic=True, color=MUTED, align=PP_ALIGN.CENTER)
+                font_size=11.8, italic=True, color=MUTED, align=PP_ALIGN.CENTER)
 
     # Right: 3 representative rules
     add_textbox(slide, 7.05, 1.38, 5.7, 0.42, "3 quy tắc kiểm chứng tiêu biểu", font_size=18, bold=True, color=NAVY)
