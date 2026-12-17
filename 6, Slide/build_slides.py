@@ -1,10 +1,66 @@
 # -*- coding: utf-8 -*-
 """
-Build the JCM2USE thesis defense slide deck (6, Slide/defense_slides.pptx).
+Run python build_slides.py to sync thesis-slide.pptx and script-thesis.md.
+Uses Desktop/notes.md (override via THESIS_NOTES). Accepts both the 22+5 source
+and the updated 21+5 deck. The Auction introduction is removed only once.
+The separate --legacy option rebuilds the archived defense_slides.pptx.
 16:9 widescreen, UET-VNU palette, 19 main slides (12 min) + 4 backup slides.
 """
 
 import os
+import sys
+from pathlib import Path
+
+
+def sync_defense():
+    """Build the current 21+5 presentation in place from notes.md and the UET deck."""
+    import shutil
+    import subprocess
+    import tempfile
+
+    folder = Path(__file__).resolve().parent
+    skills = Path.home() / ".codex/plugins/cache/openai-primary-runtime/presentations"
+    if not os.getenv("SKILL_DIR"):
+        helpers = list(skills.glob("*/skills/presentations/container_tools/artifact_tool_utils.mjs"))
+        if helpers:
+            os.environ["SKILL_DIR"] = str(max(helpers, key=lambda f: f.stat().st_mtime).parents[1])
+    if os.name == "nt" and not os.getenv("RUNTIME_NODE_MODULES"):
+        location = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+             "Get-AppxPackage 'OpenAI.CodexPrimaryRuntime*' | Sort-Object Version -Descending | "
+             "Select-Object -First 1 -ExpandProperty InstallLocation"],
+            capture_output=True, text=True, check=True).stdout.strip()
+        if location:
+            runtime = Path(location) / "dependencies"
+            os.environ.setdefault("RUNTIME_NODE", str(runtime / "node/bin/node.exe"))
+            os.environ["RUNTIME_NODE_MODULES"] = str(runtime / "node/node_modules")
+            os.environ.setdefault("RUNTIME_PYTHON", str(runtime / "python/python.exe"))
+    node = os.getenv("RUNTIME_NODE") or shutil.which("node")
+    if not node:
+        raise SystemExit("Set RUNTIME_NODE to the Node executable with @oai/artifact-tool and jszip.")
+    with tempfile.TemporaryDirectory(prefix="jcm2use-") as tmp:
+        root = Path(tmp)
+        src = folder / "sync_defense.mjs"
+        modules = os.environ.get("RUNTIME_NODE_MODULES")
+        if modules:
+            link = root / "node_modules"
+            if os.name == "nt":
+                subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+                                "New-Item -ItemType Junction -Path $env:LINK_DIR -Target $env:RUNTIME_NODE_MODULES | Out-Null"],
+                               env=dict(os.environ, LINK_DIR=str(link)), check=True)
+            else:
+                link.symlink_to(modules, target_is_directory=True)
+            src = Path(shutil.copy2(src, root))
+        subprocess.run([node, "--check", str(src)], check=True)
+        subprocess.run([node, str(src), str(folder), tmp], check=True)
+
+
+if __name__ == "__main__" and sys.argv[1:] != ["--legacy"]:
+    sync_defense()
+    sys.exit(0)
+
+
+# Archived 19+4 draft, only used for --legacy.
 from PIL import Image
 from pptx import Presentation
 from pptx.util import Inches, Pt
