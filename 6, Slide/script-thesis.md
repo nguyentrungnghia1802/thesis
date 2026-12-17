@@ -3,14 +3,14 @@
 - **Đề tài:** Nghiên cứu mở rộng công cụ USE hỗ trợ đặc tả và kiểm chứng hệ thống đa tác tử (JCM2USE)
 - **Sinh viên:** Nguyễn Trung Nghĩa — Khóa QH-2023-K68I-IT20
 - **GVHD:** PGS. TS. Đặng Đức Hạnh
-- **Cấu trúc:** 22 slide chính (+ 7 slide Backup B1–B7) · **Tổng thời lượng mục tiêu:** 12 phút 00 giây
+- **Cấu trúc:** 21 slide chính (+ 7 slide Backup B1–B7) · **Tổng thời lượng mục tiêu:** 12 phút 00 giây
 
 ## Tóm tắt mốc thời gian kiểm soát nhịp nói
 
 - **00:00 – 03:00:** Mở đầu & Đặt vấn đề (Slide 1 – 6)
 - **03:00 – 07:35:** Phương pháp JCM2USE (Slide 7 – 14)
-- **07:35 – 10:35:** Triển khai & Thực nghiệm (Slide 15 – 19)
-- **10:35 – 12:00:** Kết luận & Đóng góp (Slide 20 – 22)
+- **07:35 – 10:35:** Triển khai & Thực nghiệm (Slide 15 – 18)
+- **10:35 – 12:00:** Kết luận & Đóng góp (Slide 19 – 21)
 
 ## PHẦN 1: MỞ ĐẦU & ĐẶT VẤN ĐỀ (00:00 – 03:00)
 
@@ -101,40 +101,31 @@ USE ưu tiên báo vi phạm và yêu cầu tạm dừng. Nếu chưa thấy vi 
 
 Về cài đặt, em xây dựng plugin **USE-JaCaMo** theo kiến trúc **hai tiến trình tách biệt**: phần mềm **USE** nằm ở tiến trình phía trên để đánh giá, còn hệ đa tác tử **JaCaMo** chạy riêng ở tiến trình bên dưới. Hai bên trao đổi ảnh chụp và quyết định qua kênh liên lạc. Cách tách này tránh xung đột thư viện, đồng thời lưu toàn bộ ảnh chụp và kết quả thành **vết kiểm chứng** để đánh giá lại mà không cần chạy lại JaCaMo.
 
-### Slide 16 — Câu hỏi nghiên cứu & Bốn kịch bản thực nghiệm (`08:10 – 08:45 · 35 giây`)
-*[Chỉ nhanh 3 thẻ RQ1–RQ3 ở trên rồi lướt 4 dòng bảng TN01–TN04]*
+### Slide 16 — Câu hỏi nghiên cứu và kịch bản tương ứng (08:10 – 08:40 · 30 giây)
 
-Để đánh giá phương pháp và công cụ vừa xây dựng, em đặt ra ba câu hỏi nghiên cứu thực nghiệm tương ứng với bốn kịch bản trên hai phiên đấu giá a1, a2 chạy xen kẽ: RQ1 kiểm tra việc theo dõi tách biệt từng phiên qua kịch bản chạy chuẩn TN01; RQ2 kiểm tra khả năng phát hiện kịp thời vi phạm và phân biệt với thiếu dữ liệu qua TN03 tăng giá từ 10 lên 20 và TN04 ẩn giá tốt nhất; còn RQ3 kiểm tra tính tái hiện qua TN02 đánh giá lại 58 bản ghi đã lưu.
+Em đặt ra ba câu hỏi để đánh giá phương pháp. Thứ nhất, công cụ có theo dõi đúng từng phiên khi nhiều phiên chạy xen kẽ không? Thứ hai, công cụ có phát hiện kịp thời vi phạm và phân biệt được với thiếu dữ liệu không? Cuối cùng, nếu đánh giá lại vết đã lưu, kết quả có khớp ở từng điểm kiểm tra không?
 
-### Slide 17 — TN01 · Hai phiên đấu giá tại mốc 41 (`08:45 – 09:20 · 35 giây`)
-*[Chỉ thẳng vào dòng cuối ObserveBid của bảng trái (PENDING) và bảng phải (FULFILLED)]*
+### Slide 17 — Thiết kế bốn kịch bản thực nghiệm (08:40 – 09:25 · 45 giây)
 
-Kết quả **TN01** trả lời câu hỏi thứ nhất. Tại cùng mốc 41, sự tách biệt thể hiện rất rõ: phiên **a1** bên trái chưa có giá mới nên nhiệm vụ ghi nhận giá cải thiện vẫn ở trạng thái **PENDING** — đang chờ; trong khi **a2** bên phải đã có giá thấp hơn nên chuyển sang **FULFILLED**. Dù a1 đang chờ, USE vẫn trả **APPROVE** để chạy tiếp, và đến mốc 58 cả hai phiên đều hoàn thành độc lập.
+Em sử dụng bài toán đấu giá ngược với năm tác tử trên cùng một máy. Trong TN01, em cho hai phiên chạy xen kẽ. Với TN02, em lấy chính vết của lần chạy này để đánh giá lại trên USE, giữ nguyên đặc tả và ánh xạ. Hai kịch bản cuối đều liên quan đến giá tốt nhất. Trong TN03, em cho giá tăng từ 10 lên 20. Trong TN04, em bỏ thuộc tính giá tốt nhất. Em đối chiếu phản hồi ở mốc chuyển giao và cuối nhóm kế hoạch.
 
-### Slide 18 — TN02 · Đánh giá lại vết đã lưu (`09:20 – 09:50 · 30 giây`)
-*[Chỉ vào 2 hộp kết quả "Khớp ở 58/58 mốc"]*
+### Slide 18 — Kết quả thực nghiệm theo từng câu hỏi nghiên cứu (09:25 – 10:35 · 70 giây)
 
-Sang **TN02** để trả lời câu hỏi thứ ba về tính tái hiện. Em cho USE đánh giá lại ngoại tuyến toàn bộ 58 bản ghi của TN01 trên cùng đặc tả và ánh xạ. Ở cả **58 trên 58 mốc**, mọi quyết định của USE cùng danh sách mục tiêu, nhiệm vụ đã đạt đều trùng khớp hoàn toàn với lần chạy đầu — trong phạm vi vết đã lưu của TN01.
-
-### Slide 19 — TN03 và TN04 · Hai lý do tạm dừng (`09:50 – 10:35 · 45 giây`)
-*[Chỉ đối chiếu nửa trái (HOLD_FAILURE) và nửa phải (HOLD_UNVERIFIED)]*
-
-Cặp kịch bản cuối trả lời câu hỏi thứ hai: **phân biệt lỗi thật với thiếu dữ liệu**. Ở **TN03** bên trái, khi giá bị ghi đè từ 10 lên 20, dù 20 vẫn là số dương hợp lệ, công cụ vẫn dựa vào lịch sử để phát hiện vi phạm mục tiêu giá không tăng và dừng ngay tại mốc 22 với **HOLD_FAILURE**. Ngược lại, ở **TN04** bên phải, khi ẩn giá tốt nhất, công cụ dừng kịp thời với **HOLD_UNVERIFIED** kèm lý do thiếu thuộc tính. Hai tình huống được tách bạch hoàn toàn.
-
+Với RQ1, TN01 cho thấy công cụ theo dõi riêng tiến độ của hai phiên dù chúng chạy xen kẽ. Với RQ3, khi đánh giá lại vết này trong TN02, cả quyết định và tập mục tiêu, nhiệm vụ đã đạt đều khớp tại 58 trên 58 mốc. Kết quả này giới hạn trong vết đã thử. Hai kịch bản cuối cùng trả lời RQ2. Trong TN03, USE phát hiện giá tăng ở mốc chuyển giao và chặn bước xử lý tiếp theo. Trong TN04, USE cũng tạm dừng nhưng ghi nhận thiếu dữ liệu, không kết luận nhầm là vi phạm mục tiêu.
 
 ## PHẦN 4: KẾT LUẬN & ĐÓNG GÓP (10:35 – 12:00)
 
-### Slide 20 — Đóng góp của khóa luận (`10:35 – 11:00 · 25 giây`)
+### Slide 19 — Đóng góp của khóa luận (`10:35 – 11:00 · 25 giây`)
 *[Nhấn gọn 2 thẻ 01 và 02]*
 
 Tóm lại, khóa luận có hai đóng góp chính. Thứ nhất là đề xuất phương pháp **JCM2USE**, kết nối trực tiếp kiểm tra trạng thái dữ liệu–tổ chức với theo dõi tiến độ mục tiêu lúc JaCaMo đang chạy. Thứ hai là xây dựng phần mở rộng cho USE và kiểm chứng tính khả thi qua bốn kịch bản đấu giá.
 
-### Slide 21 — Giới hạn và hướng phát triển (`11:00 – 11:45 · 45 giây`)
+### Slide 20 — Giới hạn và hướng phát triển (`11:00 – 11:45 · 45 giây`)
 *[Nói điềm tĩnh, cầu thị; chỉ theo 3 hàng của bảng]*
 
 Khóa luận vẫn còn ba giới hạn rõ rệt. Thứ nhất, ánh xạ XML còn khai báo thủ công — hướng tới sẽ xây dựng các mẫu ánh xạ tái sử dụng. Thứ hai, thời điểm chụp phụ thuộc nhóm kế hoạch và lúc chuyển giao nên chụp cuối nhóm có thể bỏ lỡ giá trung gian như 10 trước 20 — hướng cải tiến là cho phép đặt mốc theo sự kiện nghiệp vụ như mỗi lần trả giá. Cuối cùng, hệ thống mới thử trên một máy nên bước tiếp theo sẽ mở rộng đa máy và đo độ trễ kiểm chứng.
 
-### Slide 22 — Cảm ơn & Q&A (`11:45 – 12:00 · 15 giây`)
+### Slide 21 — Cảm ơn & Q&A (`11:45 – 12:00 · 15 giây`)
 *[Cúi chào nhẹ, giữ nụ cười]*
 
 Trên đây là toàn bộ phần trình bày của em. Em xin chân thành cảm ơn quý thầy cô trong hội đồng đã lắng nghe và rất mong nhận được góp ý cùng câu hỏi của quý thầy cô ạ.
@@ -169,7 +160,7 @@ Thuật toán 1 ở trang 40 và Thuật toán 2 ở trang 41. Đọc cột trá
 Em kế thừa nền tảng USE, ngôn ngữ CSL và mô hình iStar mở rộng có ngữ nghĩa thời gian (từ nghiên cứu của nhóm SME Lab). Đóng góp của khóa luận là kết nối trực tiếp tiến trình chạy JaCaMo với USE: Thuật toán 1 chọn ranh giới điểm kiểm tra ổn định, Thuật toán 2 chiếu ảnh chụp có bảo toàn định danh và cặp trạng thái trước–sau, thích ứng trạng thái PENDING cùng cơ chế tách phiên theo `@csl-context`, cơ chế phản hồi 3 mức (`APPROVE`, `HOLD_FAILURE`, `HOLD_UNVERIFIED`), và cài đặt hoàn chỉnh plugin `USE-JaCaMo` kèm chế độ Replay.
 
 **Câu 2: Tại sao mới thử nghiệm trên bài toán Auction và chưa đo độ trễ kiểm chứng?**
-Bài toán Auction tuy gọn trên không gian cục bộ nhưng hội tụ đủ các thách thức cốt lõi của đề tài: nhiều phiên chạy xen kẽ (`a1`, `a2`), ràng buộc nối dữ liệu với vai trò tổ chức, mục tiêu duy trì dùng `@pre` và nhiệm vụ kéo dài nhiều mốc. Do ưu tiên kiểm chứng tính đúng đắn cơ chế trước, việc mở rộng sang hệ phân tán nhiều nút và đo đạc chi phí độ trễ được xác định là hướng phát triển tiếp theo (Slide 22).
+Bài toán Auction tuy gọn trên không gian cục bộ nhưng hội tụ đủ các thách thức cốt lõi của đề tài: nhiều phiên chạy xen kẽ (`a1`, `a2`), ràng buộc nối dữ liệu với vai trò tổ chức, mục tiêu duy trì dùng `@pre` và nhiệm vụ kéo dài nhiều mốc. Do ưu tiên kiểm chứng tính đúng đắn cơ chế trước, việc mở rộng sang hệ phân tán nhiều nút và đo đạc chi phí độ trễ được xác định là hướng phát triển tiếp theo (Slide 21).
 
 **Câu 3: Nếu chụp cuối nhóm kế hoạch có thể bỏ sót giá trung gian 10 → 20 thì độ tin cậy đến đâu? (Mở B3)**
 Theo lý thuyết kiểm chứng lúc chạy (Mục 1.5.3), kiểm chứng dựa trên ảnh chụp chỉ khẳng định trong phạm vi độ phân giải các mốc đã quan sát. Đối chứng ở Backup B3 cho thấy rõ: mốc `AGENT_HANDOFF` giữ đủ cặp 10 và 20 và chặn kịp bước kế tiếp; hướng cải tiến tự nhiên là cho phép đặt mốc theo sự kiện nghiệp vụ cụ thể như mỗi lần trả giá.
