@@ -120,10 +120,16 @@ Với RQ1, TN01 cho thấy công cụ theo dõi riêng tiến độ của hai ph
 
 Tóm lại, khóa luận có hai đóng góp chính. Thứ nhất là đề xuất phương pháp **JCM2USE**, kết nối trực tiếp kiểm tra trạng thái dữ liệu–tổ chức với theo dõi tiến độ mục tiêu lúc JaCaMo đang chạy. Thứ hai là xây dựng phần mở rộng cho USE và kiểm chứng tính khả thi qua bốn kịch bản đấu giá.
 
-### Slide 20 — Giới hạn và hướng phát triển (`11:00 – 11:45 · 45 giây`)
+### Slide 20 — Hạn chế và hướng phát triển (`11:00 – 11:45 · 45 giây`)
 *[Nói điềm tĩnh, cầu thị; chỉ theo 3 hàng của bảng]*
 
-Khóa luận vẫn còn ba giới hạn rõ rệt. Thứ nhất, ánh xạ XML còn khai báo thủ công — hướng tới sẽ xây dựng các mẫu ánh xạ tái sử dụng. Thứ hai, thời điểm chụp phụ thuộc nhóm kế hoạch và lúc chuyển giao nên chụp cuối nhóm có thể bỏ lỡ giá trung gian như 10 trước 20 — hướng cải tiến là cho phép đặt mốc theo sự kiện nghiệp vụ như mỗi lần trả giá. Cuối cùng, hệ thống mới thử trên một máy nên bước tiếp theo sẽ mở rộng đa máy và đo độ trễ kiểm chứng.
+Bên cạnh những kết quả đạt được, khóa luận vẫn còn một số hạn chế.
+
+Thứ nhất, việc xây dựng đặc tả và cấu hình ánh xạ vẫn cần thực hiện thủ công. Trong tương lai, quá trình này có thể được tự động hóa một phần thông qua các quy tắc chuyển đổi.
+
+Thứ hai, công cụ có thể bỏ sót những thay đổi diễn ra giữa các điểm kiểm tra. Vì vậy, cần hỗ trợ lựa chọn thời điểm kiểm tra linh hoạt hơn theo yêu cầu nghiệp vụ.
+
+Cuối cùng, phạm vi thực nghiệm hiện tại còn tương đối nhỏ. Hướng phát triển tiếp theo là mở rộng thực nghiệm trên các hệ thống phân tán có quy mô lớn hơn để đánh giá khả năng mở rộng và hiệu năng của phương pháp.
 
 ### Slide 21 — Cảm ơn & Q&A (`11:45 – 12:00 · 15 giây`)
 *[Cúi chào nhẹ, giữ nụ cười]*
@@ -160,7 +166,7 @@ Thuật toán 1 ở trang 40 và Thuật toán 2 ở trang 41. Đọc cột trá
 Em kế thừa nền tảng USE, ngôn ngữ CSL và mô hình iStar mở rộng có ngữ nghĩa thời gian (từ nghiên cứu của nhóm SME Lab). Đóng góp của khóa luận là kết nối trực tiếp tiến trình chạy JaCaMo với USE: Thuật toán 1 chọn ranh giới điểm kiểm tra ổn định, Thuật toán 2 chiếu ảnh chụp có bảo toàn định danh và cặp trạng thái trước–sau, thích ứng trạng thái PENDING cùng cơ chế tách phiên theo `@csl-context`, cơ chế phản hồi 3 mức (`APPROVE`, `HOLD_FAILURE`, `HOLD_UNVERIFIED`), và cài đặt hoàn chỉnh plugin `USE-JaCaMo` kèm chế độ Replay.
 
 **Câu 2: Tại sao mới thử nghiệm trên bài toán Auction và chưa đo độ trễ kiểm chứng?**
-Bài toán Auction tuy gọn trên không gian cục bộ nhưng hội tụ đủ các thách thức cốt lõi của đề tài: nhiều phiên chạy xen kẽ (`a1`, `a2`), ràng buộc nối dữ liệu với vai trò tổ chức, mục tiêu duy trì dùng `@pre` và nhiệm vụ kéo dài nhiều mốc. Do ưu tiên kiểm chứng tính đúng đắn cơ chế trước, việc mở rộng sang hệ phân tán nhiều nút và đo đạc chi phí độ trễ được xác định là hướng phát triển tiếp theo (Slide 21).
+Bài toán Auction tuy gọn trên không gian cục bộ nhưng hội tụ đủ các thách thức cốt lõi của đề tài: nhiều phiên chạy xen kẽ (`a1`, `a2`), ràng buộc nối dữ liệu với vai trò tổ chức, mục tiêu duy trì dùng `@pre` và nhiệm vụ kéo dài nhiều mốc. Do ưu tiên kiểm chứng tính đúng đắn cơ chế trước, việc mở rộng sang hệ phân tán nhiều nút và đo đạc chi phí độ trễ được xác định là hướng phát triển tiếp theo (Slide 20).
 
 **Câu 3: Nếu chụp cuối nhóm kế hoạch có thể bỏ sót giá trung gian 10 → 20 thì độ tin cậy đến đâu? (Mở B3)**
 Theo lý thuyết kiểm chứng lúc chạy (Mục 1.5.3), kiểm chứng dựa trên ảnh chụp chỉ khẳng định trong phạm vi độ phân giải các mốc đã quan sát. Đối chứng ở Backup B3 cho thấy rõ: mốc `AGENT_HANDOFF` giữ đủ cặp 10 và 20 và chặn kịp bước kế tiếp; hướng cải tiến tự nhiên là cho phép đặt mốc theo sự kiện nghiệp vụ cụ thể như mỗi lần trả giá.
